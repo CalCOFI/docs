@@ -46,6 +46,18 @@ character-valued identifier named `*_id` is a promise the data cannot keep:
 resolution 10, so coarser hexagons are `h3_cell_to_parent(hex_id, res)` rather than a column per
 resolution.)
 
+**A surrogate the release mints is stable.** `obs_id`, `obs_attribute_id` and
+`sample_measurement_id` are not row numbers: since calcofi4db 4.42.0 each is derived from its
+row's natural key (`calcofi4db::stable_id_keys()`: for an observation the dataset, the sampling
+event, the measurement type, the taxon and life stage, and the depth span), an md5 cut to 53 bits
+so JavaScript and JSON hold it exactly. The same observation therefore keeps its id in every
+release, whatever the row order or which other datasets changed; correcting a value, a quality
+flag or a position keeps the id, while correcting a key field (the depth, the sample) makes it a
+different observation. Rows that share a natural key — records a provider reports at one sample
+and depth — are numbered in the order of their own time, position and value. Through
+v2026.11.14 `obs_id` was a row number over every dataset and changed whenever any dataset did;
+the release where the scheme changed publishes `obs_id_crosswalk` (previous id → stable id).
+
 **Natural keys carry the integration.** Four of them are worth stating exactly, because every
 dataset joins to the others through them:
 
