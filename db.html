@@ -101,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-14260243e6d0364e05546eca9ea45ea1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fa1f9440a000669ed37e835606f112f5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-14260243e6d0364e05546eca9ea45ea1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d08901a495b3b1d971581acfb8d52e5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-72ace7753b36a7e6bde78ebbf53f06de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d08901a495b3b1d971581acfb8d52e5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -725,7 +725,7 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
   <li><a href="#consuming-descriptions" id="toc-consuming-descriptions" class="nav-link" data-scroll-target="#consuming-descriptions"><span class="header-section-number">4.3.6</span> Consuming descriptions</a></li>
   <li><a href="#publishing-to-portals" id="toc-publishing-to-portals" class="nav-link" data-scroll-target="#publishing-to-portals"><span class="header-section-number">4.3.7</span> Publishing to portals</a></li>
   </ul></li>
-  <li><a href="#darwin-core-obis-env-data-mapping" id="toc-darwin-core-obis-env-data-mapping" class="nav-link" data-scroll-target="#darwin-core-obis-env-data-mapping"><span class="header-section-number">4.4</span> Darwin Core / OBIS ENV-DATA mapping</a>
+  <li><a href="#darwin-core-obis-env-data-mapping" id="toc-darwin-core-obis-env-data-mapping" class="nav-link" data-scroll-target="#darwin-core-obis-env-data-mapping"><span class="header-section-number">4.4</span> Darwin Core / OBIS-ENV-DATA mapping</a>
   <ul class="collapse">
   <li><a href="#an-id-is-filled-only-on-an-exact-match" id="toc-an-id-is-filled-only-on-an-exact-match" class="nav-link" data-scroll-target="#an-id-is-filled-only-on-an-exact-match"><span class="header-section-number">4.4.1</span> An id is filled only on an exact match</a></li>
   <li><a href="#four-caveats-for-anyone-building-an-export" id="toc-four-caveats-for-anyone-building-an-export" class="nav-link" data-scroll-target="#four-caveats-for-anyone-building-an-export"><span class="header-section-number">4.4.2</span> Four caveats for anyone building an export</a></li>
@@ -771,14 +771,26 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 </section>
 <section id="the-core-data-model" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="the-core-data-model"><span class="header-section-number">4.2</span> The core data model</h2>
-<p>20 source datasets — ichthyoplankton, zooplankton, bottle hydrography, CTD casts, DIC, underway meteorology, seabird and mammal transects, eDNA, and more — used to reach the database as ~40 per-dataset tables. They now project into a small <strong>core family</strong> that every consumer reads. A dataset’s projection lives in its own ingest notebook (the generic shapes live in <code>calcofi4db</code>), so adding a dataset never edits a shared <code>switch()</code>. <a href="#fig-core-erd" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> draws that family and the reference tables it joins to; <a href="#tbl-core" class="quarto-xref">Table&nbsp;<span>4.1</span></a> says what one row of each stands for.</p>
+<p>20 source datasets — ichthyoplankton, zooplankton, bottle hydrography, CTD casts, DIC, underway meteorology, seabird and mammal transects, eDNA, and more — used to reach the database as ~40 per-dataset tables. They now project into a small <strong>core family</strong> that every consumer reads. A dataset’s projection lives in its own ingest notebook (the generic shapes live in <code>calcofi4db</code>), so adding a dataset never edits a shared <code>switch()</code>.</p>
+<p>The family has the shape of <strong>OBIS-ENV-DATA</strong>, the data standard <span class="citation" data-cites="depooter2017">De Pooter et al. (<a href="refs.html#ref-depooter2017" role="doc-biblioref">2017</a>)</span> set out for datasets that combine marine biology with the environment it was sampled in. The standard keeps three kinds of record apart and links them: a sampling <strong>event</strong>, which can sit inside another (a cast holds its bottles), the <strong>occurrence</strong> of a taxon at an event, and a <strong>measurement or fact</strong> about either one. Here <code>sample</code> is the Event core, <code>obs_bio</code> is the Occurrence extension, and <code>obs_env</code>, with <code>sample_measurement</code> and <code>obs_attribute</code>, is the extended MeasurementOrFact extension (<a href="#fig-core-obis" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>). Because every dataset is projected into that one shape, a query written for one dataset runs on all of them, and the Explorer and the R and Python packages are written once, against the shape, instead of once per dataset. <a href="#darwin-core-obis-env-data-mapping">Darwin Core / OBIS-ENV-DATA mapping</a> gives the crosswalk term by term.</p>
+<div id="fig-core-obis" class="cc-diagram nolightbox quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-core-obis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/core_obis.svg" class="cc-diagram nolightbox img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-core-obis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: The core data model reduced to the three linked record types of OBIS-ENV-DATA <span class="citation" data-cites="depooter2017">(<a href="refs.html#ref-depooter2017" role="doc-biblioref">De Pooter et al. 2017</a>)</span>: <code>sample</code> is the Event core, <code>obs_bio</code> the Occurrence extension and <code>obs_env</code> the extended MeasurementOrFact extension. The last column of each box is the Darwin Core term that column publishes as. Only the columns and joins that carry the pattern are drawn; <a href="#fig-core-erd" class="quarto-xref">Figure&nbsp;<span>4.2</span></a> has the whole family.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-core-erd" class="quarto-xref">Figure&nbsp;<span>4.2</span></a> draws the whole family and the reference tables it joins to; <a href="#tbl-core" class="quarto-xref">Table&nbsp;<span>4.1</span></a> says what one row of each stands for.</p>
 <div id="fig-core-erd" class="cc-diagram nolightbox quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-core-erd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="diagrams/core_erd.svg" class="cc-diagram nolightbox img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-core-erd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.1: The core family and the references it joins to, with the keys that carry the integration. Every other released table hangs off one of these; the full diagram for any release is in the <a href="https://calcofi.io/db-schema/#erd">schema browser</a>.
+Figure&nbsp;4.2: The core family and the references it joins to, with the keys that carry the integration. Every other released table hangs off one of these; the full diagram for any release is in the <a href="https://calcofi.io/db-schema/#erd">schema browser</a>.
 </figcaption>
 </figure>
 </div>
@@ -911,23 +923,23 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
 </figcaption>
 <div aria-describedby="tbl-inventory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="rpvcmriyxc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#rpvcmriyxc table {
+<div id="evzymegcde" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#evzymegcde table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#rpvcmriyxc thead, #rpvcmriyxc tbody, #rpvcmriyxc tfoot, #rpvcmriyxc tr, #rpvcmriyxc td, #rpvcmriyxc th {
+#evzymegcde thead, #evzymegcde tbody, #evzymegcde tfoot, #evzymegcde tr, #evzymegcde td, #evzymegcde th {
   border-style: none;
 }
 
-#rpvcmriyxc p {
+#evzymegcde p {
   margin: 0;
   padding: 0;
 }
 
-#rpvcmriyxc .gt_table {
+#evzymegcde .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -953,12 +965,12 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-left-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_caption {
+#evzymegcde .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#rpvcmriyxc .gt_title {
+#evzymegcde .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -970,7 +982,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-bottom-width: 0;
 }
 
-#rpvcmriyxc .gt_subtitle {
+#evzymegcde .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -982,7 +994,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-top-width: 0;
 }
 
-#rpvcmriyxc .gt_heading {
+#evzymegcde .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -994,13 +1006,13 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-right-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_bottom_border {
+#evzymegcde .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_col_headings {
+#evzymegcde .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1015,7 +1027,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-right-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_col_heading {
+#evzymegcde .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1035,7 +1047,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   overflow-x: hidden;
 }
 
-#rpvcmriyxc .gt_column_spanner_outer {
+#evzymegcde .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1047,15 +1059,15 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   padding-right: 4px;
 }
 
-#rpvcmriyxc .gt_column_spanner_outer:first-child {
+#evzymegcde .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#rpvcmriyxc .gt_column_spanner_outer:last-child {
+#evzymegcde .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#rpvcmriyxc .gt_column_spanner {
+#evzymegcde .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1067,11 +1079,11 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   width: 100%;
 }
 
-#rpvcmriyxc .gt_spanner_row {
+#evzymegcde .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#rpvcmriyxc .gt_group_heading {
+#evzymegcde .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1097,7 +1109,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   text-align: left;
 }
 
-#rpvcmriyxc .gt_empty_group_heading {
+#evzymegcde .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1112,15 +1124,15 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   vertical-align: middle;
 }
 
-#rpvcmriyxc .gt_from_md > :first-child {
+#evzymegcde .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#rpvcmriyxc .gt_from_md > :last-child {
+#evzymegcde .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#rpvcmriyxc .gt_row {
+#evzymegcde .gt_row {
   padding-top: 4px;
   padding-bottom: 4px;
   padding-left: 5px;
@@ -1139,7 +1151,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   overflow-x: hidden;
 }
 
-#rpvcmriyxc .gt_stub {
+#evzymegcde .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1152,7 +1164,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#rpvcmriyxc .gt_stub_row_group {
+#evzymegcde .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1166,15 +1178,15 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   vertical-align: top;
 }
 
-#rpvcmriyxc .gt_row_group_first td {
+#evzymegcde .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#rpvcmriyxc .gt_row_group_first th {
+#evzymegcde .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#rpvcmriyxc .gt_summary_row {
+#evzymegcde .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1184,16 +1196,16 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#rpvcmriyxc .gt_first_summary_row {
+#evzymegcde .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_first_summary_row.thick {
+#evzymegcde .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#rpvcmriyxc .gt_last_summary_row {
+#evzymegcde .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1203,7 +1215,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-bottom-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_grand_summary_row {
+#evzymegcde .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1213,7 +1225,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#rpvcmriyxc .gt_first_grand_summary_row {
+#evzymegcde .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1223,7 +1235,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-top-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_last_grand_summary_row_top {
+#evzymegcde .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1233,11 +1245,11 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-bottom-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_striped {
+#evzymegcde .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#rpvcmriyxc .gt_table_body {
+#evzymegcde .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1246,7 +1258,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-bottom-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_footnotes {
+#evzymegcde .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1260,7 +1272,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-right-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_footnote {
+#evzymegcde .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1269,7 +1281,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#rpvcmriyxc .gt_sourcenotes {
+#evzymegcde .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1283,7 +1295,7 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   border-right-color: #D3D3D3;
 }
 
-#rpvcmriyxc .gt_sourcenote {
+#evzymegcde .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1291,72 +1303,72 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#rpvcmriyxc .gt_left {
+#evzymegcde .gt_left {
   text-align: left;
 }
 
-#rpvcmriyxc .gt_center {
+#evzymegcde .gt_center {
   text-align: center;
 }
 
-#rpvcmriyxc .gt_right {
+#evzymegcde .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#rpvcmriyxc .gt_font_normal {
+#evzymegcde .gt_font_normal {
   font-weight: normal;
 }
 
-#rpvcmriyxc .gt_font_bold {
+#evzymegcde .gt_font_bold {
   font-weight: bold;
 }
 
-#rpvcmriyxc .gt_font_italic {
+#evzymegcde .gt_font_italic {
   font-style: italic;
 }
 
-#rpvcmriyxc .gt_super {
+#evzymegcde .gt_super {
   font-size: 65%;
 }
 
-#rpvcmriyxc .gt_footnote_marks {
+#evzymegcde .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#rpvcmriyxc .gt_asterisk {
+#evzymegcde .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#rpvcmriyxc .gt_indent_1 {
+#evzymegcde .gt_indent_1 {
   text-indent: 5px;
 }
 
-#rpvcmriyxc .gt_indent_2 {
+#evzymegcde .gt_indent_2 {
   text-indent: 10px;
 }
 
-#rpvcmriyxc .gt_indent_3 {
+#evzymegcde .gt_indent_3 {
   text-indent: 15px;
 }
 
-#rpvcmriyxc .gt_indent_4 {
+#evzymegcde .gt_indent_4 {
   text-indent: 20px;
 }
 
-#rpvcmriyxc .gt_indent_5 {
+#evzymegcde .gt_indent_5 {
   text-indent: 25px;
 }
 
-#rpvcmriyxc .katex-display {
+#evzymegcde .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#rpvcmriyxc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#evzymegcde div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1612,14 +1624,14 @@ Table&nbsp;4.2: Every table of v2026.11.26, with its tier, rows, columns and des
 </section>
 <section id="a-face-for-every-species-page" class="level3" data-number="4.2.6">
 <h3 data-number="4.2.6" class="anchored" data-anchor-id="a-face-for-every-species-page"><span class="header-section-number">4.2.6</span> A face for every species page</h3>
-<p>Every taxon has a page at <a href="https://calcofi.io/species/">calcofi.io/species/</a> — the species catalog <code>calcofi4db::build_taxa_catalog()</code> writes as <code>taxa.json</code>, one row per <code>taxon_key</code> with its lineage, authority ids and observation stats. The page also shows a silhouette, a photo where one exists, a size on a familiar scale, and one sentence, so the reader has more than the taxonomy to go on (<a href="#fig-species-face" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>). A PhyloPic silhouette, drawn in the page’s own ink, is resolved by WoRMS id and, failing that, by name at each rank up the lineage until one exists. A full-colour photo appears where one clears the licence policy below; where none does, the slot is simply absent and the layout is unchanged. Size is drawn on a scale a reader already knows — the taxon’s own length beside the nearest familiar reference (a US quarter, a person, the CalCOFI bongo net and ring, the ship) — and, for fishes, the egg-to-larva lengths FishBase carries from Matarese et al.’s <span class="citation" data-cites="matarese1989">(<a href="refs.html#ref-matarese1989" role="doc-biblioref">1989</a>)</span> laboratory guide of Northeast Pacific early life stages, with CalCOFI Atlas 33 <span class="citation" data-cites="moser1996">(<a href="refs.html#ref-moser1996" role="doc-biblioref">Moser 1996</a>)</span> held in reserve for the species NOAA’s Ichthyoplankton Information System does not cover. The sentence reuses Wikipedia’s lead under its own licence, followed by the release record’s own numbers. Every source is named on the page: PhyloPic for the silhouette; Wikimedia Commons, iNaturalist and GBIF for the photo; WoRMS, FishBase and SeaLifeBase for the size; NOAA’s Ichthyoplankton Information System for the fish plate. The licence policy is one sentence — Creative Commons and public-domain files are used, non-commercial licences are accepted but labelled, and every asset is credited and linked to its source. None of this is typed into the page: the sidecar (<code>taxa_media.json</code>) is refreshed by the landing repo’s own scripts whenever a release adds a taxon it has no entry for (the release’s deploy checks after every promotion), keyed by <code>taxon_key</code> beside the catalog, and a taxon without a match renders exactly as it does today (<code>taxon-reference</code> skill, <em>Species faces</em>).</p>
+<p>Every taxon has a page at <a href="https://calcofi.io/species/">calcofi.io/species/</a> — the species catalog <code>calcofi4db::build_taxa_catalog()</code> writes as <code>taxa.json</code>, one row per <code>taxon_key</code> with its lineage, authority ids and observation stats. The page also shows a silhouette, a photo where one exists, a size on a familiar scale, and one sentence, so the reader has more than the taxonomy to go on (<a href="#fig-species-face" class="quarto-xref">Figure&nbsp;<span>4.3</span></a>). A PhyloPic silhouette, drawn in the page’s own ink, is resolved by WoRMS id and, failing that, by name at each rank up the lineage until one exists. A full-colour photo appears where one clears the licence policy below; where none does, the slot is simply absent and the layout is unchanged. Size is drawn on a scale a reader already knows — the taxon’s own length beside the nearest familiar reference (a US quarter, a person, the CalCOFI bongo net and ring, the ship) — and, for fishes, the egg-to-larva lengths FishBase carries from Matarese et al.’s <span class="citation" data-cites="matarese1989">(<a href="refs.html#ref-matarese1989" role="doc-biblioref">1989</a>)</span> laboratory guide of Northeast Pacific early life stages, with CalCOFI Atlas 33 <span class="citation" data-cites="moser1996">(<a href="refs.html#ref-moser1996" role="doc-biblioref">Moser 1996</a>)</span> held in reserve for the species NOAA’s Ichthyoplankton Information System does not cover. The sentence reuses Wikipedia’s lead under its own licence, followed by the release record’s own numbers. Every source is named on the page: PhyloPic for the silhouette; Wikimedia Commons, iNaturalist and GBIF for the photo; WoRMS, FishBase and SeaLifeBase for the size; NOAA’s Ichthyoplankton Information System for the fish plate. The licence policy is one sentence — Creative Commons and public-domain files are used, non-commercial licences are accepted but labelled, and every asset is credited and linked to its source. None of this is typed into the page: the sidecar (<code>taxa_media.json</code>) is refreshed by the landing repo’s own scripts whenever a release adds a taxon it has no entry for (the release’s deploy checks after every promotion), keyed by <code>taxon_key</code> beside the catalog, and a taxon without a match renders exactly as it does today (<code>taxon-reference</code> skill, <em>Species faces</em>).</p>
 <div id="fig-species-face" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-species-face-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="figs/db/species_face.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;4.2: The page head, composed: a PhyloPic silhouette in the page’s own ink beside a licensed photo faded into the band, a two-bar glance at size against a familiar reference, and a sentence stitched from Wikipedia, the release record and WoRMS, each part underlined in the colour of its source — the Pacific sardine’s live page at calcofi.io, light theme, 2026-09-11."><img src="figs/db/species_face.png" class="img-fluid figure-img" style="width:60.0%"></a>
+<a href="figs/db/species_face.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;4.3: The page head, composed: a PhyloPic silhouette in the page’s own ink beside a licensed photo faded into the band, a two-bar glance at size against a familiar reference, and a sentence stitched from Wikipedia, the release record and WoRMS, each part underlined in the colour of its source — the Pacific sardine’s live page at calcofi.io, light theme, 2026-09-11."><img src="figs/db/species_face.png" class="img-fluid figure-img" style="width:60.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-species-face-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.2: The page head, composed: a PhyloPic silhouette in the page’s own ink beside a licensed photo faded into the band, a two-bar glance at size against a familiar reference, and a sentence stitched from Wikipedia, the release record and WoRMS, each part underlined in the colour of its source — the Pacific sardine’s live page at calcofi.io, light theme, 2026-09-11.
+Figure&nbsp;4.3: The page head, composed: a PhyloPic silhouette in the page’s own ink beside a licensed photo faded into the band, a two-bar glance at size against a familiar reference, and a sentence stitched from Wikipedia, the release record and WoRMS, each part underlined in the colour of its source — the Pacific sardine’s live page at calcofi.io, light theme, 2026-09-11.
 </figcaption>
 </figure>
 </div>
@@ -1639,23 +1651,23 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
 </figcaption>
 <div aria-describedby="tbl-measurements-unified-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="uyuowlbqmy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#uyuowlbqmy table {
+<div id="rgwslqazli" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rgwslqazli table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#uyuowlbqmy thead, #uyuowlbqmy tbody, #uyuowlbqmy tfoot, #uyuowlbqmy tr, #uyuowlbqmy td, #uyuowlbqmy th {
+#rgwslqazli thead, #rgwslqazli tbody, #rgwslqazli tfoot, #rgwslqazli tr, #rgwslqazli td, #rgwslqazli th {
   border-style: none;
 }
 
-#uyuowlbqmy p {
+#rgwslqazli p {
   margin: 0;
   padding: 0;
 }
 
-#uyuowlbqmy .gt_table {
+#rgwslqazli .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1681,12 +1693,12 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-left-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_caption {
+#rgwslqazli .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#uyuowlbqmy .gt_title {
+#rgwslqazli .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1698,7 +1710,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-bottom-width: 0;
 }
 
-#uyuowlbqmy .gt_subtitle {
+#rgwslqazli .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1710,7 +1722,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-top-width: 0;
 }
 
-#uyuowlbqmy .gt_heading {
+#rgwslqazli .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1722,13 +1734,13 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-right-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_bottom_border {
+#rgwslqazli .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_col_headings {
+#rgwslqazli .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1743,7 +1755,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-right-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_col_heading {
+#rgwslqazli .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1763,7 +1775,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   overflow-x: hidden;
 }
 
-#uyuowlbqmy .gt_column_spanner_outer {
+#rgwslqazli .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1775,15 +1787,15 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 4px;
 }
 
-#uyuowlbqmy .gt_column_spanner_outer:first-child {
+#rgwslqazli .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#uyuowlbqmy .gt_column_spanner_outer:last-child {
+#rgwslqazli .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#uyuowlbqmy .gt_column_spanner {
+#rgwslqazli .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1795,11 +1807,11 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   width: 100%;
 }
 
-#uyuowlbqmy .gt_spanner_row {
+#rgwslqazli .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#uyuowlbqmy .gt_group_heading {
+#rgwslqazli .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1825,7 +1837,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   text-align: left;
 }
 
-#uyuowlbqmy .gt_empty_group_heading {
+#rgwslqazli .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1840,15 +1852,15 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   vertical-align: middle;
 }
 
-#uyuowlbqmy .gt_from_md > :first-child {
+#rgwslqazli .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#uyuowlbqmy .gt_from_md > :last-child {
+#rgwslqazli .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#uyuowlbqmy .gt_row {
+#rgwslqazli .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1867,7 +1879,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   overflow-x: hidden;
 }
 
-#uyuowlbqmy .gt_stub {
+#rgwslqazli .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1880,7 +1892,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#uyuowlbqmy .gt_stub_row_group {
+#rgwslqazli .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1894,15 +1906,15 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   vertical-align: top;
 }
 
-#uyuowlbqmy .gt_row_group_first td {
+#rgwslqazli .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#uyuowlbqmy .gt_row_group_first th {
+#rgwslqazli .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#uyuowlbqmy .gt_summary_row {
+#rgwslqazli .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1912,16 +1924,16 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#uyuowlbqmy .gt_first_summary_row {
+#rgwslqazli .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_first_summary_row.thick {
+#rgwslqazli .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#uyuowlbqmy .gt_last_summary_row {
+#rgwslqazli .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1931,7 +1943,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-bottom-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_grand_summary_row {
+#rgwslqazli .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1941,7 +1953,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#uyuowlbqmy .gt_first_grand_summary_row {
+#rgwslqazli .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1951,7 +1963,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-top-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_last_grand_summary_row_top {
+#rgwslqazli .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1961,11 +1973,11 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-bottom-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_striped {
+#rgwslqazli .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#uyuowlbqmy .gt_table_body {
+#rgwslqazli .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1974,7 +1986,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-bottom-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_footnotes {
+#rgwslqazli .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1988,7 +2000,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-right-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_footnote {
+#rgwslqazli .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1997,7 +2009,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#uyuowlbqmy .gt_sourcenotes {
+#rgwslqazli .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2011,7 +2023,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-right-color: #D3D3D3;
 }
 
-#uyuowlbqmy .gt_sourcenote {
+#rgwslqazli .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2019,72 +2031,72 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#uyuowlbqmy .gt_left {
+#rgwslqazli .gt_left {
   text-align: left;
 }
 
-#uyuowlbqmy .gt_center {
+#rgwslqazli .gt_center {
   text-align: center;
 }
 
-#uyuowlbqmy .gt_right {
+#rgwslqazli .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#uyuowlbqmy .gt_font_normal {
+#rgwslqazli .gt_font_normal {
   font-weight: normal;
 }
 
-#uyuowlbqmy .gt_font_bold {
+#rgwslqazli .gt_font_bold {
   font-weight: bold;
 }
 
-#uyuowlbqmy .gt_font_italic {
+#rgwslqazli .gt_font_italic {
   font-style: italic;
 }
 
-#uyuowlbqmy .gt_super {
+#rgwslqazli .gt_super {
   font-size: 65%;
 }
 
-#uyuowlbqmy .gt_footnote_marks {
+#rgwslqazli .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#uyuowlbqmy .gt_asterisk {
+#rgwslqazli .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#uyuowlbqmy .gt_indent_1 {
+#rgwslqazli .gt_indent_1 {
   text-indent: 5px;
 }
 
-#uyuowlbqmy .gt_indent_2 {
+#rgwslqazli .gt_indent_2 {
   text-indent: 10px;
 }
 
-#uyuowlbqmy .gt_indent_3 {
+#rgwslqazli .gt_indent_3 {
   text-indent: 15px;
 }
 
-#uyuowlbqmy .gt_indent_4 {
+#rgwslqazli .gt_indent_4 {
   text-indent: 20px;
 }
 
-#uyuowlbqmy .gt_indent_5 {
+#rgwslqazli .gt_indent_5 {
   text-indent: 25px;
 }
 
-#uyuowlbqmy .katex-display {
+#rgwslqazli .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#uyuowlbqmy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#rgwslqazli div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2197,23 +2209,23 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
 </figcaption>
 <div aria-describedby="tbl-measurements-percast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="tllzmzeslj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tllzmzeslj table {
+<div id="qaevohshmy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qaevohshmy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tllzmzeslj thead, #tllzmzeslj tbody, #tllzmzeslj tfoot, #tllzmzeslj tr, #tllzmzeslj td, #tllzmzeslj th {
+#qaevohshmy thead, #qaevohshmy tbody, #qaevohshmy tfoot, #qaevohshmy tr, #qaevohshmy td, #qaevohshmy th {
   border-style: none;
 }
 
-#tllzmzeslj p {
+#qaevohshmy p {
   margin: 0;
   padding: 0;
 }
 
-#tllzmzeslj .gt_table {
+#qaevohshmy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2239,12 +2251,12 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-left-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_caption {
+#qaevohshmy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tllzmzeslj .gt_title {
+#qaevohshmy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2256,7 +2268,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-bottom-width: 0;
 }
 
-#tllzmzeslj .gt_subtitle {
+#qaevohshmy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2268,7 +2280,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-top-width: 0;
 }
 
-#tllzmzeslj .gt_heading {
+#qaevohshmy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2280,13 +2292,13 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-right-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_bottom_border {
+#qaevohshmy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_col_headings {
+#qaevohshmy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2301,7 +2313,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-right-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_col_heading {
+#qaevohshmy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2321,7 +2333,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   overflow-x: hidden;
 }
 
-#tllzmzeslj .gt_column_spanner_outer {
+#qaevohshmy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2333,15 +2345,15 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 4px;
 }
 
-#tllzmzeslj .gt_column_spanner_outer:first-child {
+#qaevohshmy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tllzmzeslj .gt_column_spanner_outer:last-child {
+#qaevohshmy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tllzmzeslj .gt_column_spanner {
+#qaevohshmy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2353,11 +2365,11 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   width: 100%;
 }
 
-#tllzmzeslj .gt_spanner_row {
+#qaevohshmy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tllzmzeslj .gt_group_heading {
+#qaevohshmy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2383,7 +2395,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   text-align: left;
 }
 
-#tllzmzeslj .gt_empty_group_heading {
+#qaevohshmy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2398,15 +2410,15 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   vertical-align: middle;
 }
 
-#tllzmzeslj .gt_from_md > :first-child {
+#qaevohshmy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tllzmzeslj .gt_from_md > :last-child {
+#qaevohshmy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tllzmzeslj .gt_row {
+#qaevohshmy .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -2425,7 +2437,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   overflow-x: hidden;
 }
 
-#tllzmzeslj .gt_stub {
+#qaevohshmy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2438,7 +2450,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#tllzmzeslj .gt_stub_row_group {
+#qaevohshmy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2452,15 +2464,15 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   vertical-align: top;
 }
 
-#tllzmzeslj .gt_row_group_first td {
+#qaevohshmy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tllzmzeslj .gt_row_group_first th {
+#qaevohshmy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tllzmzeslj .gt_summary_row {
+#qaevohshmy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2470,16 +2482,16 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#tllzmzeslj .gt_first_summary_row {
+#qaevohshmy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_first_summary_row.thick {
+#qaevohshmy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tllzmzeslj .gt_last_summary_row {
+#qaevohshmy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2489,7 +2501,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-bottom-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_grand_summary_row {
+#qaevohshmy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2499,7 +2511,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#tllzmzeslj .gt_first_grand_summary_row {
+#qaevohshmy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2509,7 +2521,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-top-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_last_grand_summary_row_top {
+#qaevohshmy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2519,11 +2531,11 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-bottom-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_striped {
+#qaevohshmy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tllzmzeslj .gt_table_body {
+#qaevohshmy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2532,7 +2544,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-bottom-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_footnotes {
+#qaevohshmy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2546,7 +2558,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-right-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_footnote {
+#qaevohshmy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2555,7 +2567,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#tllzmzeslj .gt_sourcenotes {
+#qaevohshmy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2569,7 +2581,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-right-color: #D3D3D3;
 }
 
-#tllzmzeslj .gt_sourcenote {
+#qaevohshmy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2577,72 +2589,72 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#tllzmzeslj .gt_left {
+#qaevohshmy .gt_left {
   text-align: left;
 }
 
-#tllzmzeslj .gt_center {
+#qaevohshmy .gt_center {
   text-align: center;
 }
 
-#tllzmzeslj .gt_right {
+#qaevohshmy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tllzmzeslj .gt_font_normal {
+#qaevohshmy .gt_font_normal {
   font-weight: normal;
 }
 
-#tllzmzeslj .gt_font_bold {
+#qaevohshmy .gt_font_bold {
   font-weight: bold;
 }
 
-#tllzmzeslj .gt_font_italic {
+#qaevohshmy .gt_font_italic {
   font-style: italic;
 }
 
-#tllzmzeslj .gt_super {
+#qaevohshmy .gt_super {
   font-size: 65%;
 }
 
-#tllzmzeslj .gt_footnote_marks {
+#qaevohshmy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tllzmzeslj .gt_asterisk {
+#qaevohshmy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tllzmzeslj .gt_indent_1 {
+#qaevohshmy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tllzmzeslj .gt_indent_2 {
+#qaevohshmy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tllzmzeslj .gt_indent_3 {
+#qaevohshmy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tllzmzeslj .gt_indent_4 {
+#qaevohshmy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tllzmzeslj .gt_indent_5 {
+#qaevohshmy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tllzmzeslj .katex-display {
+#qaevohshmy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tllzmzeslj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qaevohshmy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2759,14 +2771,14 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
 </section>
 <section id="a-face-for-every-measurement-page" class="level3" data-number="4.2.12">
 <h3 data-number="4.2.12" class="anchored" data-anchor-id="a-face-for-every-measurement-page"><span class="header-section-number">4.2.12</span> A face for every measurement page</h3>
-<p>Every measurement page at <a href="https://calcofi.io/measurements/">calcofi.io/measurements/{key}/</a> carries the catalog above, and beneath it a face that answers three questions in one glance: what the thing is, how CalCOFI takes it, and why it matters (<a href="#fig-measurement-face" class="quarto-xref">Figure&nbsp;<span>4.3</span></a>). <strong>What</strong> follows NERC’s own identity chain — a P01 concept’s <code>sameAs</code> link to a chemical entity in ChEBI, or a biological one in WoRMS — down to a structure drawn from ChEBI’s own coordinates, in the page’s own ink; a mixture such as salinity shows its composition instead, the mass fractions of TEOS-10’s Reference-Composition Salinity Scale <span class="citation" data-cites="millero2008">(<a href="refs.html#ref-millero2008" role="doc-biblioref">Millero et al. 2008</a>)</span> rather than a single molecule, and a property with no chemical identity of its own shows its familiar scale alone. <strong>How</strong> comes from <code>metadata/measurement_method.csv</code>, one row per dataset and measurement key naming the platform, the instrument, the principle, and a link into the method’s own section of calcofi.org, styled like the front door’s pins. <strong>Why</strong> is one sentence stitched from the NERC definition, the release record’s own anomaly for every depth band where the quantity is measured against its climatology, and a single authored, cited line picked as the best one-sentence answer; the alternatives not picked — a second authored line, the GOOS essential-ocean-variable question, the Wikipedia lead — wait one click away in a collapsed panel, the same idiom the datasets catalog uses for what is “not yet in the database.” A key with no NERC concept of its own — an instrument voltage, an estimate, a sensor pair’s average — borrows the face of the quantity it stands in for and says so on the page, rather than showing a face for a concept it does not carry. None of this is typed into the page: the sidecar (<code>measurements_media.json</code>) is fetched by the landing repo’s own scripts whenever a release adds a key it lacks, keyed by measurement key beside the catalog, and a key without media renders exactly as it does today (<code>metadata-registries</code> skill, <em>Measurement faces</em>).</p>
+<p>Every measurement page at <a href="https://calcofi.io/measurements/">calcofi.io/measurements/{key}/</a> carries the catalog above, and beneath it a face that answers three questions in one glance: what the thing is, how CalCOFI takes it, and why it matters (<a href="#fig-measurement-face" class="quarto-xref">Figure&nbsp;<span>4.4</span></a>). <strong>What</strong> follows NERC’s own identity chain — a P01 concept’s <code>sameAs</code> link to a chemical entity in ChEBI, or a biological one in WoRMS — down to a structure drawn from ChEBI’s own coordinates, in the page’s own ink; a mixture such as salinity shows its composition instead, the mass fractions of TEOS-10’s Reference-Composition Salinity Scale <span class="citation" data-cites="millero2008">(<a href="refs.html#ref-millero2008" role="doc-biblioref">Millero et al. 2008</a>)</span> rather than a single molecule, and a property with no chemical identity of its own shows its familiar scale alone. <strong>How</strong> comes from <code>metadata/measurement_method.csv</code>, one row per dataset and measurement key naming the platform, the instrument, the principle, and a link into the method’s own section of calcofi.org, styled like the front door’s pins. <strong>Why</strong> is one sentence stitched from the NERC definition, the release record’s own anomaly for every depth band where the quantity is measured against its climatology, and a single authored, cited line picked as the best one-sentence answer; the alternatives not picked — a second authored line, the GOOS essential-ocean-variable question, the Wikipedia lead — wait one click away in a collapsed panel, the same idiom the datasets catalog uses for what is “not yet in the database.” A key with no NERC concept of its own — an instrument voltage, an estimate, a sensor pair’s average — borrows the face of the quantity it stands in for and says so on the page, rather than showing a face for a concept it does not carry. None of this is typed into the page: the sidecar (<code>measurements_media.json</code>) is fetched by the landing repo’s own scripts whenever a release adds a key it lacks, keyed by measurement key beside the catalog, and a key without media renders exactly as it does today (<code>metadata-registries</code> skill, <em>Measurement faces</em>).</p>
 <div id="fig-measurement-face" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-measurement-face-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="figs/db/measurement_face.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;4.3: The page head, composed: the existing crumb, label, NERC ids and stats band, with a new face row beneath it — a molecule drawn from ChEBI’s own coordinates in the page’s own ink, a link to the method on calcofi.org, and a sentence stitched from the NERC definition, the release record and an authored, cited line, each part underlined in the colour of its source — the live nitrate page at calcofi.io, light theme, 2026-09-12."><img src="figs/db/measurement_face.png" class="img-fluid figure-img" style="width:60.0%"></a>
+<a href="figs/db/measurement_face.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;4.4: The page head, composed: the existing crumb, label, NERC ids and stats band, with a new face row beneath it — a molecule drawn from ChEBI’s own coordinates in the page’s own ink, a link to the method on calcofi.org, and a sentence stitched from the NERC definition, the release record and an authored, cited line, each part underlined in the colour of its source — the live nitrate page at calcofi.io, light theme, 2026-09-12."><img src="figs/db/measurement_face.png" class="img-fluid figure-img" style="width:60.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-measurement-face-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.3: The page head, composed: the existing crumb, label, NERC ids and stats band, with a new face row beneath it — a molecule drawn from ChEBI’s own coordinates in the page’s own ink, a link to the method on calcofi.org, and a sentence stitched from the NERC definition, the release record and an authored, cited line, each part underlined in the colour of its source — the live nitrate page at calcofi.io, light theme, 2026-09-12.
+Figure&nbsp;4.4: The page head, composed: the existing crumb, label, NERC ids and stats band, with a new face row beneath it — a molecule drawn from ChEBI’s own coordinates in the page’s own ink, a link to the method on calcofi.org, and a sentence stitched from the NERC definition, the release record and an authored, cited line, each part underlined in the colour of its source — the live nitrate page at calcofi.io, light theme, 2026-09-12.
 </figcaption>
 </figure>
 </div>
@@ -2981,18 +2993,18 @@ of Fish and Wildlife. https://doi.org/10.5281/zenodo.22514953</code></pre>
 <section id="publishing-to-portals" class="level3" data-number="4.3.7">
 <h3 data-number="4.3.7" class="anchored" data-anchor-id="publishing-to-portals"><span class="header-section-number">4.3.7</span> Publishing to portals</h3>
 <p>Workflows in <code>workflows/publish_to-*.qmd</code> push selected tables to external portals — ERDDAP, EDI, OBIS — and write netCDF for the archives. They read the release <code>catalog.json</code> and <code>metadata.json</code> to assemble Ecological Metadata Language (EML), ERDDAP <code>datasets.xml</code> entries and netCDF attributes, so a description written once in a metadata registry reaches every portal without re-keying, and so no publish notebook builds a parquet path by hand.</p>
-<p>The netCDF, ERDDAP, EDI and OBIS publishers are all <strong>generic</strong> — parameterised by dataset, driven by the release; the OBIS one (<code>publish_to-obis.qmd</code>, 2026-09-05) retired the per-dataset ichthyoplankton notebook. See <a href="#darwin-core-obis-env-data-mapping">Darwin Core / OBIS ENV-DATA mapping</a> for what it reads, and <a href="./portals.html#obis">Portals</a> for the publishing steps. All four run after every promoted release and rebuild a dataset’s output only when its rows, metadata or the publisher’s code changed; <code>publish_status.qmd</code> then lists which portal copies are due a fresh upload (<a href="./portals.html#publish-after-release">Portals</a>).</p>
+<p>The netCDF, ERDDAP, EDI and OBIS publishers are all <strong>generic</strong> — parameterised by dataset, driven by the release; the OBIS one (<code>publish_to-obis.qmd</code>, 2026-09-05) retired the per-dataset ichthyoplankton notebook. See <a href="#darwin-core-obis-env-data-mapping">Darwin Core / OBIS-ENV-DATA mapping</a> for what it reads, and <a href="./portals.html#obis">Portals</a> for the publishing steps. All four run after every promoted release and rebuild a dataset’s output only when its rows, metadata or the publisher’s code changed; <code>publish_status.qmd</code> then lists which portal copies are due a fresh upload (<a href="./portals.html#publish-after-release">Portals</a>).</p>
 <p><strong>ERDDAP</strong> (<code>publish_to-erddap.qmd</code>) discovers one config block per <code>dataset_key</code> from what the core actually holds, rather than a hand-maintained table list, and executes every view against the real release before writing its XML. Since the pre-release plan D-S1/D-S3 (2026-09) the <code>{dataset_key}</code> observation grain reads <code>obs_bio</code> (bio datasets) or <code>obs_env</code> (env datasets) through the release catalog (<code>calcofi4r::cc_release_sources()</code>) — never a hand-built <code>releases/{v}/parquet</code> path — carrying the sample’s own gear and effort (<code>tow_type</code>, <code>std_haul_factor</code>, <code>prop_sorted</code>, <code>volume_sampled_m3</code>) and the two canonical densities (<code>density_per_10m2</code>, <code>density_per_1000m3</code>, <code>effort_class</code>) inline, plus <code>flag_values</code>/<code>flag_meanings</code> on <code>measurement_qual</code> from <code>metadata/measurement_qual.csv</code>. A release cut before D-S1 (no <code>obs_bio</code>/<code>obs_env</code> in its catalog) falls back to the deprecated <code>obs</code> objects, with no effort/density columns.</p>
 </section>
 </section>
 <section id="darwin-core-obis-env-data-mapping" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="darwin-core-obis-env-data-mapping"><span class="header-section-number">4.4</span> Darwin Core / OBIS ENV-DATA mapping</h2>
-<p>The core model was designed against the <a href="https://doi.org/10.3389/fmars.2018.00251">OBIS ENV-DATA</a> pattern described by <span class="citation" data-cites="depooter2017">De Pooter et al. (<a href="refs.html#ref-depooter2017" role="doc-biblioref">2017</a>)</span>, so the shapes map one to one: <code>sample</code>’s adjacency list <strong>is</strong> an Event core, <code>obs</code>’s bio rows <strong>are</strong> an Occurrence extension, and the two measurement grains <strong>are</strong> extended Measurement-or-Fact tables. What was missing was never the shape — it was the <em>vocabulary</em>: an export had to guess which controlled term a CalCOFI measurement name meant, and the ichthyoplankton OBIS notebook did not guess, it wrote <code>measurementTypeID = NA</code>.</p>
+<h2 data-number="4.4" class="anchored" data-anchor-id="darwin-core-obis-env-data-mapping"><span class="header-section-number">4.4</span> Darwin Core / OBIS-ENV-DATA mapping</h2>
+<p>The core model was designed against the <a href="https://doi.org/10.3897/BDJ.5.e10989">OBIS-ENV-DATA</a> pattern described by <span class="citation" data-cites="depooter2017">De Pooter et al. (<a href="refs.html#ref-depooter2017" role="doc-biblioref">2017</a>)</span>, so the shapes map one to one (<a href="#fig-core-obis" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>): <code>sample</code>’s adjacency list <strong>is</strong> an Event core, <code>obs</code>’s bio rows <strong>are</strong> an Occurrence extension, and the two measurement grains <strong>are</strong> extended Measurement-or-Fact tables. What was missing was never the shape — it was the <em>vocabulary</em>: an export had to guess which controlled term a CalCOFI measurement name meant, and the ichthyoplankton OBIS notebook did not guess, it wrote <code>measurementTypeID = NA</code>.</p>
 <p>The ids now live in the registries the release already publishes, so a portal export is a lookup rather than a judgement.</p>
 <div id="tbl-dwc" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dwc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.6: How each core table publishes as Darwin Core under the OBIS ENV-DATA pattern.
+Table&nbsp;4.6: How each core table publishes as Darwin Core under the OBIS-ENV-DATA pattern.
 </figcaption>
 <div aria-describedby="tbl-dwc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -3004,7 +3016,7 @@ Table&nbsp;4.6: How each core table publishes as Darwin Core under the OBIS ENV-
 <thead>
 <tr class="header">
 <th>CalCOFI</th>
-<th>Darwin Core / OBIS ENV-DATA</th>
+<th>Darwin Core / OBIS-ENV-DATA</th>
 <th>how it is constructed</th>
 </tr>
 </thead>

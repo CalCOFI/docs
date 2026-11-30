@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-14260243e6d0364e05546eca9ea45ea1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fa1f9440a000669ed37e835606f112f5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-14260243e6d0364e05546eca9ea45ea1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d08901a495b3b1d971581acfb8d52e5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-72ace7753b36a7e6bde78ebbf53f06de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d08901a495b3b1d971581acfb8d52e5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -784,7 +784,7 @@ Table&nbsp;5.1: What each column-name suffix promises about the value the column
 </section>
 <section id="the-contract-per-table" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="the-contract-per-table"><span class="header-section-number">5.2</span> The contract, per table</h2>
-<p>Every released table declares a primary key, and every foreign key between released tables — every arrow in <a href="db.html#fig-core-erd" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>, the core family’s diagram in the <a href="./db.html">Database</a> chapter — is declared in the release’s <code>relationships.json</code> (<code>calcofi4db::core_relationships()</code> for the core family and the tables the release builds; <code>metadata/relationships_cross.csv</code> for the edges that cross datasets). <a href="#tbl-contract" class="quarto-xref">Table&nbsp;<span>5.2</span></a> reads that file for v2026.11.26.</p>
+<p>Every released table declares a primary key, and every foreign key between released tables — every arrow in <a href="db.html#fig-core-erd" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>, the core family’s diagram in the <a href="./db.html">Database</a> chapter — is declared in the release’s <code>relationships.json</code> (<code>calcofi4db::core_relationships()</code> for the core family and the tables the release builds; <code>metadata/relationships_cross.csv</code> for the edges that cross datasets). <a href="#tbl-contract" class="quarto-xref">Table&nbsp;<span>5.2</span></a> reads that file for v2026.11.26.</p>
 <div class="cell">
 <div id="tbl-contract" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -793,23 +793,23 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
 </figcaption>
 <div aria-describedby="tbl-contract-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="qfvpysrqzp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qfvpysrqzp table {
+<div id="tcilcmywtf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tcilcmywtf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qfvpysrqzp thead, #qfvpysrqzp tbody, #qfvpysrqzp tfoot, #qfvpysrqzp tr, #qfvpysrqzp td, #qfvpysrqzp th {
+#tcilcmywtf thead, #tcilcmywtf tbody, #tcilcmywtf tfoot, #tcilcmywtf tr, #tcilcmywtf td, #tcilcmywtf th {
   border-style: none;
 }
 
-#qfvpysrqzp p {
+#tcilcmywtf p {
   margin: 0;
   padding: 0;
 }
 
-#qfvpysrqzp .gt_table {
+#tcilcmywtf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -835,12 +835,12 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-left-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_caption {
+#tcilcmywtf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qfvpysrqzp .gt_title {
+#tcilcmywtf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -852,7 +852,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-bottom-width: 0;
 }
 
-#qfvpysrqzp .gt_subtitle {
+#tcilcmywtf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -864,7 +864,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-top-width: 0;
 }
 
-#qfvpysrqzp .gt_heading {
+#tcilcmywtf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -876,13 +876,13 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-right-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_bottom_border {
+#tcilcmywtf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_col_headings {
+#tcilcmywtf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -897,7 +897,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-right-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_col_heading {
+#tcilcmywtf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -917,7 +917,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   overflow-x: hidden;
 }
 
-#qfvpysrqzp .gt_column_spanner_outer {
+#tcilcmywtf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -929,15 +929,15 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   padding-right: 4px;
 }
 
-#qfvpysrqzp .gt_column_spanner_outer:first-child {
+#tcilcmywtf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qfvpysrqzp .gt_column_spanner_outer:last-child {
+#tcilcmywtf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qfvpysrqzp .gt_column_spanner {
+#tcilcmywtf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -949,11 +949,11 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   width: 100%;
 }
 
-#qfvpysrqzp .gt_spanner_row {
+#tcilcmywtf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qfvpysrqzp .gt_group_heading {
+#tcilcmywtf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -979,7 +979,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   text-align: left;
 }
 
-#qfvpysrqzp .gt_empty_group_heading {
+#tcilcmywtf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -994,15 +994,15 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   vertical-align: middle;
 }
 
-#qfvpysrqzp .gt_from_md > :first-child {
+#tcilcmywtf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qfvpysrqzp .gt_from_md > :last-child {
+#tcilcmywtf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qfvpysrqzp .gt_row {
+#tcilcmywtf .gt_row {
   padding-top: 4px;
   padding-bottom: 4px;
   padding-left: 5px;
@@ -1021,7 +1021,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   overflow-x: hidden;
 }
 
-#qfvpysrqzp .gt_stub {
+#tcilcmywtf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1034,7 +1034,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   padding-right: 5px;
 }
 
-#qfvpysrqzp .gt_stub_row_group {
+#tcilcmywtf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1048,15 +1048,15 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   vertical-align: top;
 }
 
-#qfvpysrqzp .gt_row_group_first td {
+#tcilcmywtf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qfvpysrqzp .gt_row_group_first th {
+#tcilcmywtf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qfvpysrqzp .gt_summary_row {
+#tcilcmywtf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1066,16 +1066,16 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   padding-right: 5px;
 }
 
-#qfvpysrqzp .gt_first_summary_row {
+#tcilcmywtf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_first_summary_row.thick {
+#tcilcmywtf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qfvpysrqzp .gt_last_summary_row {
+#tcilcmywtf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1085,7 +1085,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-bottom-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_grand_summary_row {
+#tcilcmywtf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1095,7 +1095,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   padding-right: 5px;
 }
 
-#qfvpysrqzp .gt_first_grand_summary_row {
+#tcilcmywtf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1105,7 +1105,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-top-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_last_grand_summary_row_top {
+#tcilcmywtf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1115,11 +1115,11 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-bottom-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_striped {
+#tcilcmywtf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qfvpysrqzp .gt_table_body {
+#tcilcmywtf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1128,7 +1128,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-bottom-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_footnotes {
+#tcilcmywtf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1142,7 +1142,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-right-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_footnote {
+#tcilcmywtf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1151,7 +1151,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   padding-right: 5px;
 }
 
-#qfvpysrqzp .gt_sourcenotes {
+#tcilcmywtf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1165,7 +1165,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   border-right-color: #D3D3D3;
 }
 
-#qfvpysrqzp .gt_sourcenote {
+#tcilcmywtf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1173,72 +1173,72 @@ Table&nbsp;5.2: Keys declared for every table of v2026.11.26. A NULL in a foreig
   padding-right: 5px;
 }
 
-#qfvpysrqzp .gt_left {
+#tcilcmywtf .gt_left {
   text-align: left;
 }
 
-#qfvpysrqzp .gt_center {
+#tcilcmywtf .gt_center {
   text-align: center;
 }
 
-#qfvpysrqzp .gt_right {
+#tcilcmywtf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qfvpysrqzp .gt_font_normal {
+#tcilcmywtf .gt_font_normal {
   font-weight: normal;
 }
 
-#qfvpysrqzp .gt_font_bold {
+#tcilcmywtf .gt_font_bold {
   font-weight: bold;
 }
 
-#qfvpysrqzp .gt_font_italic {
+#tcilcmywtf .gt_font_italic {
   font-style: italic;
 }
 
-#qfvpysrqzp .gt_super {
+#tcilcmywtf .gt_super {
   font-size: 65%;
 }
 
-#qfvpysrqzp .gt_footnote_marks {
+#tcilcmywtf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qfvpysrqzp .gt_asterisk {
+#tcilcmywtf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qfvpysrqzp .gt_indent_1 {
+#tcilcmywtf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qfvpysrqzp .gt_indent_2 {
+#tcilcmywtf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qfvpysrqzp .gt_indent_3 {
+#tcilcmywtf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qfvpysrqzp .gt_indent_4 {
+#tcilcmywtf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qfvpysrqzp .gt_indent_5 {
+#tcilcmywtf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qfvpysrqzp .katex-display {
+#tcilcmywtf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qfvpysrqzp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tcilcmywtf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1509,23 +1509,23 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 </figcaption>
 <div aria-describedby="tbl-pk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="utilfckgeh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#utilfckgeh table {
+<div id="auvcymokjn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#auvcymokjn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#utilfckgeh thead, #utilfckgeh tbody, #utilfckgeh tfoot, #utilfckgeh tr, #utilfckgeh td, #utilfckgeh th {
+#auvcymokjn thead, #auvcymokjn tbody, #auvcymokjn tfoot, #auvcymokjn tr, #auvcymokjn td, #auvcymokjn th {
   border-style: none;
 }
 
-#utilfckgeh p {
+#auvcymokjn p {
   margin: 0;
   padding: 0;
 }
 
-#utilfckgeh .gt_table {
+#auvcymokjn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1551,12 +1551,12 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-left-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_caption {
+#auvcymokjn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#utilfckgeh .gt_title {
+#auvcymokjn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1568,7 +1568,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-bottom-width: 0;
 }
 
-#utilfckgeh .gt_subtitle {
+#auvcymokjn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1580,7 +1580,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-top-width: 0;
 }
 
-#utilfckgeh .gt_heading {
+#auvcymokjn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1592,13 +1592,13 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-right-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_bottom_border {
+#auvcymokjn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_col_headings {
+#auvcymokjn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1613,7 +1613,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-right-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_col_heading {
+#auvcymokjn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1633,7 +1633,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   overflow-x: hidden;
 }
 
-#utilfckgeh .gt_column_spanner_outer {
+#auvcymokjn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1645,15 +1645,15 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 4px;
 }
 
-#utilfckgeh .gt_column_spanner_outer:first-child {
+#auvcymokjn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#utilfckgeh .gt_column_spanner_outer:last-child {
+#auvcymokjn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#utilfckgeh .gt_column_spanner {
+#auvcymokjn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1665,11 +1665,11 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   width: 100%;
 }
 
-#utilfckgeh .gt_spanner_row {
+#auvcymokjn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#utilfckgeh .gt_group_heading {
+#auvcymokjn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1695,7 +1695,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   text-align: left;
 }
 
-#utilfckgeh .gt_empty_group_heading {
+#auvcymokjn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1710,15 +1710,15 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   vertical-align: middle;
 }
 
-#utilfckgeh .gt_from_md > :first-child {
+#auvcymokjn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#utilfckgeh .gt_from_md > :last-child {
+#auvcymokjn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#utilfckgeh .gt_row {
+#auvcymokjn .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -1737,7 +1737,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   overflow-x: hidden;
 }
 
-#utilfckgeh .gt_stub {
+#auvcymokjn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1750,7 +1750,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#utilfckgeh .gt_stub_row_group {
+#auvcymokjn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1764,15 +1764,15 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   vertical-align: top;
 }
 
-#utilfckgeh .gt_row_group_first td {
+#auvcymokjn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#utilfckgeh .gt_row_group_first th {
+#auvcymokjn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#utilfckgeh .gt_summary_row {
+#auvcymokjn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1782,16 +1782,16 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#utilfckgeh .gt_first_summary_row {
+#auvcymokjn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_first_summary_row.thick {
+#auvcymokjn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#utilfckgeh .gt_last_summary_row {
+#auvcymokjn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1801,7 +1801,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-bottom-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_grand_summary_row {
+#auvcymokjn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1811,7 +1811,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#utilfckgeh .gt_first_grand_summary_row {
+#auvcymokjn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1821,7 +1821,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-top-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_last_grand_summary_row_top {
+#auvcymokjn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1831,11 +1831,11 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-bottom-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_striped {
+#auvcymokjn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#utilfckgeh .gt_table_body {
+#auvcymokjn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1844,7 +1844,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-bottom-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_footnotes {
+#auvcymokjn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1858,7 +1858,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-right-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_footnote {
+#auvcymokjn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1867,7 +1867,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#utilfckgeh .gt_sourcenotes {
+#auvcymokjn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1881,7 +1881,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-right-color: #D3D3D3;
 }
 
-#utilfckgeh .gt_sourcenote {
+#auvcymokjn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1889,72 +1889,72 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#utilfckgeh .gt_left {
+#auvcymokjn .gt_left {
   text-align: left;
 }
 
-#utilfckgeh .gt_center {
+#auvcymokjn .gt_center {
   text-align: center;
 }
 
-#utilfckgeh .gt_right {
+#auvcymokjn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#utilfckgeh .gt_font_normal {
+#auvcymokjn .gt_font_normal {
   font-weight: normal;
 }
 
-#utilfckgeh .gt_font_bold {
+#auvcymokjn .gt_font_bold {
   font-weight: bold;
 }
 
-#utilfckgeh .gt_font_italic {
+#auvcymokjn .gt_font_italic {
   font-style: italic;
 }
 
-#utilfckgeh .gt_super {
+#auvcymokjn .gt_super {
   font-size: 65%;
 }
 
-#utilfckgeh .gt_footnote_marks {
+#auvcymokjn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#utilfckgeh .gt_asterisk {
+#auvcymokjn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#utilfckgeh .gt_indent_1 {
+#auvcymokjn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#utilfckgeh .gt_indent_2 {
+#auvcymokjn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#utilfckgeh .gt_indent_3 {
+#auvcymokjn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#utilfckgeh .gt_indent_4 {
+#auvcymokjn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#utilfckgeh .gt_indent_5 {
+#auvcymokjn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#utilfckgeh .katex-display {
+#auvcymokjn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#utilfckgeh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#auvcymokjn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2232,23 +2232,23 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
 </figcaption>
 <div aria-describedby="tbl-fk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="imnjhkavay" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#imnjhkavay table {
+<div id="kzqhkalzgd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kzqhkalzgd table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#imnjhkavay thead, #imnjhkavay tbody, #imnjhkavay tfoot, #imnjhkavay tr, #imnjhkavay td, #imnjhkavay th {
+#kzqhkalzgd thead, #kzqhkalzgd tbody, #kzqhkalzgd tfoot, #kzqhkalzgd tr, #kzqhkalzgd td, #kzqhkalzgd th {
   border-style: none;
 }
 
-#imnjhkavay p {
+#kzqhkalzgd p {
   margin: 0;
   padding: 0;
 }
 
-#imnjhkavay .gt_table {
+#kzqhkalzgd .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2274,12 +2274,12 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-left-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_caption {
+#kzqhkalzgd .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#imnjhkavay .gt_title {
+#kzqhkalzgd .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2291,7 +2291,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-bottom-width: 0;
 }
 
-#imnjhkavay .gt_subtitle {
+#kzqhkalzgd .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2303,7 +2303,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-top-width: 0;
 }
 
-#imnjhkavay .gt_heading {
+#kzqhkalzgd .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2315,13 +2315,13 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-right-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_bottom_border {
+#kzqhkalzgd .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_col_headings {
+#kzqhkalzgd .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2336,7 +2336,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-right-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_col_heading {
+#kzqhkalzgd .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2356,7 +2356,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   overflow-x: hidden;
 }
 
-#imnjhkavay .gt_column_spanner_outer {
+#kzqhkalzgd .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2368,15 +2368,15 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 4px;
 }
 
-#imnjhkavay .gt_column_spanner_outer:first-child {
+#kzqhkalzgd .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#imnjhkavay .gt_column_spanner_outer:last-child {
+#kzqhkalzgd .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#imnjhkavay .gt_column_spanner {
+#kzqhkalzgd .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2388,11 +2388,11 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   width: 100%;
 }
 
-#imnjhkavay .gt_spanner_row {
+#kzqhkalzgd .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#imnjhkavay .gt_group_heading {
+#kzqhkalzgd .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2418,7 +2418,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   text-align: left;
 }
 
-#imnjhkavay .gt_empty_group_heading {
+#kzqhkalzgd .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2433,15 +2433,15 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   vertical-align: middle;
 }
 
-#imnjhkavay .gt_from_md > :first-child {
+#kzqhkalzgd .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#imnjhkavay .gt_from_md > :last-child {
+#kzqhkalzgd .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#imnjhkavay .gt_row {
+#kzqhkalzgd .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -2460,7 +2460,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   overflow-x: hidden;
 }
 
-#imnjhkavay .gt_stub {
+#kzqhkalzgd .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2473,7 +2473,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#imnjhkavay .gt_stub_row_group {
+#kzqhkalzgd .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2487,15 +2487,15 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   vertical-align: top;
 }
 
-#imnjhkavay .gt_row_group_first td {
+#kzqhkalzgd .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#imnjhkavay .gt_row_group_first th {
+#kzqhkalzgd .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#imnjhkavay .gt_summary_row {
+#kzqhkalzgd .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2505,16 +2505,16 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#imnjhkavay .gt_first_summary_row {
+#kzqhkalzgd .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_first_summary_row.thick {
+#kzqhkalzgd .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#imnjhkavay .gt_last_summary_row {
+#kzqhkalzgd .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2524,7 +2524,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-bottom-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_grand_summary_row {
+#kzqhkalzgd .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2534,7 +2534,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#imnjhkavay .gt_first_grand_summary_row {
+#kzqhkalzgd .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2544,7 +2544,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-top-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_last_grand_summary_row_top {
+#kzqhkalzgd .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2554,11 +2554,11 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-bottom-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_striped {
+#kzqhkalzgd .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#imnjhkavay .gt_table_body {
+#kzqhkalzgd .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2567,7 +2567,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-bottom-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_footnotes {
+#kzqhkalzgd .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2581,7 +2581,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-right-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_footnote {
+#kzqhkalzgd .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2590,7 +2590,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#imnjhkavay .gt_sourcenotes {
+#kzqhkalzgd .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2604,7 +2604,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-right-color: #D3D3D3;
 }
 
-#imnjhkavay .gt_sourcenote {
+#kzqhkalzgd .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2612,72 +2612,72 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#imnjhkavay .gt_left {
+#kzqhkalzgd .gt_left {
   text-align: left;
 }
 
-#imnjhkavay .gt_center {
+#kzqhkalzgd .gt_center {
   text-align: center;
 }
 
-#imnjhkavay .gt_right {
+#kzqhkalzgd .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#imnjhkavay .gt_font_normal {
+#kzqhkalzgd .gt_font_normal {
   font-weight: normal;
 }
 
-#imnjhkavay .gt_font_bold {
+#kzqhkalzgd .gt_font_bold {
   font-weight: bold;
 }
 
-#imnjhkavay .gt_font_italic {
+#kzqhkalzgd .gt_font_italic {
   font-style: italic;
 }
 
-#imnjhkavay .gt_super {
+#kzqhkalzgd .gt_super {
   font-size: 65%;
 }
 
-#imnjhkavay .gt_footnote_marks {
+#kzqhkalzgd .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#imnjhkavay .gt_asterisk {
+#kzqhkalzgd .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#imnjhkavay .gt_indent_1 {
+#kzqhkalzgd .gt_indent_1 {
   text-indent: 5px;
 }
 
-#imnjhkavay .gt_indent_2 {
+#kzqhkalzgd .gt_indent_2 {
   text-indent: 10px;
 }
 
-#imnjhkavay .gt_indent_3 {
+#kzqhkalzgd .gt_indent_3 {
   text-indent: 15px;
 }
 
-#imnjhkavay .gt_indent_4 {
+#kzqhkalzgd .gt_indent_4 {
   text-indent: 20px;
 }
 
-#imnjhkavay .gt_indent_5 {
+#kzqhkalzgd .gt_indent_5 {
   text-indent: 25px;
 }
 
-#imnjhkavay .katex-display {
+#kzqhkalzgd .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#imnjhkavay div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#kzqhkalzgd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3283,23 +3283,23 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
 </figcaption>
 <div aria-describedby="tbl-grid-moved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="jvuzqcibgm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#jvuzqcibgm table {
+<div id="iuouyprwtr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#iuouyprwtr table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#jvuzqcibgm thead, #jvuzqcibgm tbody, #jvuzqcibgm tfoot, #jvuzqcibgm tr, #jvuzqcibgm td, #jvuzqcibgm th {
+#iuouyprwtr thead, #iuouyprwtr tbody, #iuouyprwtr tfoot, #iuouyprwtr tr, #iuouyprwtr td, #iuouyprwtr th {
   border-style: none;
 }
 
-#jvuzqcibgm p {
+#iuouyprwtr p {
   margin: 0;
   padding: 0;
 }
 
-#jvuzqcibgm .gt_table {
+#iuouyprwtr .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3325,12 +3325,12 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-left-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_caption {
+#iuouyprwtr .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#jvuzqcibgm .gt_title {
+#iuouyprwtr .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3342,7 +3342,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-bottom-width: 0;
 }
 
-#jvuzqcibgm .gt_subtitle {
+#iuouyprwtr .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3354,7 +3354,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-top-width: 0;
 }
 
-#jvuzqcibgm .gt_heading {
+#iuouyprwtr .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3366,13 +3366,13 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-right-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_bottom_border {
+#iuouyprwtr .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_col_headings {
+#iuouyprwtr .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3387,7 +3387,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-right-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_col_heading {
+#iuouyprwtr .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3407,7 +3407,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   overflow-x: hidden;
 }
 
-#jvuzqcibgm .gt_column_spanner_outer {
+#iuouyprwtr .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3419,15 +3419,15 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   padding-right: 4px;
 }
 
-#jvuzqcibgm .gt_column_spanner_outer:first-child {
+#iuouyprwtr .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#jvuzqcibgm .gt_column_spanner_outer:last-child {
+#iuouyprwtr .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#jvuzqcibgm .gt_column_spanner {
+#iuouyprwtr .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3439,11 +3439,11 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   width: 100%;
 }
 
-#jvuzqcibgm .gt_spanner_row {
+#iuouyprwtr .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#jvuzqcibgm .gt_group_heading {
+#iuouyprwtr .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3469,7 +3469,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   text-align: left;
 }
 
-#jvuzqcibgm .gt_empty_group_heading {
+#iuouyprwtr .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3484,15 +3484,15 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   vertical-align: middle;
 }
 
-#jvuzqcibgm .gt_from_md > :first-child {
+#iuouyprwtr .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#jvuzqcibgm .gt_from_md > :last-child {
+#iuouyprwtr .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#jvuzqcibgm .gt_row {
+#iuouyprwtr .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -3511,7 +3511,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   overflow-x: hidden;
 }
 
-#jvuzqcibgm .gt_stub {
+#iuouyprwtr .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3524,7 +3524,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#jvuzqcibgm .gt_stub_row_group {
+#iuouyprwtr .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3538,15 +3538,15 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   vertical-align: top;
 }
 
-#jvuzqcibgm .gt_row_group_first td {
+#iuouyprwtr .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#jvuzqcibgm .gt_row_group_first th {
+#iuouyprwtr .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#jvuzqcibgm .gt_summary_row {
+#iuouyprwtr .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3556,16 +3556,16 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#jvuzqcibgm .gt_first_summary_row {
+#iuouyprwtr .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_first_summary_row.thick {
+#iuouyprwtr .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#jvuzqcibgm .gt_last_summary_row {
+#iuouyprwtr .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3575,7 +3575,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-bottom-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_grand_summary_row {
+#iuouyprwtr .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3585,7 +3585,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#jvuzqcibgm .gt_first_grand_summary_row {
+#iuouyprwtr .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3595,7 +3595,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-top-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_last_grand_summary_row_top {
+#iuouyprwtr .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3605,11 +3605,11 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-bottom-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_striped {
+#iuouyprwtr .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#jvuzqcibgm .gt_table_body {
+#iuouyprwtr .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3618,7 +3618,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-bottom-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_footnotes {
+#iuouyprwtr .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3632,7 +3632,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-right-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_footnote {
+#iuouyprwtr .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3641,7 +3641,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#jvuzqcibgm .gt_sourcenotes {
+#iuouyprwtr .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3655,7 +3655,7 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   border-right-color: #D3D3D3;
 }
 
-#jvuzqcibgm .gt_sourcenote {
+#iuouyprwtr .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3663,72 +3663,72 @@ Table&nbsp;5.6: The keys of v2026.11.26 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#jvuzqcibgm .gt_left {
+#iuouyprwtr .gt_left {
   text-align: left;
 }
 
-#jvuzqcibgm .gt_center {
+#iuouyprwtr .gt_center {
   text-align: center;
 }
 
-#jvuzqcibgm .gt_right {
+#iuouyprwtr .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#jvuzqcibgm .gt_font_normal {
+#iuouyprwtr .gt_font_normal {
   font-weight: normal;
 }
 
-#jvuzqcibgm .gt_font_bold {
+#iuouyprwtr .gt_font_bold {
   font-weight: bold;
 }
 
-#jvuzqcibgm .gt_font_italic {
+#iuouyprwtr .gt_font_italic {
   font-style: italic;
 }
 
-#jvuzqcibgm .gt_super {
+#iuouyprwtr .gt_super {
   font-size: 65%;
 }
 
-#jvuzqcibgm .gt_footnote_marks {
+#iuouyprwtr .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#jvuzqcibgm .gt_asterisk {
+#iuouyprwtr .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#jvuzqcibgm .gt_indent_1 {
+#iuouyprwtr .gt_indent_1 {
   text-indent: 5px;
 }
 
-#jvuzqcibgm .gt_indent_2 {
+#iuouyprwtr .gt_indent_2 {
   text-indent: 10px;
 }
 
-#jvuzqcibgm .gt_indent_3 {
+#iuouyprwtr .gt_indent_3 {
   text-indent: 15px;
 }
 
-#jvuzqcibgm .gt_indent_4 {
+#iuouyprwtr .gt_indent_4 {
   text-indent: 20px;
 }
 
-#jvuzqcibgm .gt_indent_5 {
+#iuouyprwtr .gt_indent_5 {
   text-indent: 25px;
 }
 
-#jvuzqcibgm .katex-display {
+#iuouyprwtr .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#jvuzqcibgm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#iuouyprwtr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3818,23 +3818,23 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
 </figcaption>
 <div aria-describedby="tbl-grid-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="dxxjmqybvz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#dxxjmqybvz table {
+<div id="gefoiaihtz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gefoiaihtz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#dxxjmqybvz thead, #dxxjmqybvz tbody, #dxxjmqybvz tfoot, #dxxjmqybvz tr, #dxxjmqybvz td, #dxxjmqybvz th {
+#gefoiaihtz thead, #gefoiaihtz tbody, #gefoiaihtz tfoot, #gefoiaihtz tr, #gefoiaihtz td, #gefoiaihtz th {
   border-style: none;
 }
 
-#dxxjmqybvz p {
+#gefoiaihtz p {
   margin: 0;
   padding: 0;
 }
 
-#dxxjmqybvz .gt_table {
+#gefoiaihtz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3860,12 +3860,12 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-left-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_caption {
+#gefoiaihtz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#dxxjmqybvz .gt_title {
+#gefoiaihtz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3877,7 +3877,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-bottom-width: 0;
 }
 
-#dxxjmqybvz .gt_subtitle {
+#gefoiaihtz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3889,7 +3889,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-top-width: 0;
 }
 
-#dxxjmqybvz .gt_heading {
+#gefoiaihtz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3901,13 +3901,13 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-right-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_bottom_border {
+#gefoiaihtz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_col_headings {
+#gefoiaihtz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3922,7 +3922,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-right-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_col_heading {
+#gefoiaihtz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3942,7 +3942,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   overflow-x: hidden;
 }
 
-#dxxjmqybvz .gt_column_spanner_outer {
+#gefoiaihtz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3954,15 +3954,15 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   padding-right: 4px;
 }
 
-#dxxjmqybvz .gt_column_spanner_outer:first-child {
+#gefoiaihtz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#dxxjmqybvz .gt_column_spanner_outer:last-child {
+#gefoiaihtz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#dxxjmqybvz .gt_column_spanner {
+#gefoiaihtz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3974,11 +3974,11 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   width: 100%;
 }
 
-#dxxjmqybvz .gt_spanner_row {
+#gefoiaihtz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#dxxjmqybvz .gt_group_heading {
+#gefoiaihtz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4004,7 +4004,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   text-align: left;
 }
 
-#dxxjmqybvz .gt_empty_group_heading {
+#gefoiaihtz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4019,15 +4019,15 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   vertical-align: middle;
 }
 
-#dxxjmqybvz .gt_from_md > :first-child {
+#gefoiaihtz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#dxxjmqybvz .gt_from_md > :last-child {
+#gefoiaihtz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#dxxjmqybvz .gt_row {
+#gefoiaihtz .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -4046,7 +4046,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   overflow-x: hidden;
 }
 
-#dxxjmqybvz .gt_stub {
+#gefoiaihtz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4059,7 +4059,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   padding-right: 5px;
 }
 
-#dxxjmqybvz .gt_stub_row_group {
+#gefoiaihtz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4073,15 +4073,15 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   vertical-align: top;
 }
 
-#dxxjmqybvz .gt_row_group_first td {
+#gefoiaihtz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#dxxjmqybvz .gt_row_group_first th {
+#gefoiaihtz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#dxxjmqybvz .gt_summary_row {
+#gefoiaihtz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4091,16 +4091,16 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   padding-right: 5px;
 }
 
-#dxxjmqybvz .gt_first_summary_row {
+#gefoiaihtz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_first_summary_row.thick {
+#gefoiaihtz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#dxxjmqybvz .gt_last_summary_row {
+#gefoiaihtz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4110,7 +4110,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-bottom-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_grand_summary_row {
+#gefoiaihtz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4120,7 +4120,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   padding-right: 5px;
 }
 
-#dxxjmqybvz .gt_first_grand_summary_row {
+#gefoiaihtz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4130,7 +4130,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-top-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_last_grand_summary_row_top {
+#gefoiaihtz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4140,11 +4140,11 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-bottom-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_striped {
+#gefoiaihtz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#dxxjmqybvz .gt_table_body {
+#gefoiaihtz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4153,7 +4153,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-bottom-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_footnotes {
+#gefoiaihtz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4167,7 +4167,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-right-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_footnote {
+#gefoiaihtz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4176,7 +4176,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   padding-right: 5px;
 }
 
-#dxxjmqybvz .gt_sourcenotes {
+#gefoiaihtz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4190,7 +4190,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   border-right-color: #D3D3D3;
 }
 
-#dxxjmqybvz .gt_sourcenote {
+#gefoiaihtz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4198,72 +4198,72 @@ Table&nbsp;5.7: Where one previous cell went in v2026.11.26, read from <code>gri
   padding-right: 5px;
 }
 
-#dxxjmqybvz .gt_left {
+#gefoiaihtz .gt_left {
   text-align: left;
 }
 
-#dxxjmqybvz .gt_center {
+#gefoiaihtz .gt_center {
   text-align: center;
 }
 
-#dxxjmqybvz .gt_right {
+#gefoiaihtz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#dxxjmqybvz .gt_font_normal {
+#gefoiaihtz .gt_font_normal {
   font-weight: normal;
 }
 
-#dxxjmqybvz .gt_font_bold {
+#gefoiaihtz .gt_font_bold {
   font-weight: bold;
 }
 
-#dxxjmqybvz .gt_font_italic {
+#gefoiaihtz .gt_font_italic {
   font-style: italic;
 }
 
-#dxxjmqybvz .gt_super {
+#gefoiaihtz .gt_super {
   font-size: 65%;
 }
 
-#dxxjmqybvz .gt_footnote_marks {
+#gefoiaihtz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#dxxjmqybvz .gt_asterisk {
+#gefoiaihtz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#dxxjmqybvz .gt_indent_1 {
+#gefoiaihtz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#dxxjmqybvz .gt_indent_2 {
+#gefoiaihtz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#dxxjmqybvz .gt_indent_3 {
+#gefoiaihtz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#dxxjmqybvz .gt_indent_4 {
+#gefoiaihtz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#dxxjmqybvz .gt_indent_5 {
+#gefoiaihtz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#dxxjmqybvz .katex-display {
+#gefoiaihtz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#dxxjmqybvz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gefoiaihtz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

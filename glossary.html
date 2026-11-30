@@ -21,7 +21,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -46,9 +66,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-14260243e6d0364e05546eca9ea45ea1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fa1f9440a000669ed37e835606f112f5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-14260243e6d0364e05546eca9ea45ea1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d08901a495b3b1d971581acfb8d52e5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-72ace7753b36a7e6bde78ebbf53f06de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d08901a495b3b1d971581acfb8d52e5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -685,6 +705,7 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 <p><strong>measurement</strong> — the measurements catalog’s word for one page at <code>calcofi.io/measurements/{key}/</code>: a <code>variable</code> where the crosswalk registry sets one, else a canonical <code>measurement_type</code> — the bottle’s <code>temperature</code> and the CTD’s <code>temperature_ave</code> are one measurement, <em>Temperature</em>. As <em>species</em> sits over <em>taxon</em>, “variable” stays the term of art in the registry column, the Explorer and the docs. → <a href="./db.html#measurements">The database</a></p>
 <p><strong>measurement type</strong> — a registered measured quantity with its units and physical bounds; every <code>obs_env</code> row names one. → <a href="./naming.html">Naming conventions</a></p>
 <p><strong>net, tow</strong> — one deployment of a net (a tow) and each net on it; <code>sample</code> rows of type <code>tow</code> and <code>net</code> under a <code>site</code>, with the counts from the net in <code>obs_bio</code>. → <a href="./db.html">The database</a></p>
+<p><strong>OBIS-ENV-DATA</strong> — the Darwin Core standard the core data model follows: sampling events, the occurrences of taxa at them and measurements of either, kept as three linked kinds of record <span class="citation" data-cites="depooter2017">(<a href="refs.html#ref-depooter2017" role="doc-biblioref">De Pooter et al. 2017</a>)</span>. It is why one query runs across every dataset. → <a href="./db.html">The database</a></p>
 <p><strong>observation</strong> — one measured or counted value at one place and time, in <code>obs_env</code> or <code>obs_bio</code>; <code>obs</code> is the two under one name. → <a href="./data-access.html">Access the data</a></p>
 <p><strong>provider</strong> — the organization that curates, holds and can license a dataset; never the portal that serves it. → <a href="./naming.html">Naming conventions</a></p>
 <p><strong>quality flag</strong> — a dataset’s own verdict on a value (<code>measurement_qual</code>), kept uninterpreted; <code>qual_ok</code> is the release’s reading of it. → <a href="./data-access.html">Access the data</a></p>
@@ -703,6 +724,11 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 <p><strong>working store</strong> — the CTD team’s PostgreSQL database: originals verbatim, flags beside them, built to feed the next release through a nightly snapshot and never read by a consumer. Running and available since August 2026; not yet the team’s practice, so today CTD flags still arrive with the provider’s files. → <a href="./ctd-qaqc.html">CTD QA/QC</a></p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-depooter2017" class="csl-entry" role="listitem">
+De Pooter, Daphnis, Ward Appeltans, Nicolas Bailly, Sky Bristol, Klaas Deneudt, Menashè Eliezer, Ei Fujioka, et al. 2017. <span>“Toward a New Data Standard for Combined Marine Biological and Environmental Datasets — Expanding <span>OBIS</span> Beyond Species Occurrences.”</span> <em>Biodiversity Data Journal</em> 5: e10989. <a href="https://doi.org/10.3897/BDJ.5.e10989">https://doi.org/10.3897/BDJ.5.e10989</a>.
+</div>
+</div>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
