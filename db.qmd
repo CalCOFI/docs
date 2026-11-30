@@ -35,8 +35,24 @@ variable  <- if (file.exists(var_path)) readr::read_csv(var_path, na = "", comme
 underway meteorology, seabird and mammal transects, eDNA, and more — used to reach the database as
 ~40 per-dataset tables. They now project into a small **core family** that every consumer
 reads. A dataset's projection lives in its own ingest notebook (the generic shapes live in
-`calcofi4db`), so adding a dataset never edits a shared `switch()`. @fig-core-erd draws that
-family and the reference tables it joins to; @tbl-core says what one row of each stands for.
+`calcofi4db`), so adding a dataset never edits a shared `switch()`.
+
+The family has the shape of **OBIS-ENV-DATA**, the data standard @depooter2017 set out for
+datasets that combine marine biology with the environment it was sampled in. The standard keeps
+three kinds of record apart and links them: a sampling **event**, which can sit inside another (a
+cast holds its bottles), the **occurrence** of a taxon at an event, and a **measurement or fact**
+about either one. Here `sample` is the Event core, `obs_bio` is the Occurrence extension, and
+`obs_env`, with `sample_measurement` and `obs_attribute`, is the extended MeasurementOrFact
+extension (@fig-core-obis). Because every dataset is projected into that one shape, a query written
+for one dataset runs on all of them, and the Explorer and the R and Python packages are written
+once, against the shape, instead of once per dataset.
+[Darwin Core / OBIS-ENV-DATA mapping](#darwin-core-obis-env-data-mapping) gives the crosswalk term
+by term.
+
+![The core data model reduced to the three linked record types of OBIS-ENV-DATA [@depooter2017]: `sample` is the Event core, `obs_bio` the Occurrence extension and `obs_env` the extended MeasurementOrFact extension. The last column of each box is the Darwin Core term that column publishes as. Only the columns and joins that carry the pattern are drawn; @fig-core-erd has the whole family.](diagrams/core_obis.svg){#fig-core-obis .cc-diagram .nolightbox}
+
+@fig-core-erd draws the whole family and the reference tables it joins to; @tbl-core says what one
+row of each stands for.
 
 ![The core family and the references it joins to, with the keys that carry the integration. Every other released table hangs off one of these; the full diagram for any release is in the [schema browser](https://calcofi.io/db-schema/#erd).](diagrams/core_erd.svg){#fig-core-erd .cc-diagram .nolightbox}
 
@@ -860,7 +876,7 @@ notebook builds a parquet path by hand.
 
 The netCDF, ERDDAP, EDI and OBIS publishers are all **generic** — parameterised by dataset, driven by
 the release; the OBIS one (`publish_to-obis.qmd`, 2026-09-05) retired the per-dataset ichthyoplankton
-notebook. See [Darwin Core / OBIS ENV-DATA mapping](#darwin-core-obis-env-data-mapping) for what it
+notebook. See [Darwin Core / OBIS-ENV-DATA mapping](#darwin-core-obis-env-data-mapping) for what it
 reads, and [Portals](portals.qmd#obis) for the publishing steps. All four run after every promoted
 release and rebuild a dataset's output only when its rows, metadata or the publisher's code changed;
 `publish_status.qmd` then lists which portal copies are due a fresh upload
@@ -881,12 +897,12 @@ the two canonical densities (`density_per_10m2`, `density_per_1000m3`,
 before D-S1 (no `obs_bio`/`obs_env` in its catalog) falls back to the
 deprecated `obs` objects, with no effort/density columns.
 
-## Darwin Core / OBIS ENV-DATA mapping
+## Darwin Core / OBIS-ENV-DATA mapping
 
-The core model was designed against the [OBIS ENV-DATA](https://doi.org/10.3389/fmars.2018.00251)
-pattern described by @depooter2017, so the shapes map one to one: `sample`'s adjacency list
-**is** an Event core, `obs`'s bio rows **are** an Occurrence extension, and the two measurement
-grains **are** extended Measurement-or-Fact tables.
+The core model was designed against the [OBIS-ENV-DATA](https://doi.org/10.3897/BDJ.5.e10989)
+pattern described by @depooter2017, so the shapes map one to one (@fig-core-obis): `sample`'s
+adjacency list **is** an Event core, `obs`'s bio rows **are** an Occurrence extension, and the two
+measurement grains **are** extended Measurement-or-Fact tables.
 What was missing was never the shape — it was the *vocabulary*: an export had to guess which
 controlled term a CalCOFI measurement name meant, and the ichthyoplankton OBIS notebook did not
 guess, it wrote `measurementTypeID = NA`.
@@ -894,7 +910,7 @@ guess, it wrote `measurementTypeID = NA`.
 The ids now live in the registries the release already publishes, so a portal export is a
 lookup rather than a judgement.
 
-| CalCOFI | Darwin Core / OBIS ENV-DATA | how it is constructed |
+| CalCOFI | Darwin Core / OBIS-ENV-DATA | how it is constructed |
 |---|---|---|
 | **`sample`** (adjacency list) | **Event core** | `eventID` = `sample_key`; `parentEventID` = `parent_sample_key`; `eventDate` from `datetime` (a tow publishes as its start/end interval); `decimalLatitude` / `decimalLongitude`; `minimumDepthInMeters` / `maximumDepthInMeters` = `depth_min_m` / `depth_max_m`; `footprintWKT` from `geom`; `locationID` = `site_key`; **`samplingProtocol`** from `metadata/gear.csv` keyed on `tow_type`; **`sampleSizeValue`** = `volume_sampled_m3` with `sampleSizeUnit` = cubic metre |
 | **`obs_bio`** (`obs` where `realm = 'bio'`) | **Occurrence extension** | `occurrenceID` from the row's natural key (`sample_key`, taxon, life stage, measurement, depth), never `obs_id`; `eventID` = `sample_key`; **`scientificNameID`** built from `taxon_key` (`urn:lsid:marinespecies.org:taxname:<worms_id>`, or the ITIS TSN for a bird); `scientificName` from `taxon`; **`lifeStage`** + its NERC S11 id from `metadata/life_stage.csv`; **`organismQuantity`** = `density_per_10m2` or `density_per_1000m3` with `organismQuantityType` naming that denominator |
@@ -903,7 +919,7 @@ lookup rather than a judgement.
 | **`obs_attribute`** | **eMoF on Occurrences** (length and stage frequency) | `bin_value` / `bin_label` / `count` → `measurementValue`; ids as above |
 | **`obs_env`** (`obs` where `realm = 'env'`) | **eMoF on the bottle or depth Event** | ids as above |
 
-: How each core table publishes as Darwin Core under the OBIS ENV-DATA pattern. {#tbl-dwc}
+: How each core table publishes as Darwin Core under the OBIS-ENV-DATA pattern. {#tbl-dwc}
 
 Every row of @tbl-dwc is a lookup in a registry the release already publishes, not a judgement
 made at export time.

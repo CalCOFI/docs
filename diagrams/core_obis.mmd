@@ -1,0 +1,46 @@
+erDiagram
+  direction LR
+  %% the core data model reduced to the three linked record types of OBIS-ENV-DATA
+  %% (De Pooter et al. 2017): sample is the Event core, obs_bio the Occurrence
+  %% extension, obs_env the extended MeasurementOrFact extension. The quoted comments
+  %% are the Darwin Core terms of db.qmd's tbl-dwc. Columns and joins are cut to those
+  %% that carry the pattern (obs_bio also joins measurement_type); the whole family is
+  %% core_erd.mmd
+  taxon ||--o{ obs_bio : "taxon_key"
+  sample ||--o{ obs_bio : "sample_key"
+  sample ||--o{ obs_env : "sample_key"
+  measurement_type ||--o{ obs_env : "measurement_type"
+  cruise ||--o{ sample : "cruise_key"
+  sample ||--o{ sample : "parent_sample_key"
+  taxon {
+    string taxon_key PK
+  }
+  sample["sample (Event core)"] {
+    string sample_key PK "eventID"
+    string parent_sample_key FK "parentEventID"
+    string cruise_key FK
+    timestamp datetime "eventDate"
+    double latitude "decimalLatitude"
+    double longitude "decimalLongitude"
+    double depth_min_m "minimumDepthInMeters"
+    double depth_max_m "maximumDepthInMeters"
+  }
+  measurement_type {
+    string measurement_type PK
+    string units "measurementUnit"
+  }
+  obs_bio["obs_bio (Occurrence)"] {
+    string sample_key FK "eventID"
+    string taxon_key FK "scientificNameID"
+    string life_stage "lifeStage"
+    double value "organismQuantity"
+  }
+  obs_env["obs_env (extended MeasurementOrFact)"] {
+    string sample_key FK "eventID"
+    string measurement_type FK "measurementType"
+    double value "measurementValue"
+    string measurement_qual
+  }
+  cruise {
+    string cruise_key PK
+  }
