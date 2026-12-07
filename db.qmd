@@ -69,6 +69,7 @@ row of each stands for.
 | **`isopycnal`** | **conditions on density surfaces**: one row per CTD down cast × sigma-theta surface × type (the depth of the surface and the temperature, salinity, oxygen, estimated nitrate and spice on it), with a `status` saying whether the cast reaches the surface (@sec-isopycnal) | core |
 | **`obs_ctd_full`** | full-resolution CTD scans (~271 M rows); `obs_env` carries the thinned series | supplemental |
 | **`obs_mets_full`** | full-resolution underway meteorology (~20 M rows) | supplemental |
+| **`obs_bottle_full`** | every record of the bottle database with its record indicator (`rec_ind`); `obs_env` carries only the observed bottles (RecInd 3), so the interpolated and extra records (RecInd 4–7) reach a download here and nothing derived | supplemental |
 
 : The core family: what one row of each table stands for, and whether it is in the default set. {#tbl-core}
 

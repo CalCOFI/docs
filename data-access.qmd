@@ -123,7 +123,7 @@ tabs |>
 ```
 
 @tbl-tables is the whole inventory, tier by tier. A **supplemental** table (`obs_ctd_full`, the
-full-resolution CTD scans; `obs_mets_full`; the `sample_root` join twin) is hosted and catalogued but left out of `cc_get_db()`'s default set —
+full-resolution CTD scans; `obs_mets_full`; `obs_bottle_full`, every bottle record with its RecInd; the `sample_root` join twin) is hosted and catalogued but left out of `cc_get_db()`'s default set —
 `obs_ctd_full` alone is ~270 M rows. Ask for it (`supplemental = TRUE`) and filter early.
 
 ## From R
@@ -140,7 +140,7 @@ library(dplyr)
 
 con <- cc_get_db()                       # the promoted release, every table as a view
 con <- cc_get_db("v2026.08.25")          # pinned; a retired version errors, naming the replacement
-con <- cc_get_db(supplemental = TRUE)    # + obs_ctd_full, obs_mets_full, sample_root
+con <- cc_get_db(supplemental = TRUE)    # + obs_ctd_full, obs_mets_full, obs_bottle_full, sample_root
 DBI::dbListTables(con)
 
 tbl(con, "taxon") |> filter(scientific_name == "Sardinops sagax")          # lazy dbplyr
