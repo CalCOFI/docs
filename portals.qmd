@@ -384,8 +384,9 @@ cruise, taxon and measurement-type tables), with the station's line and station,
 names and the measurement's units beside their keys; and inside every zip a `README.md`, a
 `CITATION.md` and `CITATION.bib` (the provider's citation where there is one, always the
 release's), a `LICENSE.txt` (the legal code only for a recognised licence, the provider's terms
-for a custom one, and a plain statement that none is established otherwise) and a `columns.csv`
-dictionary. The rules are `calcofi4db`'s `bundle_*()` functions, each with its own test. The
+for a custom one, and a plain statement that none is established otherwise), a `columns.csv`
+dictionary and a `datapackage.json` that makes the zip a Frictionless Data Package, so R and Python
+read its tables with their types and units in one call (@sec-bundles). The rules are `calcofi4db`'s `bundle_*()` functions, each with its own test. The
 full-resolution supplemental tables are left out and named in the README. The zips are
 byte-reproducible, so an unchanged dataset keeps its file and its sha256 from release to
 release. A manifest beside them (`publish/zip/manifest.json`) is the file a dataset page's
