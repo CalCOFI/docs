@@ -69,7 +69,7 @@ row of each stands for.
 | **`isopycnal`** | **conditions on density surfaces**: one row per CTD down cast × sigma-theta surface × type (the depth of the surface and the temperature, salinity, oxygen, estimated nitrate and spice on it), with a `status` saying whether the cast reaches the surface (@sec-isopycnal) | core |
 | **`obs_ctd_full`** | full-resolution CTD scans (~271 M rows); `obs_env` carries the thinned series | supplemental |
 | **`obs_mets_full`** | full-resolution underway meteorology (~20 M rows) | supplemental |
-| **`obs_bottle_full`** | every record of the bottle database with its record indicator (`rec_ind`); `obs_env` carries only the observed bottles (RecInd 3), so the interpolated and extra records (RecInd 4–7) reach a download here and nothing derived | supplemental |
+| **`obs_bottle_full`** | every record of the bottle database with its record indicator (`rec_ind`); `obs` and `obs_env` carry only the observations for `calcofi_bottle` (RecInd 3, 5 and no code), so the records that are not observations (RecInd 4, 6 and 7) reach a download here and nothing derived (@sec-bottle-derived) | supplemental |
 
 : The core family: what one row of each table stands for, and whether it is in the default set. {#tbl-core}
 
@@ -581,6 +581,19 @@ TEOS-10 value is published beside it under a key of its own. The two are not uni
 `variable`, because they come from the same bottles. A key that two datasets publish lists both in
 the registry's `_source_datasets`. Filter on `dataset_key` to keep the bottle spice apart from the
 CTD spice.
+
+Only the bottle database's observations feed any of this. Its record indicator (`rec_ind`) codes 3
+as an observed bottle, 5 as a value from the CTD (or the STD before it) in place of the bottle's (a
+measurement), 6 as an extra bottle (usually at a duplicate depth), 7 as a value interpolated to a
+standard depth (mostly for nutrients) and 4 as not to be used; a record with no code is an
+observation. `obs` and `obs_env` keep 3, 5 and the uncoded, so the bottle `climatology` and
+anomalies, the bottle-derived sigma-theta, spice and nitracline, the Explorer and the transect apps
+never see 4, 6 or 7; `obs_bottle_full` holds every record with its `rec_ind`. The rule is enforced
+in two places: the ingest stops on a code outside 3–7 and asserts that `obs` equals the kept rows of
+the full table, and `test_release.qmd` checks the consumer contract that `obs_bottle_full` carries
+`rec_ind` and that `obs_env`'s bottle rows are its observations. The codes are the provider's
+(Rasmus Swalethorp, 2026-12-04 and 2026-12-08) and the hydrographic database's own field
+description.
 
 ### A face for every measurement page
 
