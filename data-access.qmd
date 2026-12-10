@@ -123,8 +123,17 @@ tabs |>
 ```
 
 @tbl-tables is the whole inventory, tier by tier. A **supplemental** table (`obs_ctd_full`, the
-full-resolution CTD scans; `obs_mets_full`; the `sample_root` join twin) is hosted and catalogued but left out of `cc_get_db()`'s default set —
+full-resolution CTD scans; `obs_mets_full`; `obs_bottle_full`, every bottle record with its record indicator; the `sample_root` join twin) is hosted and catalogued but left out of `cc_get_db()`'s default set —
 `obs_ctd_full` alone is ~270 M rows. Ask for it (`supplemental = TRUE`) and filter early.
+
+`obs_bottle_full` is how a reader chooses which bottle records to use. The bottle database's record
+indicator (`rec_ind`) says what each record is: 3 is an observed bottle; 5 is a value from the CTD
+(or the STD before it) in place of the bottle's, a measurement; a record with no code is an
+observation; 4 is not to be used; 6 is an extra bottle, usually at a duplicate depth; 7 is a value
+interpolated to a standard depth, mostly for nutrients. `obs` and `obs_env` carry only the
+observations for `calcofi_bottle` (3, 5 and no code), and so does everything derived from them;
+`obs_bottle_full` carries every record, so `WHERE rec_ind IN (3, 5)` reproduces `obs_env`'s bottle
+rows and any other set of codes is the reader's choice.
 
 ## From R
 
@@ -140,10 +149,13 @@ library(dplyr)
 
 con <- cc_get_db()                       # the promoted release, every table as a view
 con <- cc_get_db("v2026.08.25")          # pinned; a retired version errors, naming the replacement
-con <- cc_get_db(supplemental = TRUE)    # + obs_ctd_full, obs_mets_full, sample_root
+con <- cc_get_db(supplemental = TRUE)    # + obs_ctd_full, obs_mets_full, obs_bottle_full, sample_root
 DBI::dbListTables(con)
 
 tbl(con, "taxon") |> filter(scientific_name == "Sardinops sagax")          # lazy dbplyr
+
+con <- cc_get_db(tables = "obs_bottle_full")                                 # every bottle record
+tbl(con, "obs_bottle_full") |> filter(rec_ind %in% c(3, 5))                  # the records obs_env carries
 cc_query("SELECT dataset_key, count(*) AS n FROM obs_env GROUP BY 1 ORDER BY 2 DESC")
 
 cc_list_versions()                       # versions.json
@@ -193,6 +205,9 @@ import calcofi4py as cc
 con = cc.cc_get_db()                              # the promoted release; cc_get_db("v2026.08.25") to pin
 df  = con.sql("SELECT * FROM taxon WHERE common_name ILIKE '%sardine%'").df()
 cc.cc_query("SELECT count(*) FROM obs_bio").fetchone()
+
+con = cc.cc_get_db(tables=["obs_bottle_full"])    # every bottle record, with rec_ind
+con.sql("SELECT * FROM obs_bottle_full WHERE rec_ind IN (3, 5)").df()   # the records obs_env carries
 
 catalog = cc.cc_catalog("latest")
 src     = cc.release_sources(catalog, "obs_env")  # {"urls", "hive", "canonical", "hashes", "local_paths", "single_file"}
