@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-800d058cfab5c918cae2cd60fea5686b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b2e17c4fa73d13412d9df7c2342ce449.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-800d058cfab5c918cae2cd60fea5686b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d579778e2555b6841c6dbe9001bff579.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-da80c2c57418351ff1719636a81c99f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d579778e2555b6841c6dbe9001bff579.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -726,21 +726,17 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 </div>
 <section id="citing-the-database-release" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="citing-the-database-release"><span class="header-section-number">3.1</span> Citing the database release</h2>
-<p>CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.09 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://doi.org/10.5281/zenodo.25029690</p>
+<p>CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.19 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.19</p>
 <p>Every release also has a DOI of its own, minted on Zenodo when the release is tagged, and one <strong>concept DOI</strong> that always resolves to the newest release. Cite the version DOI in a paper — it names exactly the bytes you used — and the concept DOI where a living pointer is wanted. Both are in <code>catalog.json</code> (<code>doi</code>, <code>concept_doi</code>) and in the release notes’ <em>How to cite</em>:</p>
-<ul>
-<li>this release, <code>v2026.12.09</code>: <a href="https://doi.org/10.5281/zenodo.25029690" class="uri">https://doi.org/10.5281/zenodo.25029690</a></li>
-<li>the concept DOI, every release: <a href="https://doi.org/10.5281/zenodo.22281994" class="uri">https://doi.org/10.5281/zenodo.22281994</a></li>
-</ul>
 </section>
 <section id="citing-an-individual-dataset" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="citing-an-individual-dataset"><span class="header-section-number">3.2</span> Citing an individual dataset</h2>
-<p>Every dataset in the release carries its own <code>citation_main</code>, a registered <code>license</code>, and — where the source gives one — a <code>doi</code>, an <code>acknowledgement</code> and a <code>contact</code>. The columns are <code>dataset.doi</code>, <code>dataset.license_url</code>, <code>dataset.acknowledgement</code>, <code>dataset.contact</code> and <code>dataset.source_accessed</code> (measured at release, never typed; see <a href="./db.html">the database</a>). They have shipped since v2026.09.04. <a href="#tbl-dataset-citations" class="quarto-xref">Table&nbsp;<span>3.1</span></a> is the <code>dataset</code> table of the promoted release, v2026.12.09.</p>
+<p>Every dataset in the release carries its own <code>citation_main</code>, a registered <code>license</code>, and — where the source gives one — a <code>doi</code>, an <code>acknowledgement</code> and a <code>contact</code>. The columns are <code>dataset.doi</code>, <code>dataset.license_url</code>, <code>dataset.acknowledgement</code>, <code>dataset.contact</code> and <code>dataset.source_accessed</code> (measured at release, never typed; see <a href="./db.html">the database</a>). They have shipped since v2026.09.04. <a href="#tbl-dataset-citations" class="quarto-xref">Table&nbsp;<span>3.1</span></a> is the <code>dataset</code> table of the promoted release, v2026.12.19.</p>
 <div class="cell">
 <div id="tbl-dataset-citations" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dataset-citations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.1: Every dataset of v2026.12.09 with the citation, licence, DOI and contact a use should carry.
+Table&nbsp;3.1: Every dataset of v2026.12.19 with the citation, licence, DOI and contact a use should carry.
 </figcaption>
 <div aria-describedby="tbl-dataset-citations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1233,7 +1229,7 @@ Table&nbsp;3.1: Every dataset of v2026.12.09 with the citation, licence, DOI and
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="page"><span style="white-space: pre;"><a href="https://calcofi.io/datasets/calcofi_bottle-derived/" target="_blank" style="color:#008B8B;text-decoration:underline;text-underline-position: under;display: inline-block;">calcofi_bottle-derived</a></span></td>
-<td class="gt_row gt_left" headers="citation_main">CalCOFI. (2026). CalCOFI Bottle Derived Hydrographic Products (from the CalCOFI Bottle Database 194903-202105). CalCOFI.io. https://calcofi.io/workflows/ingest_calcofi_bottle-derived.html</td>
+<td class="gt_row gt_left" headers="citation_main">CalCOFI. (2026). Oceanographic bottle dataset: derived products (from the CalCOFI Bottle Database 194903-202105). CalCOFI.io. https://calcofi.io/workflows/ingest_calcofi_bottle-derived.html</td>
 <td class="gt_row gt_left" headers="license">CC-BY-4.0</td>
 <td class="gt_row gt_left" headers="doi"><br>
 </td>
@@ -1249,7 +1245,7 @@ Table&nbsp;3.1: Every dataset of v2026.12.09 with the citation, licence, DOI and
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="page"><span style="white-space: pre;"><a href="https://calcofi.io/datasets/calcofi_ctd-derived/" target="_blank" style="color:#008B8B;text-decoration:underline;text-underline-position: under;display: inline-block;">calcofi_ctd-derived</a></span></td>
-<td class="gt_row gt_left" headers="citation_main">CalCOFI. (2026). CalCOFI CTD Derived Hydrographic Products (from the CalCOFI CTD Cast Files). CalCOFI.io. https://calcofi.io/workflows/ingest_calcofi_ctd-derived.html</td>
+<td class="gt_row gt_left" headers="citation_main">CalCOFI. (2026). Oceanographic sensor dataset: derived products (from the oceanographic sensor dataset, 1m averaged bins). CalCOFI.io. https://calcofi.io/workflows/ingest_calcofi_ctd-derived.html</td>
 <td class="gt_row gt_left" headers="license">CC-BY-4.0</td>
 <td class="gt_row gt_left" headers="doi"><br>
 </td>
@@ -1342,13 +1338,20 @@ Table&nbsp;3.1: Every dataset of v2026.12.09 with the citation, licence, DOI and
 <td class="gt_row gt_left" headers="contact">wsydeman@faralloninstitute.org</td>
 </tr>
 <tr class="odd">
+<td class="gt_row gt_left" headers="page"><span style="white-space: pre;"><a href="https://calcofi.io/datasets/sccoos_ifcb-ctd/" target="_blank" style="color:#008B8B;text-decoration:underline;text-underline-position: under;display: inline-block;">sccoos_ifcb-ctd</a></span></td>
+<td class="gt_row gt_left" headers="citation_main">CalCOFI – Scripps Institution of Oceanography</td>
+<td class="gt_row gt_left" headers="license">CC-BY-4.0</td>
+<td class="gt_row gt_left" headers="doi"><span style="white-space: pre;"><a href="https://doi.org/10.6075/J05Q4WFB" target="_blank" style="color:#008B8B;text-decoration:underline;text-underline-position: under;display: inline-block;">doi</a></span></td>
+<td class="gt_row gt_left" headers="contact">vihou@ucsd.edu</td>
+</tr>
+<tr class="even">
 <td class="gt_row gt_left" headers="page"><span style="white-space: pre;"><a href="https://calcofi.io/datasets/sio_mesopelagic-fish/" target="_blank" style="color:#008B8B;text-decoration:underline;text-underline-position: under;display: inline-block;">sio_mesopelagic-fish</a></span></td>
 <td class="gt_row gt_left" headers="citation_main">Koslow, J. Anthony (2016). CalCOFI Trawl Data. In California Cooperative Oceanic Fisheries Investigations (CalCOFI): Acoustic and Trawl Data. UC San Diego Library Digital Collections. https://doi.org/10.6075/J0BZ64DH</td>
 <td class="gt_row gt_left" headers="license">CC-BY-4.0</td>
 <td class="gt_row gt_left" headers="doi"><span style="white-space: pre;"><a href="https://doi.org/10.6075/J0BZ64DH" target="_blank" style="color:#008B8B;text-decoration:underline;text-underline-position: under;display: inline-block;">doi</a></span></td>
 <td class="gt_row gt_left" headers="contact">jkoslow@ucsd.edu</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="page"><span style="white-space: pre;"><a href="https://calcofi.io/datasets/sio_pic-zooplankton/" target="_blank" style="color:#008B8B;text-decoration:underline;text-underline-position: under;display: inline-block;">sio_pic-zooplankton</a></span></td>
 <td class="gt_row gt_left" headers="citation_main"><br>
 </td>
@@ -1359,7 +1362,7 @@ Table&nbsp;3.1: Every dataset of v2026.12.09 with the citation, licence, DOI and
 <td class="gt_row gt_left" headers="contact"><br>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="page"><span style="white-space: pre;"><a href="https://calcofi.io/datasets/swfsc_cufes/" target="_blank" style="color:#008B8B;text-decoration:underline;text-underline-position: under;display: inline-block;">swfsc_cufes</a></span></td>
 <td class="gt_row gt_left" headers="citation_main">Southwest Fisheries Science Center, 2026: Continuous Underway Fish-Egg Sampler (CUFES) Database. NOAA National Centers for Environmental Information, https://www.fisheries.noaa.gov/inport/item/20692.</td>
 <td class="gt_row gt_left" headers="license">CC0-1.0</td>
@@ -1368,7 +1371,7 @@ Table&nbsp;3.1: Every dataset of v2026.12.09 with the citation, licence, DOI and
 <td class="gt_row gt_left" headers="contact"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="page"><span style="white-space: pre;"><a href="https://calcofi.io/datasets/swfsc_ichthyo/" target="_blank" style="color:#008B8B;text-decoration:underline;text-underline-position: under;display: inline-block;">swfsc_ichthyo</a></span></td>
 <td class="gt_row gt_left" headers="citation_main">Southwest Fisheries Science Center, 2026: CalCOFI Database. NOAA National Centers for Environmental Information, https://www.fisheries.noaa.gov/inport/item/20691.</td>
 <td class="gt_row gt_left" headers="license">CC0-1.0</td>

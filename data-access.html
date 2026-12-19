@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-800d058cfab5c918cae2cd60fea5686b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b2e17c4fa73d13412d9df7c2342ce449.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-800d058cfab5c918cae2cd60fea5686b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d579778e2555b6841c6dbe9001bff579.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-da80c2c57418351ff1719636a81c99f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d579778e2555b6841c6dbe9001bff579.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -680,7 +680,8 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
   <li><a href="#from-your-browser" id="toc-from-your-browser" class="nav-link" data-scroll-target="#from-your-browser"><span class="header-section-number">2.6</span> From your browser</a></li>
   <li><a href="#apply-the-quality-flags" id="toc-apply-the-quality-flags" class="nav-link" data-scroll-target="#apply-the-quality-flags"><span class="header-section-number">2.7</span> Apply the quality flags</a></li>
   <li><a href="#matching-biology-to-environment" id="toc-matching-biology-to-environment" class="nav-link" data-scroll-target="#matching-biology-to-environment"><span class="header-section-number">2.8</span> Matching biology to environment</a></li>
-  <li><a href="#reproducible" id="toc-reproducible" class="nav-link" data-scroll-target="#reproducible"><span class="header-section-number">2.9</span> Reproducible</a></li>
+  <li><a href="#sec-bundles" id="toc-sec-bundles" class="nav-link" data-scroll-target="#sec-bundles"><span class="header-section-number">2.9</span> Download bundles are Frictionless Data Packages</a></li>
+  <li><a href="#reproducible" id="toc-reproducible" class="nav-link" data-scroll-target="#reproducible"><span class="header-section-number">2.10</span> Reproducible</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CalCOFI/docs/edit/main/data-access.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
@@ -755,7 +756,7 @@ Table&nbsp;2.1: The two ways into CalCOFI data. Everything else on this page is 
 </div>
 </figure>
 </div>
-<p><a href="#tbl-two-paths" class="quarto-xref">Table&nbsp;<span>2.1</span></a> is the whole choice: unless you are on the CTD team, the public release is the only path you need.</p>
+<p><a href="#tbl-two-paths" class="quarto-xref">Table&nbsp;<span>2.1</span></a> is the whole choice: unless you are on the CTD team, the public release is the only path you need. For one dataset as files to open without a query, each is also published as download zips that describe themselves (<a href="#sec-bundles" class="quarto-xref"><span>Section 2.9</span></a>).</p>
 <section id="where-the-data-lives" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="where-the-data-lives"><span class="header-section-number">2.1</span> Where the data lives</h2>
 <p>A release is a versioned folder of <strong>sidecars</strong> — the record of what it is — and its tables are parquet <strong>objects</strong> the release’s <code>catalog.json</code> points at:</p>
@@ -791,27 +792,27 @@ Table&nbsp;2.1: The two ways into CalCOFI data. Everything else on this page is 
 <div id="tbl-tables" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partitioned table reads as an explicit list of objects (with <code>hive_partitioning = true</code> to recover the partition column); a twin is one whole-table object a browser reads instead of the list.
+Table&nbsp;2.2: The tables of v2026.12.19 as the catalog lays them out. A partitioned table reads as an explicit list of objects (with <code>hive_partitioning = true</code> to recover the partition column); a twin is one whole-table object a browser reads instead of the list.
 </figcaption>
 <div aria-describedby="tbl-tables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="yzcigwgtpi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yzcigwgtpi table {
+<div id="rvnxyjpqnh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rvnxyjpqnh table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#yzcigwgtpi thead, #yzcigwgtpi tbody, #yzcigwgtpi tfoot, #yzcigwgtpi tr, #yzcigwgtpi td, #yzcigwgtpi th {
+#rvnxyjpqnh thead, #rvnxyjpqnh tbody, #rvnxyjpqnh tfoot, #rvnxyjpqnh tr, #rvnxyjpqnh td, #rvnxyjpqnh th {
   border-style: none;
 }
 
-#yzcigwgtpi p {
+#rvnxyjpqnh p {
   margin: 0;
   padding: 0;
 }
 
-#yzcigwgtpi .gt_table {
+#rvnxyjpqnh .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -837,12 +838,12 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-left-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_caption {
+#rvnxyjpqnh .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#yzcigwgtpi .gt_title {
+#rvnxyjpqnh .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -854,7 +855,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-bottom-width: 0;
 }
 
-#yzcigwgtpi .gt_subtitle {
+#rvnxyjpqnh .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -866,7 +867,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-top-width: 0;
 }
 
-#yzcigwgtpi .gt_heading {
+#rvnxyjpqnh .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -878,13 +879,13 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-right-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_bottom_border {
+#rvnxyjpqnh .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_col_headings {
+#rvnxyjpqnh .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -899,7 +900,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-right-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_col_heading {
+#rvnxyjpqnh .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -919,7 +920,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   overflow-x: hidden;
 }
 
-#yzcigwgtpi .gt_column_spanner_outer {
+#rvnxyjpqnh .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -931,15 +932,15 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   padding-right: 4px;
 }
 
-#yzcigwgtpi .gt_column_spanner_outer:first-child {
+#rvnxyjpqnh .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#yzcigwgtpi .gt_column_spanner_outer:last-child {
+#rvnxyjpqnh .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#yzcigwgtpi .gt_column_spanner {
+#rvnxyjpqnh .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -951,11 +952,11 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   width: 100%;
 }
 
-#yzcigwgtpi .gt_spanner_row {
+#rvnxyjpqnh .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#yzcigwgtpi .gt_group_heading {
+#rvnxyjpqnh .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -981,7 +982,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   text-align: left;
 }
 
-#yzcigwgtpi .gt_empty_group_heading {
+#rvnxyjpqnh .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -996,15 +997,15 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   vertical-align: middle;
 }
 
-#yzcigwgtpi .gt_from_md > :first-child {
+#rvnxyjpqnh .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#yzcigwgtpi .gt_from_md > :last-child {
+#rvnxyjpqnh .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#yzcigwgtpi .gt_row {
+#rvnxyjpqnh .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -1023,7 +1024,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   overflow-x: hidden;
 }
 
-#yzcigwgtpi .gt_stub {
+#rvnxyjpqnh .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1036,7 +1037,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#yzcigwgtpi .gt_stub_row_group {
+#rvnxyjpqnh .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1050,15 +1051,15 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   vertical-align: top;
 }
 
-#yzcigwgtpi .gt_row_group_first td {
+#rvnxyjpqnh .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#yzcigwgtpi .gt_row_group_first th {
+#rvnxyjpqnh .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#yzcigwgtpi .gt_summary_row {
+#rvnxyjpqnh .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1068,16 +1069,16 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#yzcigwgtpi .gt_first_summary_row {
+#rvnxyjpqnh .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_first_summary_row.thick {
+#rvnxyjpqnh .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#yzcigwgtpi .gt_last_summary_row {
+#rvnxyjpqnh .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1087,7 +1088,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-bottom-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_grand_summary_row {
+#rvnxyjpqnh .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1097,7 +1098,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#yzcigwgtpi .gt_first_grand_summary_row {
+#rvnxyjpqnh .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1107,7 +1108,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-top-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_last_grand_summary_row_top {
+#rvnxyjpqnh .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1117,11 +1118,11 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-bottom-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_striped {
+#rvnxyjpqnh .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#yzcigwgtpi .gt_table_body {
+#rvnxyjpqnh .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1130,7 +1131,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-bottom-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_footnotes {
+#rvnxyjpqnh .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1144,7 +1145,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-right-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_footnote {
+#rvnxyjpqnh .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1153,7 +1154,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#yzcigwgtpi .gt_sourcenotes {
+#rvnxyjpqnh .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1167,7 +1168,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   border-right-color: #D3D3D3;
 }
 
-#yzcigwgtpi .gt_sourcenote {
+#rvnxyjpqnh .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1175,72 +1176,72 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#yzcigwgtpi .gt_left {
+#rvnxyjpqnh .gt_left {
   text-align: left;
 }
 
-#yzcigwgtpi .gt_center {
+#rvnxyjpqnh .gt_center {
   text-align: center;
 }
 
-#yzcigwgtpi .gt_right {
+#rvnxyjpqnh .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#yzcigwgtpi .gt_font_normal {
+#rvnxyjpqnh .gt_font_normal {
   font-weight: normal;
 }
 
-#yzcigwgtpi .gt_font_bold {
+#rvnxyjpqnh .gt_font_bold {
   font-weight: bold;
 }
 
-#yzcigwgtpi .gt_font_italic {
+#rvnxyjpqnh .gt_font_italic {
   font-style: italic;
 }
 
-#yzcigwgtpi .gt_super {
+#rvnxyjpqnh .gt_super {
   font-size: 65%;
 }
 
-#yzcigwgtpi .gt_footnote_marks {
+#rvnxyjpqnh .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#yzcigwgtpi .gt_asterisk {
+#rvnxyjpqnh .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#yzcigwgtpi .gt_indent_1 {
+#rvnxyjpqnh .gt_indent_1 {
   text-indent: 5px;
 }
 
-#yzcigwgtpi .gt_indent_2 {
+#rvnxyjpqnh .gt_indent_2 {
   text-indent: 10px;
 }
 
-#yzcigwgtpi .gt_indent_3 {
+#rvnxyjpqnh .gt_indent_3 {
   text-indent: 15px;
 }
 
-#yzcigwgtpi .gt_indent_4 {
+#rvnxyjpqnh .gt_indent_4 {
   text-indent: 20px;
 }
 
-#yzcigwgtpi .gt_indent_5 {
+#rvnxyjpqnh .gt_indent_5 {
   text-indent: 25px;
 }
 
-#yzcigwgtpi .katex-display {
+#rvnxyjpqnh .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#yzcigwgtpi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#rvnxyjpqnh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1276,7 +1277,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">dataset</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">20</td>
+<td class="gt_row gt_right" headers="rows">21</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1284,7 +1285,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">dataset_taxon</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">1,940</td>
+<td class="gt_row gt_right" headers="rows">2,093</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1292,7 +1293,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">fish</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">10,796</td>
+<td class="gt_row gt_right" headers="rows">10,856</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1316,7 +1317,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">ichthyo_net</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">77,888</td>
+<td class="gt_row gt_right" headers="rows">76,777</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1324,7 +1325,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">isopycnal</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">709,787</td>
+<td class="gt_row gt_right" headers="rows">713,637</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1340,7 +1341,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">measurement_type</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">305</td>
+<td class="gt_row gt_right" headers="rows">352</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1348,7 +1349,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_attribute</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">455,195</td>
+<td class="gt_row gt_right" headers="rows">574,756</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1356,7 +1357,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_bio</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1364,8 +1365,8 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_env</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">29,557,897</td>
-<td class="gt_row gt_right" headers="objects">96</td>
+<td class="gt_row gt_right" headers="rows">29,910,930</td>
+<td class="gt_row gt_right" headers="objects">104</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em">measurement_type</td>
 <td class="gt_row gt_left" headers="twin"></td>
 </tr>
@@ -1380,7 +1381,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">1,467,351</td>
+<td class="gt_row gt_right" headers="rows">1,465,047</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1388,7 +1389,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_measurement</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">843,553</td>
+<td class="gt_row gt_right" headers="rows">1,815,554</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1396,12 +1397,20 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_spatial</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">2,295,489</td>
+<td class="gt_row gt_right" headers="rows">2,287,399</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
 </tr>
 <tr class="odd">
+<td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_track</td>
+<td class="gt_row gt_left" headers="tier">core</td>
+<td class="gt_row gt_right" headers="rows">7,481</td>
+<td class="gt_row gt_right" headers="objects">1</td>
+<td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
+<td class="gt_row gt_left" headers="twin"></td>
+</tr>
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">ship</td>
 <td class="gt_row gt_left" headers="tier">core</td>
 <td class="gt_row gt_right" headers="rows">48</td>
@@ -1409,7 +1418,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">spatial</td>
 <td class="gt_row gt_left" headers="tier">core</td>
 <td class="gt_row gt_right" headers="rows">3,395</td>
@@ -1417,7 +1426,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">spatial_attribute</td>
 <td class="gt_row gt_left" headers="tier">core</td>
 <td class="gt_row gt_right" headers="rows">37,968</td>
@@ -1425,58 +1434,58 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">taxon</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">2,606</td>
+<td class="gt_row gt_right" headers="rows">2,818</td>
+<td class="gt_row gt_right" headers="objects">1</td>
+<td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
+<td class="gt_row gt_left" headers="twin"></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">taxon_group</td>
+<td class="gt_row gt_left" headers="tier">core</td>
+<td class="gt_row gt_right" headers="rows">490</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">taxon_group</td>
-<td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">438</td>
-<td class="gt_row gt_right" headers="objects">1</td>
-<td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
-<td class="gt_row gt_left" headers="twin"></td>
-</tr>
-<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs</td>
 <td class="gt_row gt_left" headers="tier">deprecated</td>
-<td class="gt_row gt_right" headers="rows">31,144,603</td>
-<td class="gt_row gt_right" headers="objects">20</td>
+<td class="gt_row gt_right" headers="rows">33,130,120</td>
+<td class="gt_row gt_right" headers="objects">21</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em">dataset_key</td>
 <td class="gt_row gt_left" headers="twin">yes</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_bottle_full</td>
 <td class="gt_row gt_left" headers="tier">supplemental</td>
-<td class="gt_row gt_right" headers="rows">11,135,334</td>
+<td class="gt_row gt_right" headers="rows">11,135,892</td>
 <td class="gt_row gt_right" headers="objects">658</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em">cruise_key</td>
 <td class="gt_row gt_left" headers="twin"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_ctd_full</td>
 <td class="gt_row gt_left" headers="tier">supplemental</td>
-<td class="gt_row gt_right" headers="rows">286,046,006</td>
+<td class="gt_row gt_right" headers="rows">288,086,546</td>
 <td class="gt_row gt_right" headers="objects">143</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em">cruise_key</td>
 <td class="gt_row gt_left" headers="twin"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_mets_full</td>
 <td class="gt_row gt_left" headers="tier">supplemental</td>
-<td class="gt_row gt_right" headers="rows">19,962,111</td>
-<td class="gt_row gt_right" headers="objects">49</td>
+<td class="gt_row gt_right" headers="rows">21,456,407</td>
+<td class="gt_row gt_right" headers="objects">51</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em">cruise_key</td>
 <td class="gt_row gt_left" headers="twin"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_root</td>
 <td class="gt_row gt_left" headers="tier">supplemental</td>
-<td class="gt_row gt_right" headers="rows">419,410</td>
+<td class="gt_row gt_right" headers="rows">418,088</td>
 <td class="gt_row gt_right" headers="objects">1</td>
 <td class="gt_row gt_left" headers="partitioned-by" style="font-family: monospace; font-size: 0.85em"></td>
 <td class="gt_row gt_left" headers="twin"></td>
@@ -1491,7 +1500,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 </div>
 </div>
 <p><a href="#tbl-tables" class="quarto-xref">Table&nbsp;<span>2.2</span></a> is the whole inventory, tier by tier. A <strong>supplemental</strong> table (<code>obs_ctd_full</code>, the full-resolution CTD scans; <code>obs_mets_full</code>; <code>obs_bottle_full</code>, every bottle record with its record indicator; the <code>sample_root</code> join twin) is hosted and catalogued but left out of <code>cc_get_db()</code>’s default set — <code>obs_ctd_full</code> alone is ~270 M rows. Ask for it (<code>supplemental = TRUE</code>) and filter early.</p>
-<p><code>obs_bottle_full</code> is how a reader chooses which bottle records to use. The bottle database’s record indicator (<code>rec_ind</code>) says what each record is: 3 is an observed bottle; 5 is a value from the CTD (or the STD before it) in place of the bottle’s, a measurement; a record with no code is an observation; 4 is not to be used; 6 is an extra bottle, usually at a duplicate depth; 7 is a value interpolated to a standard depth, mostly for nutrients. <code>obs</code> and <code>obs_env</code> carry only the observations for <code>calcofi_bottle</code> (3, 5 and no code), and so does everything derived from them; <code>obs_bottle_full</code> carries every record, so <code>WHERE rec_ind IN (3, 5)</code> reproduces <code>obs_env</code>’s bottle rows and any other set of codes is the reader’s choice.</p>
+<p><code>obs_bottle_full</code> is how a reader chooses which bottle records to use. The bottle database’s record indicator (<code>rec_ind</code>) says what each record is: 3 is an observed bottle; 5 is a value from the CTD (or the STD before it) in place of the bottle’s, a measurement; a record with no code is an observation; 4 is not to be used; 6 is an extra bottle, usually at a duplicate depth; 7 is a value interpolated to a standard depth, mostly for nutrients. <code>obs</code> and <code>obs_env</code> carry only the observations for <code>calcofi_bottle</code> (3, 5 and no code), and so does everything derived from them, where an extra bottle (6) that agrees with the bottle it duplicates is averaged into that bottle’s value (<a href="db.html#sec-bottle-derived" class="quarto-xref"><span>Section 4.2.11</span></a>; <code>obs_attribute</code> marks each such value). <code>obs_bottle_full</code> carries every record with the source’s own value, so <code>WHERE rec_ind IN (3, 5)</code> gives <code>obs_env</code>’s bottle rows before that averaging, and any other set of codes is the reader’s choice.</p>
 </section>
 <section id="from-r" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="from-r"><span class="header-section-number">2.3</span> From R</h2>
@@ -1508,7 +1517,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tbl</span>(con, <span class="st">"taxon"</span>) <span class="sc">|&gt;</span> <span class="fu">filter</span>(scientific_name <span class="sc">==</span> <span class="st">"Sardinops sagax"</span>)          <span class="co"># lazy dbplyr</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>con <span class="ot">&lt;-</span> <span class="fu">cc_get_db</span>(<span class="at">tables =</span> <span class="st">"obs_bottle_full"</span>)                                 <span class="co"># every bottle record</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">tbl</span>(con, <span class="st">"obs_bottle_full"</span>) <span class="sc">|&gt;</span> <span class="fu">filter</span>(rec_ind <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">5</span>))                  <span class="co"># the records obs_env carries</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">tbl</span>(con, <span class="st">"obs_bottle_full"</span>) <span class="sc">|&gt;</span> <span class="fu">filter</span>(rec_ind <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">5</span>))                  <span class="co"># the records obs_env carries (unaveraged)</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">cc_query</span>(<span class="st">"SELECT dataset_key, count(*) AS n FROM obs_env GROUP BY 1 ORDER BY 2 DESC"</span>)</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">cc_list_versions</span>()                       <span class="co"># versions.json</span></span>
@@ -1551,7 +1560,7 @@ Table&nbsp;2.2: The tables of v2026.12.09 as the catalog lays them out. A partit
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>cc.cc_query(<span class="st">"SELECT count(*) FROM obs_bio"</span>).fetchone()</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> cc.cc_get_db(tables<span class="op">=</span>[<span class="st">"obs_bottle_full"</span>])    <span class="co"># every bottle record, with rec_ind</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>con.sql(<span class="st">"SELECT * FROM obs_bottle_full WHERE rec_ind IN (3, 5)"</span>).df()   <span class="co"># the records obs_env carries</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>con.sql(<span class="st">"SELECT * FROM obs_bottle_full WHERE rec_ind IN (3, 5)"</span>).df()   <span class="co"># the records obs_env carries (unaveraged)</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>catalog <span class="op">=</span> cc.cc_catalog(<span class="st">"latest"</span>)</span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>src     <span class="op">=</span> cc.release_sources(catalog, <span class="st">"obs_env"</span>)  <span class="co"># {"urls", "hive", "canonical", "hashes", "local_paths", "single_file"}</span></span>
@@ -1678,12 +1687,93 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The example asks for <strong>2018</strong> because the environmental and biological series end at different times in the release: the bottle series covers 1949-02 to 2021-05, the ichthyoplankton series 1951-01 to 2023-01 (measured, not typed — <a href="./db.html">The database</a>). Pick a period both cover.</p>
+<p>The example asks for <strong>2018</strong> because the environmental and biological series end at different times in the release: the bottle series covers 1949-02 to 2021-05, the ichthyoplankton series 1951-01 to 2025-01 (measured, not typed — <a href="./db.html">The database</a>). Pick a period both cover.</p>
 </div>
 </div>
 </section>
-<section id="reproducible" class="level2" data-number="2.9">
-<h2 data-number="2.9" class="anchored" data-anchor-id="reproducible"><span class="header-section-number">2.9</span> Reproducible</h2>
+<section id="sec-bundles" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="sec-bundles"><span class="header-section-number">2.9</span> Download bundles are Frictionless Data Packages</h2>
+<p>Not every user wants a query. Each dataset is also published as download zips, one per format — CSV, an Excel workbook where every table fits, Parquet — holding the dataset’s own rows of every table it needs to be used alone, with its README, methods, citation and licence (<a href="./portals.html#download-bundles">Portals and publishing</a> says how they are cut and where they are served). Every zip is a <strong>Frictionless Data Package</strong> (version 2 of the standard, <a href="https://datapackage.org">datapackage.org</a>): beside the tables sits <code>datapackage.json</code>, which says what <a href="#tbl-datapackage" class="quarto-xref">Table&nbsp;<span>2.4</span></a> lists, so a table opens with its types, units and descriptions in one call.</p>
+<div id="tbl-datapackage" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-datapackage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.4: What every download zip’s <code>datapackage.json</code> describes. <code>unit</code> is CalCOFI’s own field property (the standard defines none); a long table’s <code>measurement_value</code> has none, because its units vary by row: its description says so and the <code>units</code> column beside it carries them.
+</figcaption>
+<div aria-describedby="tbl-datapackage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>part of <code>datapackage.json</code></th>
+<th>what it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the package</td>
+<td><code>name</code> (the zip’s folder), <code>id</code> (the dataset’s DOI, else its calcofi.io page), <code>title</code>, <code>description</code>, <code>homepage</code>, <code>version</code> (the release the zip was built from), <code>created</code> (that release’s date), <code>licenses</code>, <code>contributors</code> (creators, the provider as data curator, the contact), <code>sources</code> (the release and the provider’s own publication), <code>keywords</code>, and <code>citation</code>: the dataset’s and the release’s citation text</td>
+</tr>
+<tr class="even">
+<td>one resource per table</td>
+<td><code>name</code>, <code>path</code>, <code>format</code>, <code>mediatype</code>; for a CSV also <code>encoding</code>, <code>bytes</code> and a <code>sha256:</code> hash; for the workbook the sheet (<code>dialect.sheetName</code>)</td>
+</tr>
+<tr class="odd">
+<td>its <code>schema</code></td>
+<td>per column its <code>type</code> (<code>integer</code>, <code>number</code>, <code>string</code>, <code>boolean</code>, <code>date</code>, <code>datetime</code> with the exact format the CSV uses), its <code>description</code> and its units as <code>unit</code>, the same column dictionary <code>columns.csv</code> holds; <code>missingValues</code> (an empty CSV cell is a missing value)</td>
+</tr>
+<tr class="even">
+<td>its keys</td>
+<td><code>primaryKey</code> and <code>foreignKeys</code> from the release’s declared keys (<a href="./keys.html">Keys and integrity</a>), each one only where it holds on the zip’s own rows: a zip is a cut of the release, so a taxon’s parent or a station’s source sample may not be in it, and that key is left out</td>
+</tr>
+<tr class="odd">
+<td>two documents</td>
+<td><code>README.md</code> (<code>readme</code>) and <code>METHODS.md</code> (<code>methods</code>), after the tables: <code>path</code>, <code>format: md</code>, <code>mediatype</code>, <code>bytes</code> and hash, no schema (they are text, not tables)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Every zip says how its data were made.</strong> <code>METHODS.md</code> is the dataset’s methods section in eight fixed parts: what was measured, how it was collected, how it was processed, quality control and flags, what the download leaves out, changes over time, who to ask, references. Its source is <code>metadata/{provider}/{dataset}/METHODS.md</code> in the workflows repository, the same file in every zip of the dataset and linked from its record in <code>datasets.json</code> (<code>links.methods</code>). It was started from what the dataset’s record already states, each paragraph naming where it came from; a part nobody has written yet says <em>To be written by the data provider</em>, and the provider fills it in through a Google Doc copy whose edits come back to the repository for review (<code>scripts/sync_methods_drive.R</code>). The publisher stops if a dataset it would publish has no <code>METHODS.md</code> or one missing a part (<code>calcofi4db::check_dataset_methods()</code>).</p>
+<p>The examples below were run against the CSV and Parquet zips of <code>calcofi_dic</code> (CalCOFI DIC), unzipped; the folder names carry the release version, written here as <code>{version}</code>.</p>
+<p><strong>R</strong>, with the <a href="https://docs.ropensci.org/frictionless/"><code>frictionless</code></a> package, reads a CSV table with its types and keeps the field metadata at hand:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(frictionless)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>pkg <span class="ot">&lt;-</span> <span class="fu">read_package</span>(<span class="st">"calcofi_dic_{version}_csv/datapackage.json"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">resource_names</span>(pkg)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> <span class="fu">read_resource</span>(pkg, <span class="st">"obs"</span>)      <span class="co"># measurement_value numeric, datetime POSIXct (UTC)</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">Find</span>(<span class="cf">function</span>(f) f<span class="sc">$</span>name <span class="sc">==</span> <span class="st">"depth_max_m"</span>, <span class="fu">schema</span>(pkg, <span class="st">"obs"</span>)<span class="sc">$</span>fields)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(f<span class="sc">$</span>unit, <span class="st">"-"</span>, f<span class="sc">$</span>description)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The R package reads delimited text only: open the Parquet zip with <code>arrow</code> below, and the workbook with <code>readxl</code>.</p>
+<p><strong>Python</strong>, with <a href="https://framework.frictionlessdata.io"><code>frictionless</code></a> (<code>pip install "frictionless[pandas]"</code>), checks and reads the same package; <code>frictionless validate datapackage.json</code> on the command line checks every table, type and key in it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> frictionless <span class="im">import</span> Package</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>pkg <span class="op">=</span> Package(<span class="st">"calcofi_dic_</span><span class="sc">{version}</span><span class="st">_csv/datapackage.json"</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> pkg.get_resource(<span class="st">"obs"</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> res.to_pandas()                 <span class="co"># measurement_value float64, datetime datetime64</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> res.schema.get_field(<span class="st">"depth_max_m"</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(f.custom[<span class="st">"unit"</span>], <span class="st">"-"</span>, f.description)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python with nothing to install but pandas</strong>: the descriptor is plain JSON, so its types map to pandas dtypes directly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json, pandas <span class="im">as</span> pd</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>dp <span class="op">=</span> json.load(<span class="bu">open</span>(<span class="st">"datapackage.json"</span>))          <span class="co"># inside the unzipped CSV folder</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="bu">next</span>(r <span class="cf">for</span> r <span class="kw">in</span> dp[<span class="st">"resources"</span>] <span class="cf">if</span> r[<span class="st">"name"</span>] <span class="op">==</span> <span class="st">"obs"</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>fields <span class="op">=</span> r[<span class="st">"schema"</span>][<span class="st">"fields"</span>]</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>dtypes <span class="op">=</span> {<span class="st">"integer"</span>: <span class="st">"Int64"</span>, <span class="st">"number"</span>: <span class="st">"float64"</span>, <span class="st">"string"</span>: <span class="st">"string"</span>, <span class="st">"boolean"</span>: <span class="st">"boolean"</span>}</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> pd.read_csv(r[<span class="st">"path"</span>],</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>                  dtype<span class="op">=</span>{f[<span class="st">"name"</span>]: dtypes[f[<span class="st">"type"</span>]] <span class="cf">for</span> f <span class="kw">in</span> fields <span class="cf">if</span> f[<span class="st">"type"</span>] <span class="kw">in</span> dtypes},</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>                  keep_default_na<span class="op">=</span><span class="va">False</span>, na_values<span class="op">=</span>r[<span class="st">"schema"</span>][<span class="st">"missingValues"</span>],</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>                  true_values<span class="op">=</span>[<span class="st">"true"</span>], false_values<span class="op">=</span>[<span class="st">"false"</span>])</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> fields:</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> f[<span class="st">"type"</span>] <span class="op">==</span> <span class="st">"datetime"</span>:</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>        obs[f[<span class="st">"name"</span>]] <span class="op">=</span> pd.to_datetime(obs[f[<span class="st">"name"</span>]], <span class="bu">format</span><span class="op">=</span>f[<span class="st">"format"</span>])</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>units <span class="op">=</span> {f[<span class="st">"name"</span>]: f[<span class="st">"unit"</span>] <span class="cf">for</span> f <span class="kw">in</span> fields <span class="cf">if</span> <span class="st">"unit"</span> <span class="kw">in</span> f}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Parquet</strong>: the file keeps its own column types, so any Parquet reader gives typed columns and the descriptor adds the units and descriptions:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> arrow<span class="sc">::</span><span class="fu">read_parquet</span>(<span class="st">"calcofi_dic_{version}_parquet/obs.parquet"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>dp  <span class="ot">&lt;-</span> jsonlite<span class="sc">::</span><span class="fu">fromJSON</span>(<span class="st">"calcofi_dic_{version}_parquet/datapackage.json"</span>, <span class="at">simplifyVector =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> duckdb</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>duckdb.sql(<span class="st">"""SELECT measurement_type, units, count(*) AS n, avg(measurement_value) AS mean</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="st">              FROM 'calcofi_dic_</span><span class="sc">{version}</span><span class="st">_parquet/obs.parquet' GROUP BY ALL"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>calcofi4db::bundle_datapackage()</code> writes the descriptor from the same column dictionary, licence and citation as the zip’s other files, so they cannot disagree, and <code>calcofi4db::bundle_key_checks()</code> decides which keys it declares; each zip in <code>publish/zip/manifest.json</code> and each <code>kind = "bundle"</code> row in <code>datasets.json</code> says <code>conforms_to</code> the Data Package profile.</p>
+</section>
+<section id="reproducible" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="reproducible"><span class="header-section-number">2.10</span> Reproducible</h2>
 <p>Every query is plain SQL against immutable, versioned, public parquet, so a CalCOFI result is reproducible by anyone who has the version and the SQL. Pin a <strong>consolidated</strong> version (<a href="./releases.html">Releases</a>) — its bytes are kept indefinitely — and keep the SQL: what the matching helpers attach as <code>attr(d, "sql")</code>, what the Explorer copies beside every download, what the query site shows in its SQL panel and what a hand-written query is are one and the same thing, in R, Python, the shell and the browser.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -1701,7 +1791,7 @@ Note
 <div id="tbl-retired" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-retired-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.4: What each retired <code>api.calcofi.io</code> endpoint became.
+Table&nbsp;2.5: What each retired <code>api.calcofi.io</code> endpoint became.
 </figcaption>
 <div aria-describedby="tbl-retired-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1749,7 +1839,7 @@ Table&nbsp;2.4: What each retired <code>api.calcofi.io</code> endpoint became.
 </div>
 </figure>
 </div>
-<p><a href="./api.html">Appendix A</a> keeps the old endpoint reference in full; <a href="#tbl-retired" class="quarto-xref">Table&nbsp;<span>2.4</span></a> is the short form.</p>
+<p><a href="./api.html">Appendix A</a> keeps the old endpoint reference in full; <a href="#tbl-retired" class="quarto-xref">Table&nbsp;<span>2.5</span></a> is the short form.</p>
 </div>
 </div>
 </div>

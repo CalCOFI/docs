@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-800d058cfab5c918cae2cd60fea5686b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b2e17c4fa73d13412d9df7c2342ce449.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-800d058cfab5c918cae2cd60fea5686b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d579778e2555b6841c6dbe9001bff579.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-da80c2c57418351ff1719636a81c99f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d579778e2555b6841c6dbe9001bff579.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -784,32 +784,32 @@ Table&nbsp;5.1: What each column-name suffix promises about the value the column
 </section>
 <section id="the-contract-per-table" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="the-contract-per-table"><span class="header-section-number">5.2</span> The contract, per table</h2>
-<p>Every released table declares a primary key, and every foreign key between released tables — every arrow in <a href="db.html#fig-core-erd" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>, the core family’s diagram in the <a href="./db.html">Database</a> chapter — is declared in the release’s <code>relationships.json</code> (<code>calcofi4db::core_relationships()</code> for the core family and the tables the release builds; <code>metadata/relationships_cross.csv</code> for the edges that cross datasets). <a href="#tbl-contract" class="quarto-xref">Table&nbsp;<span>5.2</span></a> reads that file for v2026.12.09.</p>
+<p>Every released table declares a primary key, and every foreign key between released tables — every arrow in <a href="db.html#fig-core-erd" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>, the core family’s diagram in the <a href="./db.html">Database</a> chapter — is declared in the release’s <code>relationships.json</code> (<code>calcofi4db::core_relationships()</code> for the core family and the tables the release builds; <code>metadata/relationships_cross.csv</code> for the edges that cross datasets). <a href="#tbl-contract" class="quarto-xref">Table&nbsp;<span>5.2</span></a> reads that file for v2026.12.19.</p>
 <div class="cell">
 <div id="tbl-contract" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-contract-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreign-key column is permitted (an env observation has no taxon; an ungridded sample has no grid cell); a non-NULL value must resolve.
+Table&nbsp;5.2: Keys declared for every table of v2026.12.19. A NULL in a foreign-key column is permitted (an env observation has no taxon; an ungridded sample has no grid cell); a non-NULL value must resolve.
 </figcaption>
 <div aria-describedby="tbl-contract-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="welyadewhj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#welyadewhj table {
+<div id="ypqsueeszg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ypqsueeszg table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#welyadewhj thead, #welyadewhj tbody, #welyadewhj tfoot, #welyadewhj tr, #welyadewhj td, #welyadewhj th {
+#ypqsueeszg thead, #ypqsueeszg tbody, #ypqsueeszg tfoot, #ypqsueeszg tr, #ypqsueeszg td, #ypqsueeszg th {
   border-style: none;
 }
 
-#welyadewhj p {
+#ypqsueeszg p {
   margin: 0;
   padding: 0;
 }
 
-#welyadewhj .gt_table {
+#ypqsueeszg .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -835,12 +835,12 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-left-color: #D3D3D3;
 }
 
-#welyadewhj .gt_caption {
+#ypqsueeszg .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#welyadewhj .gt_title {
+#ypqsueeszg .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -852,7 +852,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-bottom-width: 0;
 }
 
-#welyadewhj .gt_subtitle {
+#ypqsueeszg .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -864,7 +864,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-top-width: 0;
 }
 
-#welyadewhj .gt_heading {
+#ypqsueeszg .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -876,13 +876,13 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-right-color: #D3D3D3;
 }
 
-#welyadewhj .gt_bottom_border {
+#ypqsueeszg .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#welyadewhj .gt_col_headings {
+#ypqsueeszg .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -897,7 +897,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-right-color: #D3D3D3;
 }
 
-#welyadewhj .gt_col_heading {
+#ypqsueeszg .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -917,7 +917,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   overflow-x: hidden;
 }
 
-#welyadewhj .gt_column_spanner_outer {
+#ypqsueeszg .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -929,15 +929,15 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   padding-right: 4px;
 }
 
-#welyadewhj .gt_column_spanner_outer:first-child {
+#ypqsueeszg .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#welyadewhj .gt_column_spanner_outer:last-child {
+#ypqsueeszg .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#welyadewhj .gt_column_spanner {
+#ypqsueeszg .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -949,11 +949,11 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   width: 100%;
 }
 
-#welyadewhj .gt_spanner_row {
+#ypqsueeszg .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#welyadewhj .gt_group_heading {
+#ypqsueeszg .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -979,7 +979,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   text-align: left;
 }
 
-#welyadewhj .gt_empty_group_heading {
+#ypqsueeszg .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -994,15 +994,15 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   vertical-align: middle;
 }
 
-#welyadewhj .gt_from_md > :first-child {
+#ypqsueeszg .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#welyadewhj .gt_from_md > :last-child {
+#ypqsueeszg .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#welyadewhj .gt_row {
+#ypqsueeszg .gt_row {
   padding-top: 4px;
   padding-bottom: 4px;
   padding-left: 5px;
@@ -1021,7 +1021,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   overflow-x: hidden;
 }
 
-#welyadewhj .gt_stub {
+#ypqsueeszg .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1034,7 +1034,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   padding-right: 5px;
 }
 
-#welyadewhj .gt_stub_row_group {
+#ypqsueeszg .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1048,15 +1048,15 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   vertical-align: top;
 }
 
-#welyadewhj .gt_row_group_first td {
+#ypqsueeszg .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#welyadewhj .gt_row_group_first th {
+#ypqsueeszg .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#welyadewhj .gt_summary_row {
+#ypqsueeszg .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1066,16 +1066,16 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   padding-right: 5px;
 }
 
-#welyadewhj .gt_first_summary_row {
+#ypqsueeszg .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#welyadewhj .gt_first_summary_row.thick {
+#ypqsueeszg .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#welyadewhj .gt_last_summary_row {
+#ypqsueeszg .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1085,7 +1085,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-bottom-color: #D3D3D3;
 }
 
-#welyadewhj .gt_grand_summary_row {
+#ypqsueeszg .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1095,7 +1095,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   padding-right: 5px;
 }
 
-#welyadewhj .gt_first_grand_summary_row {
+#ypqsueeszg .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1105,7 +1105,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-top-color: #D3D3D3;
 }
 
-#welyadewhj .gt_last_grand_summary_row_top {
+#ypqsueeszg .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1115,11 +1115,11 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-bottom-color: #D3D3D3;
 }
 
-#welyadewhj .gt_striped {
+#ypqsueeszg .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#welyadewhj .gt_table_body {
+#ypqsueeszg .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1128,7 +1128,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-bottom-color: #D3D3D3;
 }
 
-#welyadewhj .gt_footnotes {
+#ypqsueeszg .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1142,7 +1142,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-right-color: #D3D3D3;
 }
 
-#welyadewhj .gt_footnote {
+#ypqsueeszg .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1151,7 +1151,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   padding-right: 5px;
 }
 
-#welyadewhj .gt_sourcenotes {
+#ypqsueeszg .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1165,7 +1165,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   border-right-color: #D3D3D3;
 }
 
-#welyadewhj .gt_sourcenote {
+#ypqsueeszg .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1173,72 +1173,72 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
   padding-right: 5px;
 }
 
-#welyadewhj .gt_left {
+#ypqsueeszg .gt_left {
   text-align: left;
 }
 
-#welyadewhj .gt_center {
+#ypqsueeszg .gt_center {
   text-align: center;
 }
 
-#welyadewhj .gt_right {
+#ypqsueeszg .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#welyadewhj .gt_font_normal {
+#ypqsueeszg .gt_font_normal {
   font-weight: normal;
 }
 
-#welyadewhj .gt_font_bold {
+#ypqsueeszg .gt_font_bold {
   font-weight: bold;
 }
 
-#welyadewhj .gt_font_italic {
+#ypqsueeszg .gt_font_italic {
   font-style: italic;
 }
 
-#welyadewhj .gt_super {
+#ypqsueeszg .gt_super {
   font-size: 65%;
 }
 
-#welyadewhj .gt_footnote_marks {
+#ypqsueeszg .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#welyadewhj .gt_asterisk {
+#ypqsueeszg .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#welyadewhj .gt_indent_1 {
+#ypqsueeszg .gt_indent_1 {
   text-indent: 5px;
 }
 
-#welyadewhj .gt_indent_2 {
+#ypqsueeszg .gt_indent_2 {
   text-indent: 10px;
 }
 
-#welyadewhj .gt_indent_3 {
+#ypqsueeszg .gt_indent_3 {
   text-indent: 15px;
 }
 
-#welyadewhj .gt_indent_4 {
+#ypqsueeszg .gt_indent_4 {
   text-indent: 20px;
 }
 
-#welyadewhj .gt_indent_5 {
+#ypqsueeszg .gt_indent_5 {
   text-indent: 25px;
 }
 
-#welyadewhj .katex-display {
+#ypqsueeszg .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#welyadewhj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ypqsueeszg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1282,7 +1282,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">dataset</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">20</td>
+<td class="gt_row gt_right" headers="rows">21</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">dataset_key</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em"><br>
 </td>
@@ -1291,7 +1291,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">dataset_taxon</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">1,940</td>
+<td class="gt_row gt_right" headers="rows">2,093</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">ds_taxon_key</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">taxon_key → taxon; dataset_key → dataset</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
@@ -1299,7 +1299,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">fish</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">10,796</td>
+<td class="gt_row gt_right" headers="rows">10,856</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">sample_key, species_id</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample; taxon_key → taxon</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
@@ -1324,7 +1324,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">ichthyo_net</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">77,888</td>
+<td class="gt_row gt_right" headers="rows">76,777</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">sample_key</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
@@ -1332,7 +1332,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">isopycnal</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">709,787</td>
+<td class="gt_row gt_right" headers="rows">713,637</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">sample_key, sigma_theta, measurement_type</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em"><br>
 </td>
@@ -1350,7 +1350,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">measurement_type</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">305</td>
+<td class="gt_row gt_right" headers="rows">352</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">measurement_type</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em"><br>
 </td>
@@ -1359,15 +1359,15 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_attribute</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">455,195</td>
+<td class="gt_row gt_right" headers="rows">574,756</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">obs_attribute_id</td>
-<td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample; taxon_key → taxon; measurement_type → measurement_type; dataset_key → dataset</td>
+<td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample; measurement_type → measurement_type; taxon_key → taxon; dataset_key → dataset</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_bio</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">root_id → sample_root; sample_key → sample; dataset_key → dataset; grid_key → grid; cruise_key → cruise; measurement_type → measurement_type; taxon_key → taxon</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
@@ -1375,7 +1375,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_env</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">29,557,897</td>
+<td class="gt_row gt_right" headers="rows">29,910,930</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">root_id → sample_root; sample_key → sample; dataset_key → dataset; grid_key → grid; cruise_key → cruise; measurement_type → measurement_type</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
@@ -1392,15 +1392,15 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">1,467,351</td>
+<td class="gt_row gt_right" headers="rows">1,465,047</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">sample_key</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">parent_sample_key → sample; root_sample_key → sample; grid_key → grid; cruise_key → cruise; dataset_key → dataset; station_uuid → sample</td>
-<td class="gt_row gt_right" headers="referenced-by">11</td>
+<td class="gt_row gt_right" headers="referenced-by">12</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_measurement</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">843,553</td>
+<td class="gt_row gt_right" headers="rows">1,815,554</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">sample_measurement_id</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample; measurement_type → measurement_type; dataset_key → dataset</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
@@ -1408,12 +1408,20 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_spatial</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">2,295,489</td>
+<td class="gt_row gt_right" headers="rows">2,287,399</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">root_sample_key, spatial_key</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">root_sample_key → sample; spatial_key → spatial; root_id → sample_root</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
 </tr>
 <tr class="odd">
+<td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_track</td>
+<td class="gt_row gt_left" headers="tier">core</td>
+<td class="gt_row gt_right" headers="rows">7,481</td>
+<td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">sample_key</td>
+<td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample</td>
+<td class="gt_row gt_right" headers="referenced-by">0</td>
+</tr>
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">ship</td>
 <td class="gt_row gt_left" headers="tier">core</td>
 <td class="gt_row gt_right" headers="rows">48</td>
@@ -1422,7 +1430,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 </td>
 <td class="gt_row gt_right" headers="referenced-by">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">spatial</td>
 <td class="gt_row gt_left" headers="tier">core</td>
 <td class="gt_row gt_right" headers="rows">3,395</td>
@@ -1431,7 +1439,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 </td>
 <td class="gt_row gt_right" headers="referenced-by">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">spatial_attribute</td>
 <td class="gt_row gt_left" headers="tier">core</td>
 <td class="gt_row gt_right" headers="rows">37,968</td>
@@ -1439,58 +1447,58 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">spatial_key → spatial</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">taxon</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">2,606</td>
+<td class="gt_row gt_right" headers="rows">2,818</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">taxon_key</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">parent_taxon_key → taxon</td>
 <td class="gt_row gt_right" headers="referenced-by">6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">taxon_group</td>
 <td class="gt_row gt_left" headers="tier">core</td>
-<td class="gt_row gt_right" headers="rows">438</td>
+<td class="gt_row gt_right" headers="rows">490</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">taxon_group_key, taxon_key</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">taxon_key → taxon</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs</td>
 <td class="gt_row gt_left" headers="tier">deprecated</td>
-<td class="gt_row gt_right" headers="rows">31,144,603</td>
+<td class="gt_row gt_right" headers="rows">33,130,120</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample; taxon_key → taxon; measurement_type → measurement_type; grid_key → grid; cruise_key → cruise; dataset_key → dataset</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_bottle_full</td>
 <td class="gt_row gt_left" headers="tier">supplemental</td>
-<td class="gt_row gt_right" headers="rows">11,135,334</td>
+<td class="gt_row gt_right" headers="rows">11,135,892</td>
+<td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
+<td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample; dataset_key → dataset; measurement_type → measurement_type; cruise_key → cruise; grid_key → grid</td>
+<td class="gt_row gt_right" headers="referenced-by">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_ctd_full</td>
+<td class="gt_row gt_left" headers="tier">supplemental</td>
+<td class="gt_row gt_right" headers="rows">288,086,546</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample; dataset_key → dataset; measurement_type → measurement_type; cruise_key → cruise; grid_key → grid</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_ctd_full</td>
-<td class="gt_row gt_left" headers="tier">supplemental</td>
-<td class="gt_row gt_right" headers="rows">286,046,006</td>
-<td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
-<td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">sample_key → sample; dataset_key → dataset; measurement_type → measurement_type; cruise_key → cruise; grid_key → grid</td>
-<td class="gt_row gt_right" headers="referenced-by">0</td>
-</tr>
-<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_mets_full</td>
 <td class="gt_row gt_left" headers="tier">supplemental</td>
-<td class="gt_row gt_right" headers="rows">19,962,111</td>
+<td class="gt_row gt_right" headers="rows">21,456,407</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">dataset_key → dataset; measurement_type → measurement_type; cruise_key → cruise; grid_key → grid</td>
 <td class="gt_row gt_right" headers="referenced-by">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_root</td>
 <td class="gt_row gt_left" headers="tier">supplemental</td>
-<td class="gt_row gt_right" headers="rows">419,410</td>
+<td class="gt_row gt_right" headers="rows">418,088</td>
 <td class="gt_row gt_left" headers="primary-key" style="font-family: monospace; font-size: 0.85em">root_id</td>
 <td class="gt_row gt_left" headers="foreign-keys" style="font-family: monospace; font-size: 0.85em">root_sample_key → sample; dataset_key → dataset; cruise_key → cruise; grid_key → grid</td>
 <td class="gt_row gt_right" headers="referenced-by">3</td>
@@ -1508,7 +1516,7 @@ Table&nbsp;5.2: Keys declared for every table of v2026.12.09. A NULL in a foreig
 <section id="measured-this-release" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="measured-this-release"><span class="header-section-number">5.3</span> Measured, this release</h2>
 <p>Declaring a key is cheap. Since 2026-09-08 the release <em>measures</em> every declaration on the assembled tables before it freezes — <code>calcofi4db::check_release_relationships()</code> — and writes the result beside <code>catalog.json</code> as <code>integrity.json</code>. A duplicate or NULL primary key, or any non-NULL foreign key with no match, <strong>stops the release</strong>. The schema browser reads the same file, so a ✓ on a key there means measured, not declared.</p>
-<p>For <strong>v2026.12.09</strong>: 28 primary keys and 66 foreign keys measured, 0 skipped, <strong>every key ok</strong>.</p>
+<p>For <strong>v2026.12.19</strong>: 29 primary keys and 67 foreign keys measured, 0 skipped, <strong>every key ok</strong>.</p>
 <div class="cell">
 <div id="tbl-pk" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1517,23 +1525,23 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 </figcaption>
 <div aria-describedby="tbl-pk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="vabiqftpvl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vabiqftpvl table {
+<div id="ctoryitrmq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ctoryitrmq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vabiqftpvl thead, #vabiqftpvl tbody, #vabiqftpvl tfoot, #vabiqftpvl tr, #vabiqftpvl td, #vabiqftpvl th {
+#ctoryitrmq thead, #ctoryitrmq tbody, #ctoryitrmq tfoot, #ctoryitrmq tr, #ctoryitrmq td, #ctoryitrmq th {
   border-style: none;
 }
 
-#vabiqftpvl p {
+#ctoryitrmq p {
   margin: 0;
   padding: 0;
 }
 
-#vabiqftpvl .gt_table {
+#ctoryitrmq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1559,12 +1567,12 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-left-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_caption {
+#ctoryitrmq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vabiqftpvl .gt_title {
+#ctoryitrmq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1576,7 +1584,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-bottom-width: 0;
 }
 
-#vabiqftpvl .gt_subtitle {
+#ctoryitrmq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1588,7 +1596,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-top-width: 0;
 }
 
-#vabiqftpvl .gt_heading {
+#ctoryitrmq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1600,13 +1608,13 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-right-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_bottom_border {
+#ctoryitrmq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_col_headings {
+#ctoryitrmq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1621,7 +1629,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-right-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_col_heading {
+#ctoryitrmq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1641,7 +1649,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   overflow-x: hidden;
 }
 
-#vabiqftpvl .gt_column_spanner_outer {
+#ctoryitrmq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1653,15 +1661,15 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 4px;
 }
 
-#vabiqftpvl .gt_column_spanner_outer:first-child {
+#ctoryitrmq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vabiqftpvl .gt_column_spanner_outer:last-child {
+#ctoryitrmq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vabiqftpvl .gt_column_spanner {
+#ctoryitrmq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1673,11 +1681,11 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   width: 100%;
 }
 
-#vabiqftpvl .gt_spanner_row {
+#ctoryitrmq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vabiqftpvl .gt_group_heading {
+#ctoryitrmq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1703,7 +1711,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   text-align: left;
 }
 
-#vabiqftpvl .gt_empty_group_heading {
+#ctoryitrmq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1718,15 +1726,15 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   vertical-align: middle;
 }
 
-#vabiqftpvl .gt_from_md > :first-child {
+#ctoryitrmq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vabiqftpvl .gt_from_md > :last-child {
+#ctoryitrmq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vabiqftpvl .gt_row {
+#ctoryitrmq .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -1745,7 +1753,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   overflow-x: hidden;
 }
 
-#vabiqftpvl .gt_stub {
+#ctoryitrmq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1758,7 +1766,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#vabiqftpvl .gt_stub_row_group {
+#ctoryitrmq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1772,15 +1780,15 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   vertical-align: top;
 }
 
-#vabiqftpvl .gt_row_group_first td {
+#ctoryitrmq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vabiqftpvl .gt_row_group_first th {
+#ctoryitrmq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vabiqftpvl .gt_summary_row {
+#ctoryitrmq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1790,16 +1798,16 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#vabiqftpvl .gt_first_summary_row {
+#ctoryitrmq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_first_summary_row.thick {
+#ctoryitrmq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vabiqftpvl .gt_last_summary_row {
+#ctoryitrmq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1809,7 +1817,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-bottom-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_grand_summary_row {
+#ctoryitrmq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1819,7 +1827,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#vabiqftpvl .gt_first_grand_summary_row {
+#ctoryitrmq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1829,7 +1837,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-top-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_last_grand_summary_row_top {
+#ctoryitrmq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1839,11 +1847,11 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-bottom-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_striped {
+#ctoryitrmq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vabiqftpvl .gt_table_body {
+#ctoryitrmq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1852,7 +1860,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-bottom-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_footnotes {
+#ctoryitrmq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1866,7 +1874,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-right-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_footnote {
+#ctoryitrmq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1875,7 +1883,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#vabiqftpvl .gt_sourcenotes {
+#ctoryitrmq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1889,7 +1897,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   border-right-color: #D3D3D3;
 }
 
-#vabiqftpvl .gt_sourcenote {
+#ctoryitrmq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1897,72 +1905,72 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
   padding-right: 5px;
 }
 
-#vabiqftpvl .gt_left {
+#ctoryitrmq .gt_left {
   text-align: left;
 }
 
-#vabiqftpvl .gt_center {
+#ctoryitrmq .gt_center {
   text-align: center;
 }
 
-#vabiqftpvl .gt_right {
+#ctoryitrmq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vabiqftpvl .gt_font_normal {
+#ctoryitrmq .gt_font_normal {
   font-weight: normal;
 }
 
-#vabiqftpvl .gt_font_bold {
+#ctoryitrmq .gt_font_bold {
   font-weight: bold;
 }
 
-#vabiqftpvl .gt_font_italic {
+#ctoryitrmq .gt_font_italic {
   font-style: italic;
 }
 
-#vabiqftpvl .gt_super {
+#ctoryitrmq .gt_super {
   font-size: 65%;
 }
 
-#vabiqftpvl .gt_footnote_marks {
+#ctoryitrmq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vabiqftpvl .gt_asterisk {
+#ctoryitrmq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vabiqftpvl .gt_indent_1 {
+#ctoryitrmq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vabiqftpvl .gt_indent_2 {
+#ctoryitrmq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vabiqftpvl .gt_indent_3 {
+#ctoryitrmq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vabiqftpvl .gt_indent_4 {
+#ctoryitrmq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vabiqftpvl .gt_indent_5 {
+#ctoryitrmq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vabiqftpvl .katex-display {
+#ctoryitrmq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vabiqftpvl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ctoryitrmq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2001,8 +2009,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">dataset</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">dataset_key</td>
-<td class="gt_row gt_right" headers="rows">20</td>
-<td class="gt_row gt_right" headers="distinct">20</td>
+<td class="gt_row gt_right" headers="rows">21</td>
+<td class="gt_row gt_right" headers="distinct">21</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2010,8 +2018,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">dataset_taxon</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">ds_taxon_key</td>
-<td class="gt_row gt_right" headers="rows">1,940</td>
-<td class="gt_row gt_right" headers="distinct">1,940</td>
+<td class="gt_row gt_right" headers="rows">2,093</td>
+<td class="gt_row gt_right" headers="distinct">2,093</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2019,8 +2027,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">fish</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">sample_key,species_id</td>
-<td class="gt_row gt_right" headers="rows">10,796</td>
-<td class="gt_row gt_right" headers="distinct">10,796</td>
+<td class="gt_row gt_right" headers="rows">10,856</td>
+<td class="gt_row gt_right" headers="distinct">10,856</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2046,8 +2054,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">ichthyo_net</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">sample_key</td>
-<td class="gt_row gt_right" headers="rows">77,888</td>
-<td class="gt_row gt_right" headers="distinct">77,888</td>
+<td class="gt_row gt_right" headers="rows">76,777</td>
+<td class="gt_row gt_right" headers="distinct">76,777</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2055,8 +2063,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">isopycnal</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">sample_key,sigma_theta,measurement_type</td>
-<td class="gt_row gt_right" headers="rows">709,787</td>
-<td class="gt_row gt_right" headers="distinct">709,787</td>
+<td class="gt_row gt_right" headers="rows">713,637</td>
+<td class="gt_row gt_right" headers="distinct">713,637</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2073,8 +2081,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">measurement_type</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">measurement_type</td>
-<td class="gt_row gt_right" headers="rows">305</td>
-<td class="gt_row gt_right" headers="distinct">305</td>
+<td class="gt_row gt_right" headers="rows">352</td>
+<td class="gt_row gt_right" headers="distinct">352</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2082,8 +2090,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
-<td class="gt_row gt_right" headers="rows">31,144,603</td>
-<td class="gt_row gt_right" headers="distinct">31,144,603</td>
+<td class="gt_row gt_right" headers="rows">33,130,120</td>
+<td class="gt_row gt_right" headers="distinct">33,130,120</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2091,8 +2099,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_attribute</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">obs_attribute_id</td>
-<td class="gt_row gt_right" headers="rows">455,195</td>
-<td class="gt_row gt_right" headers="distinct">455,195</td>
+<td class="gt_row gt_right" headers="rows">574,756</td>
+<td class="gt_row gt_right" headers="distinct">574,756</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2100,8 +2108,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_bio</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
-<td class="gt_row gt_right" headers="distinct">1,586,706</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
+<td class="gt_row gt_right" headers="distinct">3,219,190</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2109,8 +2117,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_bottle_full</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
-<td class="gt_row gt_right" headers="rows">11,135,334</td>
-<td class="gt_row gt_right" headers="distinct">11,135,334</td>
+<td class="gt_row gt_right" headers="rows">11,135,892</td>
+<td class="gt_row gt_right" headers="distinct">11,135,892</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2118,8 +2126,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_ctd_full</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
-<td class="gt_row gt_right" headers="rows">286,046,006</td>
-<td class="gt_row gt_right" headers="distinct">286,046,006</td>
+<td class="gt_row gt_right" headers="rows">288,086,546</td>
+<td class="gt_row gt_right" headers="distinct">288,086,546</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2127,8 +2135,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_env</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
-<td class="gt_row gt_right" headers="rows">29,557,897</td>
-<td class="gt_row gt_right" headers="distinct">29,557,897</td>
+<td class="gt_row gt_right" headers="rows">29,910,930</td>
+<td class="gt_row gt_right" headers="distinct">29,910,930</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2136,8 +2144,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">obs_mets_full</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">obs_id</td>
-<td class="gt_row gt_right" headers="rows">19,962,111</td>
-<td class="gt_row gt_right" headers="distinct">19,962,111</td>
+<td class="gt_row gt_right" headers="rows">21,456,407</td>
+<td class="gt_row gt_right" headers="distinct">21,456,407</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2154,8 +2162,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">sample_key</td>
-<td class="gt_row gt_right" headers="rows">1,467,351</td>
-<td class="gt_row gt_right" headers="distinct">1,467,351</td>
+<td class="gt_row gt_right" headers="rows">1,465,047</td>
+<td class="gt_row gt_right" headers="distinct">1,465,047</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2163,8 +2171,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_measurement</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">sample_measurement_id</td>
-<td class="gt_row gt_right" headers="rows">843,553</td>
-<td class="gt_row gt_right" headers="distinct">843,553</td>
+<td class="gt_row gt_right" headers="rows">1,815,554</td>
+<td class="gt_row gt_right" headers="distinct">1,815,554</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2172,8 +2180,8 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_root</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">root_id</td>
-<td class="gt_row gt_right" headers="rows">419,410</td>
-<td class="gt_row gt_right" headers="distinct">419,410</td>
+<td class="gt_row gt_right" headers="rows">418,088</td>
+<td class="gt_row gt_right" headers="distinct">418,088</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2181,13 +2189,22 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_spatial</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">root_sample_key,spatial_key</td>
-<td class="gt_row gt_right" headers="rows">2,295,489</td>
-<td class="gt_row gt_right" headers="distinct">2,295,489</td>
+<td class="gt_row gt_right" headers="rows">2,287,399</td>
+<td class="gt_row gt_right" headers="distinct">2,287,399</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
+<td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">sample_track</td>
+<td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">sample_key</td>
+<td class="gt_row gt_right" headers="rows">7,481</td>
+<td class="gt_row gt_right" headers="distinct">7,481</td>
+<td class="gt_row gt_right" headers="duplicates">0</td>
+<td class="gt_row gt_right" headers="NULL">0</td>
+<td class="gt_row gt_left" headers="status">ok</td>
+</tr>
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">ship</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">ship_key</td>
 <td class="gt_row gt_right" headers="rows">48</td>
@@ -2196,7 +2213,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">spatial</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">spatial_key</td>
 <td class="gt_row gt_right" headers="rows">3,395</td>
@@ -2205,7 +2222,7 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">spatial_attribute</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">spatial_key,fld</td>
 <td class="gt_row gt_right" headers="rows">37,968</td>
@@ -2214,20 +2231,20 @@ Table&nbsp;5.3: Primary keys, measured — rows, distinct key values, duplicates
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">taxon</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">taxon_key</td>
-<td class="gt_row gt_right" headers="rows">2,606</td>
-<td class="gt_row gt_right" headers="distinct">2,606</td>
+<td class="gt_row gt_right" headers="rows">2,818</td>
+<td class="gt_row gt_right" headers="distinct">2,818</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="table" style="font-family: monospace; font-size: 0.85em">taxon_group</td>
 <td class="gt_row gt_left" headers="key" style="font-family: monospace; font-size: 0.85em">taxon_group_key,taxon_key</td>
-<td class="gt_row gt_right" headers="rows">438</td>
-<td class="gt_row gt_right" headers="distinct">438</td>
+<td class="gt_row gt_right" headers="rows">490</td>
+<td class="gt_row gt_right" headers="distinct">490</td>
 <td class="gt_row gt_right" headers="duplicates">0</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2249,23 +2266,23 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
 </figcaption>
 <div aria-describedby="tbl-fk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="gvkqidqlyx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gvkqidqlyx table {
+<div id="etdvnehlei" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#etdvnehlei table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gvkqidqlyx thead, #gvkqidqlyx tbody, #gvkqidqlyx tfoot, #gvkqidqlyx tr, #gvkqidqlyx td, #gvkqidqlyx th {
+#etdvnehlei thead, #etdvnehlei tbody, #etdvnehlei tfoot, #etdvnehlei tr, #etdvnehlei td, #etdvnehlei th {
   border-style: none;
 }
 
-#gvkqidqlyx p {
+#etdvnehlei p {
   margin: 0;
   padding: 0;
 }
 
-#gvkqidqlyx .gt_table {
+#etdvnehlei .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2291,12 +2308,12 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-left-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_caption {
+#etdvnehlei .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gvkqidqlyx .gt_title {
+#etdvnehlei .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2308,7 +2325,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-bottom-width: 0;
 }
 
-#gvkqidqlyx .gt_subtitle {
+#etdvnehlei .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2320,7 +2337,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-top-width: 0;
 }
 
-#gvkqidqlyx .gt_heading {
+#etdvnehlei .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2332,13 +2349,13 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-right-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_bottom_border {
+#etdvnehlei .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_col_headings {
+#etdvnehlei .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2353,7 +2370,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-right-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_col_heading {
+#etdvnehlei .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2373,7 +2390,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   overflow-x: hidden;
 }
 
-#gvkqidqlyx .gt_column_spanner_outer {
+#etdvnehlei .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2385,15 +2402,15 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 4px;
 }
 
-#gvkqidqlyx .gt_column_spanner_outer:first-child {
+#etdvnehlei .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gvkqidqlyx .gt_column_spanner_outer:last-child {
+#etdvnehlei .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gvkqidqlyx .gt_column_spanner {
+#etdvnehlei .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2405,11 +2422,11 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   width: 100%;
 }
 
-#gvkqidqlyx .gt_spanner_row {
+#etdvnehlei .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gvkqidqlyx .gt_group_heading {
+#etdvnehlei .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2435,7 +2452,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   text-align: left;
 }
 
-#gvkqidqlyx .gt_empty_group_heading {
+#etdvnehlei .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2450,15 +2467,15 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   vertical-align: middle;
 }
 
-#gvkqidqlyx .gt_from_md > :first-child {
+#etdvnehlei .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gvkqidqlyx .gt_from_md > :last-child {
+#etdvnehlei .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gvkqidqlyx .gt_row {
+#etdvnehlei .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -2477,7 +2494,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   overflow-x: hidden;
 }
 
-#gvkqidqlyx .gt_stub {
+#etdvnehlei .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2490,7 +2507,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#gvkqidqlyx .gt_stub_row_group {
+#etdvnehlei .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2504,15 +2521,15 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   vertical-align: top;
 }
 
-#gvkqidqlyx .gt_row_group_first td {
+#etdvnehlei .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gvkqidqlyx .gt_row_group_first th {
+#etdvnehlei .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gvkqidqlyx .gt_summary_row {
+#etdvnehlei .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2522,16 +2539,16 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#gvkqidqlyx .gt_first_summary_row {
+#etdvnehlei .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_first_summary_row.thick {
+#etdvnehlei .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gvkqidqlyx .gt_last_summary_row {
+#etdvnehlei .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2541,7 +2558,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-bottom-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_grand_summary_row {
+#etdvnehlei .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2551,7 +2568,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#gvkqidqlyx .gt_first_grand_summary_row {
+#etdvnehlei .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2561,7 +2578,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-top-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_last_grand_summary_row_top {
+#etdvnehlei .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2571,11 +2588,11 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-bottom-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_striped {
+#etdvnehlei .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gvkqidqlyx .gt_table_body {
+#etdvnehlei .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2584,7 +2601,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-bottom-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_footnotes {
+#etdvnehlei .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2598,7 +2615,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-right-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_footnote {
+#etdvnehlei .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2607,7 +2624,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#gvkqidqlyx .gt_sourcenotes {
+#etdvnehlei .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2621,7 +2638,7 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   border-right-color: #D3D3D3;
 }
 
-#gvkqidqlyx .gt_sourcenote {
+#etdvnehlei .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2629,72 +2646,72 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
   padding-right: 5px;
 }
 
-#gvkqidqlyx .gt_left {
+#etdvnehlei .gt_left {
   text-align: left;
 }
 
-#gvkqidqlyx .gt_center {
+#etdvnehlei .gt_center {
   text-align: center;
 }
 
-#gvkqidqlyx .gt_right {
+#etdvnehlei .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gvkqidqlyx .gt_font_normal {
+#etdvnehlei .gt_font_normal {
   font-weight: normal;
 }
 
-#gvkqidqlyx .gt_font_bold {
+#etdvnehlei .gt_font_bold {
   font-weight: bold;
 }
 
-#gvkqidqlyx .gt_font_italic {
+#etdvnehlei .gt_font_italic {
   font-style: italic;
 }
 
-#gvkqidqlyx .gt_super {
+#etdvnehlei .gt_super {
   font-size: 65%;
 }
 
-#gvkqidqlyx .gt_footnote_marks {
+#etdvnehlei .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gvkqidqlyx .gt_asterisk {
+#etdvnehlei .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gvkqidqlyx .gt_indent_1 {
+#etdvnehlei .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gvkqidqlyx .gt_indent_2 {
+#etdvnehlei .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gvkqidqlyx .gt_indent_3 {
+#etdvnehlei .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gvkqidqlyx .gt_indent_4 {
+#etdvnehlei .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gvkqidqlyx .gt_indent_5 {
+#etdvnehlei .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gvkqidqlyx .katex-display {
+#etdvnehlei .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gvkqidqlyx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#etdvnehlei div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2740,28 +2757,28 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">dataset_taxon.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">1,940</td>
+<td class="gt_row gt_right" headers="rows">2,093</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">dataset_taxon.taxon_key → taxon.taxon_key</td>
-<td class="gt_row gt_right" headers="rows">1,940</td>
+<td class="gt_row gt_right" headers="rows">2,093</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">fish.sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">10,796</td>
+<td class="gt_row gt_right" headers="rows">10,856</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">fish.taxon_key → taxon.taxon_key</td>
-<td class="gt_row gt_right" headers="rows">10,796</td>
+<td class="gt_row gt_right" headers="rows">10,856</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -2775,399 +2792,406 @@ Table&nbsp;5.4: Foreign keys, measured — rows, rows whose key is NULL (permitt
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">ichthyo_net.sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">77,888</td>
+<td class="gt_row gt_right" headers="rows">76,777</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs.cruise_key → cruise.cruise_key</td>
-<td class="gt_row gt_right" headers="rows">31,144,603</td>
-<td class="gt_row gt_right" headers="NULL">104,730</td>
+<td class="gt_row gt_right" headers="rows">33,130,120</td>
+<td class="gt_row gt_right" headers="NULL">145,504</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">31,144,603</td>
+<td class="gt_row gt_right" headers="rows">33,130,120</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs.grid_key → grid.grid_key</td>
-<td class="gt_row gt_right" headers="rows">31,144,603</td>
-<td class="gt_row gt_right" headers="NULL">276,547</td>
+<td class="gt_row gt_right" headers="rows">33,130,120</td>
+<td class="gt_row gt_right" headers="NULL">282,123</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs.measurement_type → measurement_type.measurement_type</td>
-<td class="gt_row gt_right" headers="rows">31,144,603</td>
+<td class="gt_row gt_right" headers="rows">33,130,120</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs.sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">31,144,603</td>
+<td class="gt_row gt_right" headers="rows">33,130,120</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs.taxon_key → taxon.taxon_key</td>
-<td class="gt_row gt_right" headers="rows">31,144,603</td>
-<td class="gt_row gt_right" headers="NULL">29,558,658</td>
+<td class="gt_row gt_right" headers="rows">33,130,120</td>
+<td class="gt_row gt_right" headers="NULL">29,910,935</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_attribute.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">455,195</td>
+<td class="gt_row gt_right" headers="rows">574,756</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_attribute.measurement_type → measurement_type.measurement_type</td>
-<td class="gt_row gt_right" headers="rows">455,195</td>
+<td class="gt_row gt_right" headers="rows">574,756</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_attribute.sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">455,195</td>
+<td class="gt_row gt_right" headers="rows">574,756</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_attribute.taxon_key → taxon.taxon_key</td>
-<td class="gt_row gt_right" headers="rows">455,195</td>
-<td class="gt_row gt_right" headers="NULL">779</td>
+<td class="gt_row gt_right" headers="rows">574,756</td>
+<td class="gt_row gt_right" headers="NULL">52,570</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bio.cruise_key → cruise.cruise_key</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
-<td class="gt_row gt_right" headers="NULL">99,340</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
+<td class="gt_row gt_right" headers="NULL">140,114</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bio.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bio.grid_key → grid.grid_key</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
-<td class="gt_row gt_right" headers="NULL">200,389</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
+<td class="gt_row gt_right" headers="NULL">204,824</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bio.measurement_type → measurement_type.measurement_type</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bio.root_id → sample_root.root_id</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bio.sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bio.taxon_key → taxon.taxon_key</td>
-<td class="gt_row gt_right" headers="rows">1,586,706</td>
-<td class="gt_row gt_right" headers="NULL">761</td>
+<td class="gt_row gt_right" headers="rows">3,219,190</td>
+<td class="gt_row gt_right" headers="NULL">5</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bottle_full.cruise_key → cruise.cruise_key</td>
-<td class="gt_row gt_right" headers="rows">11,135,334</td>
+<td class="gt_row gt_right" headers="rows">11,135,892</td>
 <td class="gt_row gt_right" headers="NULL">7,838</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bottle_full.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">11,135,334</td>
+<td class="gt_row gt_right" headers="rows">11,135,892</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bottle_full.grid_key → grid.grid_key</td>
-<td class="gt_row gt_right" headers="rows">11,135,334</td>
+<td class="gt_row gt_right" headers="rows">11,135,892</td>
 <td class="gt_row gt_right" headers="NULL">97,738</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bottle_full.measurement_type → measurement_type.measurement_type</td>
-<td class="gt_row gt_right" headers="rows">11,135,334</td>
+<td class="gt_row gt_right" headers="rows">11,135,892</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_bottle_full.sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">11,135,334</td>
+<td class="gt_row gt_right" headers="rows">11,135,892</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_ctd_full.cruise_key → cruise.cruise_key</td>
-<td class="gt_row gt_right" headers="rows">286,046,006</td>
+<td class="gt_row gt_right" headers="rows">288,086,546</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_ctd_full.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">286,046,006</td>
+<td class="gt_row gt_right" headers="rows">288,086,546</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_ctd_full.grid_key → grid.grid_key</td>
-<td class="gt_row gt_right" headers="rows">286,046,006</td>
+<td class="gt_row gt_right" headers="rows">288,086,546</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_ctd_full.measurement_type → measurement_type.measurement_type</td>
-<td class="gt_row gt_right" headers="rows">286,046,006</td>
+<td class="gt_row gt_right" headers="rows">288,086,546</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_ctd_full.sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">286,046,006</td>
+<td class="gt_row gt_right" headers="rows">288,086,546</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_env.cruise_key → cruise.cruise_key</td>
-<td class="gt_row gt_right" headers="rows">29,557,897</td>
+<td class="gt_row gt_right" headers="rows">29,910,930</td>
 <td class="gt_row gt_right" headers="NULL">5,390</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_env.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">29,557,897</td>
+<td class="gt_row gt_right" headers="rows">29,910,930</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_env.grid_key → grid.grid_key</td>
-<td class="gt_row gt_right" headers="rows">29,557,897</td>
-<td class="gt_row gt_right" headers="NULL">76,158</td>
+<td class="gt_row gt_right" headers="rows">29,910,930</td>
+<td class="gt_row gt_right" headers="NULL">77,299</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_env.measurement_type → measurement_type.measurement_type</td>
-<td class="gt_row gt_right" headers="rows">29,557,897</td>
+<td class="gt_row gt_right" headers="rows">29,910,930</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_env.root_id → sample_root.root_id</td>
-<td class="gt_row gt_right" headers="rows">29,557,897</td>
+<td class="gt_row gt_right" headers="rows">29,910,930</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_env.sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">29,557,897</td>
+<td class="gt_row gt_right" headers="rows">29,910,930</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_mets_full.cruise_key → cruise.cruise_key</td>
-<td class="gt_row gt_right" headers="rows">19,962,111</td>
+<td class="gt_row gt_right" headers="rows">21,456,407</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_mets_full.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">19,962,111</td>
+<td class="gt_row gt_right" headers="rows">21,456,407</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_mets_full.grid_key → grid.grid_key</td>
-<td class="gt_row gt_right" headers="rows">19,962,111</td>
+<td class="gt_row gt_right" headers="rows">21,456,407</td>
 <td class="gt_row gt_right" headers="NULL">16,128</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">obs_mets_full.measurement_type → measurement_type.measurement_type</td>
-<td class="gt_row gt_right" headers="rows">19,962,111</td>
+<td class="gt_row gt_right" headers="rows">21,456,407</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample.cruise_key → cruise.cruise_key</td>
-<td class="gt_row gt_right" headers="rows">1,467,351</td>
-<td class="gt_row gt_right" headers="NULL">12,559</td>
+<td class="gt_row gt_right" headers="rows">1,465,047</td>
+<td class="gt_row gt_right" headers="NULL">5,250</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">1,467,351</td>
+<td class="gt_row gt_right" headers="rows">1,465,047</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample.grid_key → grid.grid_key</td>
-<td class="gt_row gt_right" headers="rows">1,467,351</td>
-<td class="gt_row gt_right" headers="NULL">23,081</td>
+<td class="gt_row gt_right" headers="rows">1,465,047</td>
+<td class="gt_row gt_right" headers="NULL">22,973</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample.parent_sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">1,467,351</td>
-<td class="gt_row gt_right" headers="NULL">419,410</td>
+<td class="gt_row gt_right" headers="rows">1,465,047</td>
+<td class="gt_row gt_right" headers="NULL">418,088</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample.root_sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">1,467,351</td>
+<td class="gt_row gt_right" headers="rows">1,465,047</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample.station_uuid → sample.source_uuid</td>
-<td class="gt_row gt_right" headers="rows">1,467,351</td>
-<td class="gt_row gt_right" headers="NULL">432,246</td>
+<td class="gt_row gt_right" headers="rows">1,465,047</td>
+<td class="gt_row gt_right" headers="NULL">436,721</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_measurement.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">843,553</td>
+<td class="gt_row gt_right" headers="rows">1,815,554</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_measurement.measurement_type → measurement_type.measurement_type</td>
-<td class="gt_row gt_right" headers="rows">843,553</td>
+<td class="gt_row gt_right" headers="rows">1,815,554</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_measurement.sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">843,553</td>
+<td class="gt_row gt_right" headers="rows">1,815,554</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_root.cruise_key → cruise.cruise_key</td>
-<td class="gt_row gt_right" headers="rows">419,410</td>
-<td class="gt_row gt_right" headers="NULL">11,969</td>
+<td class="gt_row gt_right" headers="rows">418,088</td>
+<td class="gt_row gt_right" headers="NULL">4,660</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_root.dataset_key → dataset.dataset_key</td>
-<td class="gt_row gt_right" headers="rows">419,410</td>
+<td class="gt_row gt_right" headers="rows">418,088</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_root.grid_key → grid.grid_key</td>
-<td class="gt_row gt_right" headers="rows">419,410</td>
-<td class="gt_row gt_right" headers="NULL">8,407</td>
+<td class="gt_row gt_right" headers="rows">418,088</td>
+<td class="gt_row gt_right" headers="NULL">8,299</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_root.root_sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">419,410</td>
+<td class="gt_row gt_right" headers="rows">418,088</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_spatial.root_id → sample_root.root_id</td>
-<td class="gt_row gt_right" headers="rows">2,295,489</td>
+<td class="gt_row gt_right" headers="rows">2,287,399</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_spatial.root_sample_key → sample.sample_key</td>
-<td class="gt_row gt_right" headers="rows">2,295,489</td>
+<td class="gt_row gt_right" headers="rows">2,287,399</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_spatial.spatial_key → spatial.spatial_key</td>
-<td class="gt_row gt_right" headers="rows">2,295,489</td>
+<td class="gt_row gt_right" headers="rows">2,287,399</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
 <tr class="even">
+<td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">sample_track.sample_key → sample.sample_key</td>
+<td class="gt_row gt_right" headers="rows">7,481</td>
+<td class="gt_row gt_right" headers="NULL">0</td>
+<td class="gt_row gt_right" headers="orphans">0</td>
+<td class="gt_row gt_left" headers="status">ok</td>
+</tr>
+<tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">spatial_attribute.spatial_key → spatial.spatial_key</td>
 <td class="gt_row gt_right" headers="rows">37,968</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">taxon.parent_taxon_key → taxon.taxon_key</td>
-<td class="gt_row gt_right" headers="rows">2,606</td>
-<td class="gt_row gt_right" headers="NULL">21</td>
+<td class="gt_row gt_right" headers="rows">2,818</td>
+<td class="gt_row gt_right" headers="NULL">23</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="edge" style="font-family: monospace; font-size: 0.85em">taxon_group.taxon_key → taxon.taxon_key</td>
-<td class="gt_row gt_right" headers="rows">438</td>
+<td class="gt_row gt_right" headers="rows">490</td>
 <td class="gt_row gt_right" headers="NULL">0</td>
 <td class="gt_row gt_right" headers="orphans">0</td>
 <td class="gt_row gt_left" headers="status">ok</td>
@@ -3326,32 +3350,32 @@ Table&nbsp;5.5: The gates that stop a release outright, of which the first five 
 <h2 data-number="5.6" class="anchored" data-anchor-id="sec-grid-migration"><span class="header-section-number">5.6</span> The grid key changed in October 2026</h2>
 <p>Until <code>v2026.10.01</code>, <code>grid</code> was the cells of an idealized lattice, clipped by a coarse coastline and patched by hand: an inshore cell could hold two to four of the real stations, which is why the climatology moved to <code>site_key</code> (<a href="./db.html#shared-reference-tables">The database</a>). The release that follows it ships a rebuilt <code>grid</code>: <strong>one cell per official station</strong> — the Voronoi tessellation of the station positions CalCOFI publishes at <a href="https://calcofi.org/cruises/station-positions">calcofi.org/cruises/station-positions</a>, confined to the footprint of the previous cells it replaces — <strong>beside the previous cells that lay beyond the official pattern, kept exactly as they were</strong>, so a historical position outside the pattern keys as it always did. Both end at the OpenStreetMap coastline. The table’s columns are unchanged; <code>grid.geom_ctr</code> is now the station itself rather than a centroid. The build, its rules and the evidence are in the workflows notebook <a href="https://calcofi.io/workflows/explore_grid_voronoi.html"><code>explore_grid_voronoi</code></a> and <code>calcofi4r::cc_grid_build()</code>.</p>
 <p><strong>A <code>grid_key</code> keeps its form (<code>st{station}-ln{line}</code>) but is no longer a name for the same water across releases.</strong> A station’s cell is named for its station, and a name that already existed can now be a different polygon.</p>
-<p>For <code>v2026.12.09</code> the crosswalk holds <strong>218</strong> previous keys and <strong>225</strong> current ones, and <code>grid</code> has <strong>225</strong> cells. <strong>196</strong> keys exist in both grids; <strong>22</strong> previous keys are no longer a key at all (retired) and <strong>29</strong> current keys are new. A key present in both is not necessarily the same polygon: <a href="#tbl-grid-moved" class="quarto-xref">Table&nbsp;<span>5.6</span></a> lists the ones that kept the least of their previous cell.</p>
+<p>For <code>v2026.12.19</code> the crosswalk holds <strong>218</strong> previous keys and <strong>225</strong> current ones, and <code>grid</code> has <strong>225</strong> cells. <strong>196</strong> keys exist in both grids; <strong>22</strong> previous keys are no longer a key at all (retired) and <strong>29</strong> current keys are new. A key present in both is not necessarily the same polygon: <a href="#tbl-grid-moved" class="quarto-xref">Table&nbsp;<span>5.6</span></a> lists the ones that kept the least of their previous cell.</p>
 <div class="cell">
 <div id="tbl-grid-moved" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grid-moved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the least of their previous cell. <code>prev_frac</code> is the share of the previous cell still inside the cell of the same name, <code>grid_frac</code> the share of today’s cell that was inside it; a kept cell reads close to one on both (its coastline moved, not its boundary).
+Table&nbsp;5.6: The keys of v2026.12.19 that exist in both grids but keep the least of their previous cell. <code>prev_frac</code> is the share of the previous cell still inside the cell of the same name, <code>grid_frac</code> the share of today’s cell that was inside it; a kept cell reads close to one on both (its coastline moved, not its boundary).
 </figcaption>
 <div aria-describedby="tbl-grid-moved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ewgwrnwwqp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ewgwrnwwqp table {
+<div id="rzseezvtjk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rzseezvtjk table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ewgwrnwwqp thead, #ewgwrnwwqp tbody, #ewgwrnwwqp tfoot, #ewgwrnwwqp tr, #ewgwrnwwqp td, #ewgwrnwwqp th {
+#rzseezvtjk thead, #rzseezvtjk tbody, #rzseezvtjk tfoot, #rzseezvtjk tr, #rzseezvtjk td, #rzseezvtjk th {
   border-style: none;
 }
 
-#ewgwrnwwqp p {
+#rzseezvtjk p {
   margin: 0;
   padding: 0;
 }
 
-#ewgwrnwwqp .gt_table {
+#rzseezvtjk .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3377,12 +3401,12 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-left-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_caption {
+#rzseezvtjk .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ewgwrnwwqp .gt_title {
+#rzseezvtjk .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3394,7 +3418,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-bottom-width: 0;
 }
 
-#ewgwrnwwqp .gt_subtitle {
+#rzseezvtjk .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3406,7 +3430,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-top-width: 0;
 }
 
-#ewgwrnwwqp .gt_heading {
+#rzseezvtjk .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3418,13 +3442,13 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-right-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_bottom_border {
+#rzseezvtjk .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_col_headings {
+#rzseezvtjk .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3439,7 +3463,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-right-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_col_heading {
+#rzseezvtjk .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3459,7 +3483,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   overflow-x: hidden;
 }
 
-#ewgwrnwwqp .gt_column_spanner_outer {
+#rzseezvtjk .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3471,15 +3495,15 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   padding-right: 4px;
 }
 
-#ewgwrnwwqp .gt_column_spanner_outer:first-child {
+#rzseezvtjk .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ewgwrnwwqp .gt_column_spanner_outer:last-child {
+#rzseezvtjk .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ewgwrnwwqp .gt_column_spanner {
+#rzseezvtjk .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3491,11 +3515,11 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   width: 100%;
 }
 
-#ewgwrnwwqp .gt_spanner_row {
+#rzseezvtjk .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ewgwrnwwqp .gt_group_heading {
+#rzseezvtjk .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3521,7 +3545,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   text-align: left;
 }
 
-#ewgwrnwwqp .gt_empty_group_heading {
+#rzseezvtjk .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3536,15 +3560,15 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   vertical-align: middle;
 }
 
-#ewgwrnwwqp .gt_from_md > :first-child {
+#rzseezvtjk .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ewgwrnwwqp .gt_from_md > :last-child {
+#rzseezvtjk .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ewgwrnwwqp .gt_row {
+#rzseezvtjk .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -3563,7 +3587,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   overflow-x: hidden;
 }
 
-#ewgwrnwwqp .gt_stub {
+#rzseezvtjk .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3576,7 +3600,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#ewgwrnwwqp .gt_stub_row_group {
+#rzseezvtjk .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3590,15 +3614,15 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   vertical-align: top;
 }
 
-#ewgwrnwwqp .gt_row_group_first td {
+#rzseezvtjk .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ewgwrnwwqp .gt_row_group_first th {
+#rzseezvtjk .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ewgwrnwwqp .gt_summary_row {
+#rzseezvtjk .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3608,16 +3632,16 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#ewgwrnwwqp .gt_first_summary_row {
+#rzseezvtjk .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_first_summary_row.thick {
+#rzseezvtjk .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ewgwrnwwqp .gt_last_summary_row {
+#rzseezvtjk .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3627,7 +3651,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-bottom-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_grand_summary_row {
+#rzseezvtjk .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3637,7 +3661,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#ewgwrnwwqp .gt_first_grand_summary_row {
+#rzseezvtjk .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3647,7 +3671,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-top-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_last_grand_summary_row_top {
+#rzseezvtjk .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3657,11 +3681,11 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-bottom-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_striped {
+#rzseezvtjk .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ewgwrnwwqp .gt_table_body {
+#rzseezvtjk .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3670,7 +3694,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-bottom-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_footnotes {
+#rzseezvtjk .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3684,7 +3708,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-right-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_footnote {
+#rzseezvtjk .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3693,7 +3717,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#ewgwrnwwqp .gt_sourcenotes {
+#rzseezvtjk .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3707,7 +3731,7 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   border-right-color: #D3D3D3;
 }
 
-#ewgwrnwwqp .gt_sourcenote {
+#rzseezvtjk .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3715,72 +3739,72 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
   padding-right: 5px;
 }
 
-#ewgwrnwwqp .gt_left {
+#rzseezvtjk .gt_left {
   text-align: left;
 }
 
-#ewgwrnwwqp .gt_center {
+#rzseezvtjk .gt_center {
   text-align: center;
 }
 
-#ewgwrnwwqp .gt_right {
+#rzseezvtjk .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ewgwrnwwqp .gt_font_normal {
+#rzseezvtjk .gt_font_normal {
   font-weight: normal;
 }
 
-#ewgwrnwwqp .gt_font_bold {
+#rzseezvtjk .gt_font_bold {
   font-weight: bold;
 }
 
-#ewgwrnwwqp .gt_font_italic {
+#rzseezvtjk .gt_font_italic {
   font-style: italic;
 }
 
-#ewgwrnwwqp .gt_super {
+#rzseezvtjk .gt_super {
   font-size: 65%;
 }
 
-#ewgwrnwwqp .gt_footnote_marks {
+#rzseezvtjk .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ewgwrnwwqp .gt_asterisk {
+#rzseezvtjk .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ewgwrnwwqp .gt_indent_1 {
+#rzseezvtjk .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ewgwrnwwqp .gt_indent_2 {
+#rzseezvtjk .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ewgwrnwwqp .gt_indent_3 {
+#rzseezvtjk .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ewgwrnwwqp .gt_indent_4 {
+#rzseezvtjk .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ewgwrnwwqp .gt_indent_5 {
+#rzseezvtjk .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ewgwrnwwqp .katex-display {
+#rzseezvtjk .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ewgwrnwwqp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#rzseezvtjk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3861,32 +3885,32 @@ Table&nbsp;5.6: The keys of v2026.12.09 that exist in both grids but keep the le
 <li><strong>A station is not a polygon.</strong> If you want <em>the station</em>, key on <code>site_key</code> (<code>"090.0 060.0"</code>), which is the same in every release; the climatology is keyed on it and no mean moved. <code>grid.line</code> and <code>grid.station</code> are no longer whole numbers for some cells, so a line is never matched by rounding it (a section of line 93.3 must not pick up the station on line 93.4).</li>
 </ul>
 <p><code>grid_crosswalk</code> has one row per overlapping pair of a previous and a current cell: <code>prev_grid_key</code>, <code>grid_key</code>, <code>overlap_km2</code> (in an equal-area projection), <code>prev_frac</code> (the overlap as a share of the previous cell) and <code>grid_frac</code> (as a share of the current one). The primary key is the pair and <code>grid_key</code> references <code>grid</code> (<a href="#tbl-contract" class="quarto-xref">Table&nbsp;<span>5.2</span></a>). The shares are of the <em>whole</em> cell and are never rescaled, so a previous cell’s shares add to one less the part of it that is land under the finer coastline. <code>calcofi4db::check_grid_crosswalk()</code> fails the release when a cell of either grid is missing from the crosswalk, a pair repeats, or a previous cell is covered by less than its <code>min_cover</code>.</p>
-<p><a href="#tbl-grid-example" class="quarto-xref">Table&nbsp;<span>5.7</span></a> is the previous cell that fans out to the most current ones in <code>v2026.12.09</code>, <code>st35-ln86.7</code>: its water is shared by 8 cells, and a value stored under that key belongs to all of them in the proportions <code>prev_frac</code> gives.</p>
+<p><a href="#tbl-grid-example" class="quarto-xref">Table&nbsp;<span>5.7</span></a> is the previous cell that fans out to the most current ones in <code>v2026.12.19</code>, <code>st35-ln86.7</code>: its water is shared by 8 cells, and a value stored under that key belongs to all of them in the proportions <code>prev_frac</code> gives.</p>
 <div class="cell">
 <div id="tbl-grid-example" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grid-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>grid_crosswalk</code> — the previous cell with the most successors (up to eight shown, largest share first).
+Table&nbsp;5.7: Where one previous cell went in v2026.12.19, read from <code>grid_crosswalk</code> — the previous cell with the most successors (up to eight shown, largest share first).
 </figcaption>
 <div aria-describedby="tbl-grid-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="wtxdleiuoq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wtxdleiuoq table {
+<div id="tobddxdiqm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tobddxdiqm table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wtxdleiuoq thead, #wtxdleiuoq tbody, #wtxdleiuoq tfoot, #wtxdleiuoq tr, #wtxdleiuoq td, #wtxdleiuoq th {
+#tobddxdiqm thead, #tobddxdiqm tbody, #tobddxdiqm tfoot, #tobddxdiqm tr, #tobddxdiqm td, #tobddxdiqm th {
   border-style: none;
 }
 
-#wtxdleiuoq p {
+#tobddxdiqm p {
   margin: 0;
   padding: 0;
 }
 
-#wtxdleiuoq .gt_table {
+#tobddxdiqm .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3912,12 +3936,12 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-left-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_caption {
+#tobddxdiqm .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wtxdleiuoq .gt_title {
+#tobddxdiqm .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3929,7 +3953,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-bottom-width: 0;
 }
 
-#wtxdleiuoq .gt_subtitle {
+#tobddxdiqm .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3941,7 +3965,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-top-width: 0;
 }
 
-#wtxdleiuoq .gt_heading {
+#tobddxdiqm .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3953,13 +3977,13 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-right-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_bottom_border {
+#tobddxdiqm .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_col_headings {
+#tobddxdiqm .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3974,7 +3998,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-right-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_col_heading {
+#tobddxdiqm .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3994,7 +4018,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   overflow-x: hidden;
 }
 
-#wtxdleiuoq .gt_column_spanner_outer {
+#tobddxdiqm .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4006,15 +4030,15 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   padding-right: 4px;
 }
 
-#wtxdleiuoq .gt_column_spanner_outer:first-child {
+#tobddxdiqm .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wtxdleiuoq .gt_column_spanner_outer:last-child {
+#tobddxdiqm .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wtxdleiuoq .gt_column_spanner {
+#tobddxdiqm .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -4026,11 +4050,11 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   width: 100%;
 }
 
-#wtxdleiuoq .gt_spanner_row {
+#tobddxdiqm .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wtxdleiuoq .gt_group_heading {
+#tobddxdiqm .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4056,7 +4080,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   text-align: left;
 }
 
-#wtxdleiuoq .gt_empty_group_heading {
+#tobddxdiqm .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4071,15 +4095,15 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   vertical-align: middle;
 }
 
-#wtxdleiuoq .gt_from_md > :first-child {
+#tobddxdiqm .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wtxdleiuoq .gt_from_md > :last-child {
+#tobddxdiqm .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wtxdleiuoq .gt_row {
+#tobddxdiqm .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -4098,7 +4122,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   overflow-x: hidden;
 }
 
-#wtxdleiuoq .gt_stub {
+#tobddxdiqm .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4111,7 +4135,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   padding-right: 5px;
 }
 
-#wtxdleiuoq .gt_stub_row_group {
+#tobddxdiqm .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4125,15 +4149,15 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   vertical-align: top;
 }
 
-#wtxdleiuoq .gt_row_group_first td {
+#tobddxdiqm .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wtxdleiuoq .gt_row_group_first th {
+#tobddxdiqm .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wtxdleiuoq .gt_summary_row {
+#tobddxdiqm .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4143,16 +4167,16 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   padding-right: 5px;
 }
 
-#wtxdleiuoq .gt_first_summary_row {
+#tobddxdiqm .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_first_summary_row.thick {
+#tobddxdiqm .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wtxdleiuoq .gt_last_summary_row {
+#tobddxdiqm .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4162,7 +4186,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-bottom-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_grand_summary_row {
+#tobddxdiqm .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4172,7 +4196,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   padding-right: 5px;
 }
 
-#wtxdleiuoq .gt_first_grand_summary_row {
+#tobddxdiqm .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4182,7 +4206,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-top-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_last_grand_summary_row_top {
+#tobddxdiqm .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4192,11 +4216,11 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-bottom-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_striped {
+#tobddxdiqm .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wtxdleiuoq .gt_table_body {
+#tobddxdiqm .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4205,7 +4229,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-bottom-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_footnotes {
+#tobddxdiqm .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4219,7 +4243,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-right-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_footnote {
+#tobddxdiqm .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4228,7 +4252,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   padding-right: 5px;
 }
 
-#wtxdleiuoq .gt_sourcenotes {
+#tobddxdiqm .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4242,7 +4266,7 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   border-right-color: #D3D3D3;
 }
 
-#wtxdleiuoq .gt_sourcenote {
+#tobddxdiqm .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4250,72 +4274,72 @@ Table&nbsp;5.7: Where one previous cell went in v2026.12.09, read from <code>gri
   padding-right: 5px;
 }
 
-#wtxdleiuoq .gt_left {
+#tobddxdiqm .gt_left {
   text-align: left;
 }
 
-#wtxdleiuoq .gt_center {
+#tobddxdiqm .gt_center {
   text-align: center;
 }
 
-#wtxdleiuoq .gt_right {
+#tobddxdiqm .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wtxdleiuoq .gt_font_normal {
+#tobddxdiqm .gt_font_normal {
   font-weight: normal;
 }
 
-#wtxdleiuoq .gt_font_bold {
+#tobddxdiqm .gt_font_bold {
   font-weight: bold;
 }
 
-#wtxdleiuoq .gt_font_italic {
+#tobddxdiqm .gt_font_italic {
   font-style: italic;
 }
 
-#wtxdleiuoq .gt_super {
+#tobddxdiqm .gt_super {
   font-size: 65%;
 }
 
-#wtxdleiuoq .gt_footnote_marks {
+#tobddxdiqm .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wtxdleiuoq .gt_asterisk {
+#tobddxdiqm .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wtxdleiuoq .gt_indent_1 {
+#tobddxdiqm .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wtxdleiuoq .gt_indent_2 {
+#tobddxdiqm .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wtxdleiuoq .gt_indent_3 {
+#tobddxdiqm .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wtxdleiuoq .gt_indent_4 {
+#tobddxdiqm .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wtxdleiuoq .gt_indent_5 {
+#tobddxdiqm .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wtxdleiuoq .katex-display {
+#tobddxdiqm .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wtxdleiuoq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tobddxdiqm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
