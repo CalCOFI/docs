@@ -598,7 +598,8 @@ in a swell); ties go to the one at the same depth, then to the shallower. For ea
 the ingest measures the 90th percentile of the differences between duplicate and kept bottle over
 the pairs where both have a value and neither is flagged; a pair at or within it is published as
 the mean of the two under the kept bottle's key, depth and position, a pair beyond it as the kept
-bottle alone. A provider's flag outranks the average: a pair with a value flagged 8 or 9 is never
+bottle alone; a type with too few such pairs for a percentile to mean anything is not averaged.
+A provider's flag outranks the average: a pair with a value flagged 8 or 9 is never
 averaged and never sets the limit. An extra bottle with no kept bottle within 1 m stays out. Every
 averaged value has an `obs_attribute` row (`bin_label` `mean_with_duplicate_bottle`, with the kept
 bottle's own value in `bin_value`), and the limits measured at the ingest are written beside the
