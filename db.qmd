@@ -1,3 +1,8 @@
+---
+aliases:
+  - ctd-qaqc.html
+---
+
 # Database
 
 ## Conventions, in one line each
@@ -640,6 +645,38 @@ There is now one predicate per language — `calcofi4r::cc_qual_ok_sql()`, `calc
 the query site's `qualOkSQL()` — NULL-safe, so an unflagged row is kept. **Apply it.** A value with
 a flag you do not read is not a value you can trust.
 
+### How CTD quality codes reach the release {#sec-ctd-flags}
+
+The CTD team's codes arrive **in its own cast files**, one per sensor (`T1Q`/`T2Q`, `S1Q`/`S2Q`,
+`Ox1Q`/`Ox2Q`, …), and `ingest_calcofi_ctd-cast.qmd` carries them into `measurement_qual`
+unchanged. A code known before the provider has set it in a file — most often because the cruise
+notes say a sensor failed — goes in `metadata/calcofi/ctd-cast/flag_overrides.csv` in the workflows
+repo: one committed row per cruise, cast range, direction and series, with the code, the reason,
+the source it rests on and the provider question that keeps it provisional until the provider
+flags at source. The ingest stops on a row that lacks any of them, and applies the file after the
+provider's codes and before any average, so a value coded questionable or bad, by either route,
+never enters an average or anything built on one.
+
+The canonical temperature, salinity and oxygen are the **average of a sensor pair**, rebuilt by the
+ingest from the two sensors and never taken from the file's own average, by the rule the CTD team
+set (2026-09-09) and `calcofi4db::combine_sensor_pair()` implements: a sensor coded 8 or 9 is
+dropped, a 1 or 2 selects that sensor alone, otherwise the mean of the two, one alone when the other
+is missing, and nothing when neither survives. A corrected series carries its sensor's code.
+
+A cruise's casts enter the release as soon as they arrive, at the stage they arrive in, recorded in
+`data_stage`: `preliminary_without_bottle` (the sensors alone), `preliminary_with_bottle` (bottle
+values merged in) and `final`; a later stage replaces an earlier one, and the ingest stops unless
+only the two merged stages carry bottle-merged values. Each cast reaches the release twice:
+`obs_env` holds its **thinned** series — a 10 m grid, plus the profile's inflection points, plus
+every bottle depth, in one direction — which the Explorer's sections and the climatology read, and
+`obs_ctd_full` holds every 1 m bin, supplemental.
+
+The CTD team's direction, agreed in December 2026, is to run its own QC against a privately
+previewed ingest (@fig-provide-pathway) and to return any further codes through
+`flag_overrides.csv` with a person signing off each row; that is intent, not yet a routine. From
+August to December 2026 a multi-user PostgreSQL store for flagging scans ran on the CalCOFI server;
+the team did not adopt it, and it was retired on 2026-12-19.
+
 ### A data fix is diffed against the release before it is re-staged
 
 A fix to an ingest changes values that consumers already hold, and the series it was *meant* to
@@ -702,14 +739,9 @@ Storage (next section). Consumers — the apps, `calcofi4r::cc_get_db()`, the
 [schema](https://calcofi.io/db-schema/) and [query](https://calcofi.io/db-query/) sites —
 read the release as Parquet over HTTPS with no credentials.
 
-Alongside the releases stands a **PostgreSQL** database (`calcofi`, PostgreSQL 18 + PostGIS 3.6
-on the CalCOFI server) built as a *working*, multi-user store for the CTD team's QA/QC:
-originals loaded verbatim and immutable, a flag/proposal ledger beside them, derived
-products on top. It is **available but not yet adopted** — the team's flags still arrive with
-the provider's files — and no part of the pipeline reads it live in either case; the bridge is
-a nightly parquet snapshot ([CTD QA/QC](ctd-qaqc.qmd)). It is private and reached over SSH — see
-[Server Access](server-access.qmd). DuckDB's `postgres` extension joins the two worlds
-in one query (`calcofi4r::cc_pg_attach()`). (An earlier design ran the whole database in
+No part of the pipeline reads a live database: a CTD quality code reaches the release through the
+provider's files or a committed file (@sec-ctd-flags). The multi-user PostgreSQL store built in
+August 2026 for the CTD team's QA/QC was retired on 2026-12-19. (An earlier design ran the whole database in
 PostgreSQL with `dev`/`prod` schemas and a single `create_db.qmd`; that is superseded and
 only the legacy `gis` database remains, behind tile.calcofi.io.)
 

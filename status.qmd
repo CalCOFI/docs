@@ -23,10 +23,10 @@ deliverable-by-deliverable crosswalk against the SoW; the sections after it foll
 
 | Q1 deliverable (SoW task) | Status | Where |
 |---|---|---|
-| Cloud-hosted integrated database with internal and external read access, and access guidance (Task 11) | ✅ complete | [Access the data](data-access.qmd), [Server access](server-access.qmd) |
+| Cloud-hosted integrated database with internal and external read access, and access guidance (Task 11) | ✅ complete | [Access the data](data-access.qmd), [Providing data](provide.qmd) |
 | CTD casts → ERDDAP, live, backend choice documented from the benchmark (carryover) | ✅ complete | [CalCOFI ERDDAP](https://erddap.calcofi.io/erddap/tabledap/index.html), [benchmark report](https://calcofi.io/workflows/bench_erddap_ctd.html) |
 | Bottle → non-proprietary database: schema documentation and migration write-up (Task 1) | ✅ complete | [Bottle: from the Access master to the release](#sec-bottle-migration), below |
-| CTD profile database integrated with bottle samples: data dictionary and schema documentation (Task 2) | ✅ complete | [CTD QA/QC](ctd-qaqc.qmd), [Server access](server-access.qmd#sec-ctd-db) |
+| CTD profile database integrated with bottle samples: data dictionary and schema documentation (Task 2) | ✅ complete | [The database](db.qmd#sec-ctd-flags), the CTD profile database below |
 | Naming-convention work begun: inventory of legacy names and a first draft of the conventions (Tasks 12–13) | ✅ complete | [Naming conventions](naming.qmd), [Providing data](provide.qmd) |
 | Versioned frozen releases; quarterly status report; participation in DMP guidance and review | ✅ complete | [Releases](releases.qmd), this entry |
 
@@ -72,17 +72,19 @@ mined, not replaced**. Task 1 therefore has three parts, all done:
 - **The migration path is settled.** No Access data is imported into the integrated database.
   The master is mined for the quality-code vocabulary, the −99 sentinel, method and accuracy
   provenance and the climatology that its QC queries encode, which feed the CTD ingest and the
-  [CTD QA/QC](ctd-qaqc.qmd) store; new bottle cruises arrive through the ingest, not through
+  CTD QA/QC store (retired 2026-12-19); new bottle cruises arrive through the ingest, not through
   Access. The remaining QA/QC verification against each new release is the Q2 deliverable.
 
 The CTD profile database (Task 2) is the PostgreSQL working store described in
-[CTD QA/QC](ctd-qaqc.qmd): 409 cast files and 10,812,360 scans loaded verbatim in all 82 source
+its own chapter at the time: 409 cast files and 10,812,360 scans loaded verbatim in all 82 source
 columns (workflows `1c82462`, 2026-08-19), 20,521 best-stage casts for 1993–2026, a flag ledger
 with an audit trail, and a data dictionary (`ctd.scan_column`) generated from the measurement-type
 registry. Its casts key to the release's cruise and ship tables, the public release reads inside
 PostgreSQL as `release.*` views, and one DuckDB connection joins both through `cc_get_db()` and
 `cc_pg_attach()`. Accepted flags reach the next ingest through a nightly snapshot (`cf741ce`,
-`c5a72fc`). Open: adoption of the store by the CTD team.
+`c5a72fc`). Open: adoption of the store by the CTD team. *Since:* the CTD team did not adopt it and
+it was retired on 2026-12-19 at the team's direction; the CTD casts and their codes are served by the
+integrated release ([The database](db.qmd#sec-ctd-flags)).
 
 **Publish.** CTD casts are on ERDDAP: `calcofi_ctd-cast`, `calcofi_ctd-cast_full` (full
 resolution), `calcofi_ctd-cast_sample`, `calcofi_ctd_measurement` and `calcofi_ctd_thin`, among 45
@@ -140,8 +142,7 @@ The state of the system at the start of the new contract, by phase. The promoted
 PostgreSQL working store (2026-08-19) holds the cast archive verbatim with a flag ledger whose
 accepted flags would reach the next ingest through a nightly snapshot; it is built, running and
 documented, but **not yet adopted** — CTD flags still arrive with the provider's files, so the
-overview figure shows the system without it ([CTD QA/QC](ctd-qaqc.qmd) has the figure with it
-in). Open: adoption by the CTD team; the bottle database migration (Task 1) waits on the profile
+overview figure shows the system without it (the store was retired on 2026-12-19). Open: adoption by the CTD team; the bottle database migration (Task 1) waits on the profile
 database and training.
 
 **Integrate.** Every event keys to its cruise by date span (v2026.08.25); provider UUIDs are
