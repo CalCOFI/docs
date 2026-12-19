@@ -139,7 +139,11 @@ it is folded into `ctd` by the data team.
   value, so `qual_ok` keeps it and it counts in averages, integrated chlorophyll and anomalies; it is
   registered in `metadata/measurement_qual.csv` as `below_detection` (Ben Gire, 2026-10-13).
   Your accepted flags become that column at the next ingest; nothing is re-interpreted on the way.
-- **Bottle data is its own dataset** (`calcofi_bottle`), keyed to the same cruises and stations;
+- **Bottle data is its own dataset**, the *oceanographic bottle dataset (bottle and associated 4
+  second averaged sensor data)* (`calcofi_bottle`): bottles from 1949 and, from 1993, the CTD's
+  sensor values averaged over the 4 seconds surrounding each bottle's closure. Your 1 m profiles are
+  the *oceanographic sensor dataset (1m averaged bins)* (`calcofi_ctd-cast`), names agreed on the
+  call of 2026-12-17. Both are keyed to the same cruises and stations;
   the plan to migrate the bottle database off Access into this same store is Task 1 of the [data
   management plan](dmp.qmd), and the profile database you are building on is Task 2.
 

@@ -381,8 +381,9 @@ Excel workbook wherever every table fits an Excel sheet, header row included
 `calcofi_{dataset_key}_{version}_{format}.zip`. Each holds the dataset's own rows of every table
 it needs to be used alone (its observations, the samples they sit on, and its rows of the shared
 cruise, taxon and measurement-type tables), with the station's line and station, the taxon's
-names and the measurement's units beside their keys; and inside every zip a `README.md`, a
-`CITATION.md` and `CITATION.bib` (the provider's citation where there is one, always the
+names and the measurement's units beside their keys; and inside every zip a `README.md`, the
+dataset's `METHODS.md` (how the data were collected and processed, written with its provider;
+@sec-bundles), a `CITATION.md` and `CITATION.bib` (the provider's citation where there is one, always the
 release's), a `LICENSE.txt` (the legal code only for a recognised licence, the provider's terms
 for a custom one, and a plain statement that none is established otherwise), a `columns.csv`
 dictionary and a `datapackage.json` that makes the zip a Frictionless Data Package, so R and Python

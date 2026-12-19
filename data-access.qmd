@@ -363,7 +363,7 @@ times in the release: the bottle series covers `r cov("calcofi_bottle")`, the ic
 
 Not every user wants a query. Each dataset is also published as download zips, one per format —
 CSV, an Excel workbook where every table fits, Parquet — holding the dataset's own rows of every
-table it needs to be used alone, with its README, citation and licence ([Portals and
+table it needs to be used alone, with its README, methods, citation and licence ([Portals and
 publishing](portals.qmd#download-bundles) says how they are cut and where they are served). Every
 zip is a **Frictionless Data Package** (version 2 of the standard, [datapackage.org](https://datapackage.org)):
 beside the tables sits `datapackage.json`, which says what @tbl-datapackage lists, so a table opens
@@ -375,8 +375,20 @@ with its types, units and descriptions in one call.
 | one resource per table | `name`, `path`, `format`, `mediatype`; for a CSV also `encoding`, `bytes` and a `sha256:` hash; for the workbook the sheet (`dialect.sheetName`) |
 | its `schema` | per column its `type` (`integer`, `number`, `string`, `boolean`, `date`, `datetime` with the exact format the CSV uses), its `description` and its units as `unit`, the same column dictionary `columns.csv` holds; `missingValues` (an empty CSV cell is a missing value) |
 | its keys | `primaryKey` and `foreignKeys` from the release's declared keys ([Keys and integrity](keys.qmd)), each one only where it holds on the zip's own rows: a zip is a cut of the release, so a taxon's parent or a station's source sample may not be in it, and that key is left out |
+| two documents | `README.md` (`readme`) and `METHODS.md` (`methods`), after the tables: `path`, `format: md`, `mediatype`, `bytes` and hash, no schema (they are text, not tables) |
 
 : What every download zip's `datapackage.json` describes. `unit` is CalCOFI's own field property (the standard defines none); a long table's `measurement_value` has none, because its units vary by row: its description says so and the `units` column beside it carries them. {#tbl-datapackage}
+
+**Every zip says how its data were made.** `METHODS.md` is the dataset's methods section in
+eight fixed parts: what was measured, how it was collected, how it was processed, quality control
+and flags, what the download leaves out, changes over time, who to ask, references. Its source is
+`metadata/{provider}/{dataset}/METHODS.md` in the workflows repository, the same file in every
+zip of the dataset and linked from its record in `datasets.json` (`links.methods`). It was started
+from what the dataset's record already states, each paragraph naming where it came from; a part
+nobody has written yet says *To be written by the data provider*, and the provider fills it in
+through a Google Doc copy whose edits come back to the repository for review
+(`scripts/sync_methods_drive.R`). The publisher stops if a dataset it would publish has no
+`METHODS.md` or one missing a part (`calcofi4db::check_dataset_methods()`).
 
 The examples below were run against the CSV and Parquet zips of `calcofi_dic` (CalCOFI DIC),
 unzipped; the folder names carry the release version, written here as `{version}`.
