@@ -69,7 +69,7 @@ row of each stands for.
 | **`isopycnal`** | **conditions on density surfaces**: one row per CTD down cast × sigma-theta surface × type (the depth of the surface and the temperature, salinity, oxygen, estimated nitrate and spice on it), with a `status` saying whether the cast reaches the surface (@sec-isopycnal) | core |
 | **`obs_ctd_full`** | full-resolution CTD scans (~271 M rows); `obs_env` carries the thinned series | supplemental |
 | **`obs_mets_full`** | full-resolution underway meteorology (~20 M rows) | supplemental |
-| **`obs_bottle_full`** | every record of the bottle database with its record indicator (`rec_ind`); `obs` and `obs_env` carry only the observations for `calcofi_bottle` (RecInd 3, 5 and no code), so the records that are not observations (RecInd 4, 6 and 7) reach a download here and nothing derived (@sec-bottle-derived) | supplemental |
+| **`obs_bottle_full`** | every record of the bottle database with its record indicator (`rec_ind`); `obs` and `obs_env` carry only the observations for `calcofi_bottle` (RecInd 3, 5 and no code), so the records that are not observations (RecInd 4, 6 and 7) reach a download here and nothing derived (@sec-bottle-derived), except that an extra bottle (6) is averaged into the bottle it duplicates | supplemental |
 
 : The core family: what one row of each table stands for, and whether it is in the default set. {#tbl-core}
 
@@ -588,12 +588,28 @@ measurement), 6 as an extra bottle (usually at a duplicate depth), 7 as a value 
 standard depth (mostly for nutrients) and 4 as not to be used; a record with no code is an
 observation. `obs` and `obs_env` keep 3, 5 and the uncoded, so the bottle `climatology` and
 anomalies, the bottle-derived sigma-theta, spice and nitracline, the Explorer and the transect apps
-never see 4, 6 or 7; `obs_bottle_full` holds every record with its `rec_ind`. The rule is enforced
-in two places: the ingest stops on a code outside 3–7 and asserts that `obs` equals the kept rows of
-the full table, and `test_release.qmd` checks the consumer contract that `obs_bottle_full` carries
-`rec_ind` and that `obs_env`'s bottle rows are its observations. The codes are the provider's
-(Rasmus Swalethorp, 2026-12-04 and 2026-12-08) and the hydrographic database's own field
-description.
+never see 4 or 7, and see 6 only through the bottle it duplicates; `obs_bottle_full` holds every
+record with its `rec_ind` and its value as the source gives it.
+
+An extra bottle (6) is averaged with the kept bottle it duplicates when the two agree (Rasmus
+Swalethorp, 2026-12-09 and 2026-12-10, in our reading, which he may correct). Its kept bottle is the
+nearest one on the same cast within 1 m of depth (the duplicate can close a metre above or below
+in a swell); ties go to the one at the same depth, then to the shallower. For each measurement type
+the ingest measures the 90th percentile of the differences between duplicate and kept bottle over
+the pairs where both have a value and neither is flagged; a pair at or within it is published as
+the mean of the two under the kept bottle's key, depth and position, a pair beyond it as the kept
+bottle alone. A provider's flag outranks the average: a pair with a value flagged 8 or 9 is never
+averaged and never sets the limit. An extra bottle with no kept bottle within 1 m stays out. Every
+averaged value has an `obs_attribute` row (`bin_label` `mean_with_duplicate_bottle`, with the kept
+bottle's own value in `bin_value`), and the limits measured at the ingest are written beside the
+dataset's metadata (`recind6_limits.csv`).
+
+The rule is enforced in two places: the ingest stops on a code outside 3–7, asserts that `obs`
+equals the kept rows of the full table except where a value was averaged, and asserts that no
+averaged value includes a flagged one; `test_release.qmd` checks the consumer contract that
+`obs_bottle_full` carries `rec_ind` and that `obs_env`'s bottle rows are its observations. The
+codes are the provider's (Rasmus Swalethorp, 2026-12-04 and 2026-12-08) and the hydrographic
+database's own field description.
 
 ### A face for every measurement page
 
