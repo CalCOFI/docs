@@ -42,7 +42,8 @@ tabs <- purrr::map_dfr(catalog$tables, \(t) tibble::tibble(
 : The two ways into CalCOFI data. Everything else on this page is the left-hand column. {#tbl-two-paths}
 
 @tbl-two-paths is the whole choice: unless you are on the CTD team, the public release is the
-only path you need.
+only path you need. For one dataset as files to open without a query, each is also published as
+download zips that describe themselves (@sec-bundles).
 
 ## Where the data lives
 
@@ -359,6 +360,107 @@ The example asks for **2018** because the environmental and biological series en
 times in the release: the bottle series covers `r cov("calcofi_bottle")`, the ichthyoplankton series
 `r cov("swfsc_ichthyo")` (measured, not typed — [The database](db.qmd)). Pick a period both cover.
 :::
+
+## Download bundles are Frictionless Data Packages {#sec-bundles}
+
+Not every user wants a query. Each dataset is also published as download zips, one per format —
+CSV, an Excel workbook where every table fits, Parquet — holding the dataset's own rows of every
+table it needs to be used alone, with its README, methods, citation and licence ([Portals and
+publishing](portals.qmd#download-bundles) says how they are cut and where they are served). Every
+zip is a **Frictionless Data Package** (version 2 of the standard, [datapackage.org](https://datapackage.org)):
+beside the tables sits `datapackage.json`, which says what @tbl-datapackage lists, so a table opens
+with its types, units and descriptions in one call.
+
+| part of `datapackage.json` | what it holds |
+|---|---|
+| the package | `name` (the zip's folder), `id` (the dataset's DOI, else its calcofi.io page), `title`, `description`, `homepage`, `version` (the release the zip was built from), `created` (that release's date), `licenses`, `contributors` (creators, the provider as data curator, the contact), `sources` (the release and the provider's own publication), `keywords`, and `citation`: the dataset's and the release's citation text |
+| one resource per table | `name`, `path`, `format`, `mediatype`; for a CSV also `encoding`, `bytes` and a `sha256:` hash; for the workbook the sheet (`dialect.sheetName`) |
+| its `schema` | per column its `type` (`integer`, `number`, `string`, `boolean`, `date`, `datetime` with the exact format the CSV uses), its `description` and its units as `unit`, the same column dictionary `columns.csv` holds; `missingValues` (an empty CSV cell is a missing value) |
+| its keys | `primaryKey` and `foreignKeys` from the release's declared keys ([Keys and integrity](keys.qmd)), each one only where it holds on the zip's own rows: a zip is a cut of the release, so a taxon's parent or a station's source sample may not be in it, and that key is left out |
+| two documents | `README.md` (`readme`) and `METHODS.md` (`methods`), after the tables: `path`, `format: md`, `mediatype`, `bytes` and hash, no schema (they are text, not tables) |
+
+: What every download zip's `datapackage.json` describes. `unit` is CalCOFI's own field property (the standard defines none); a long table's `measurement_value` has none, because its units vary by row: its description says so and the `units` column beside it carries them. {#tbl-datapackage}
+
+**Every zip says how its data were made.** `METHODS.md` is the dataset's methods section in
+eight fixed parts: what was measured, how it was collected, how it was processed, quality control
+and flags, what the download leaves out, changes over time, who to ask, references. Its source is
+`metadata/{provider}/{dataset}/METHODS.md` in the workflows repository, the same file in every
+zip of the dataset and linked from its record in `datasets.json` (`links.methods`). It was started
+from what the dataset's record already states, each paragraph naming where it came from; a part
+nobody has written yet says *To be written by the data provider*, and the provider fills it in
+through a Google Doc copy whose edits come back to the repository for review
+(`scripts/sync_methods_drive.R`). The publisher stops if a dataset it would publish has no
+`METHODS.md` or one missing a part (`calcofi4db::check_dataset_methods()`).
+
+The examples below were run against the CSV and Parquet zips of `calcofi_dic` (CalCOFI DIC),
+unzipped; the folder names carry the release version, written here as `{version}`.
+
+**R**, with the [`frictionless`](https://docs.ropensci.org/frictionless/) package, reads a CSV
+table with its types and keeps the field metadata at hand:
+
+```r
+library(frictionless)
+pkg <- read_package("calcofi_dic_{version}_csv/datapackage.json")
+resource_names(pkg)
+obs <- read_resource(pkg, "obs")      # measurement_value numeric, datetime POSIXct (UTC)
+f <- Find(function(f) f$name == "depth_max_m", schema(pkg, "obs")$fields)
+cat(f$unit, "-", f$description)
+```
+
+The R package reads delimited text only: open the Parquet zip with `arrow` below, and the workbook
+with `readxl`.
+
+**Python**, with [`frictionless`](https://framework.frictionlessdata.io)
+(`pip install "frictionless[pandas]"`), checks and reads the same package; `frictionless validate
+datapackage.json` on the command line checks every table, type and key in it:
+
+```python
+from frictionless import Package
+pkg = Package("calcofi_dic_{version}_csv/datapackage.json")
+res = pkg.get_resource("obs")
+obs = res.to_pandas()                 # measurement_value float64, datetime datetime64
+f = res.schema.get_field("depth_max_m")
+print(f.custom["unit"], "-", f.description)
+```
+
+**Python with nothing to install but pandas**: the descriptor is plain JSON, so its types map to
+pandas dtypes directly:
+
+```python
+import json, pandas as pd
+dp = json.load(open("datapackage.json"))          # inside the unzipped CSV folder
+r = next(r for r in dp["resources"] if r["name"] == "obs")
+fields = r["schema"]["fields"]
+dtypes = {"integer": "Int64", "number": "float64", "string": "string", "boolean": "boolean"}
+obs = pd.read_csv(r["path"],
+                  dtype={f["name"]: dtypes[f["type"]] for f in fields if f["type"] in dtypes},
+                  keep_default_na=False, na_values=r["schema"]["missingValues"],
+                  true_values=["true"], false_values=["false"])
+for f in fields:
+    if f["type"] == "datetime":
+        obs[f["name"]] = pd.to_datetime(obs[f["name"]], format=f["format"])
+units = {f["name"]: f["unit"] for f in fields if "unit" in f}
+```
+
+**Parquet**: the file keeps its own column types, so any Parquet reader gives typed columns and
+the descriptor adds the units and descriptions:
+
+```r
+obs <- arrow::read_parquet("calcofi_dic_{version}_parquet/obs.parquet")
+dp  <- jsonlite::fromJSON("calcofi_dic_{version}_parquet/datapackage.json", simplifyVector = FALSE)
+```
+
+```python
+import duckdb
+duckdb.sql("""SELECT measurement_type, units, count(*) AS n, avg(measurement_value) AS mean
+              FROM 'calcofi_dic_{version}_parquet/obs.parquet' GROUP BY ALL""")
+```
+
+`calcofi4db::bundle_datapackage()` writes the descriptor from the same column dictionary, licence
+and citation as the zip's other files, so they cannot disagree, and
+`calcofi4db::bundle_key_checks()` decides which keys it declares; each zip in
+`publish/zip/manifest.json` and each `kind = "bundle"` row in `datasets.json` says
+`conforms_to` the Data Package profile.
 
 ## Reproducible
 
