@@ -20,15 +20,15 @@ tasks:
     action: Migrate the bottle database into a non-proprietary relational database
     lead: Rasmus Swalethorp
     status: awaiting finalization of the CTD profile database and training
-    where: [server-access.qmd, ctd-qaqc.qmd]
+    where: [status.qmd, db.qmd]
   - id: 2
     phase: Ingest
     tier: "1 · operational stability"
     scope: cast, profile and bottle data
     action: Construct a CTD profile database and integrate it with the bottle database
     lead: Rasmus Swalethorp
-    status: PostgreSQL profile database built (2026-08-19), internal access set up, training started, the QA/QC protocol under discussion; weekly meetings with the SIO tech team; the QA/QC process being automated in Python
-    where: [ctd-qaqc.qmd, server-access.qmd]
+    status: PostgreSQL profile database built (2026-08-19), internal access set up, training started, the QA/QC protocol under discussion; weekly meetings with the SIO tech team; the QA/QC process being automated in Python; the PostgreSQL store was retired on 2026-12-19 at the CTD team's direction, and the CTD casts and their codes are served by the integrated release
+    where: [db.qmd, status.qmd]
   - id: 3
     phase: Publish
     tier: "2 · level-1 data readiness"
@@ -92,8 +92,8 @@ tasks:
     scope: cross-cutting
     action: A fast, cloud-based integrated database accessible internally and externally
     lead: Ben Best & Betty Huang
-    status: operational — versioned frozen releases on Google Cloud Storage, read from R, Python, ERDDAP and the browser; the internal PostgreSQL working store documented; the one access-guidance document is this book's Access and Server access chapters (Q1)
-    where: [data-access.qmd, server-access.qmd, releases.qmd]
+    status: operational — versioned frozen releases on Google Cloud Storage, read from R, Python, ERDDAP and the browser; internal access to a dataset not yet released through a private preview (the internal PostgreSQL working store, documented in Q1, was retired on 2026-12-19); the one access-guidance document is this book's Access chapter (Q1)
+    where: [data-access.qmd, provide.qmd, releases.qmd]
   - id: 12
     phase: Integrate
     tier: "3a · interoperability across datasets"
@@ -163,8 +163,8 @@ tasks:
     scope: additional task
     action: A CTD viewer
     lead: Betty Huang, Ben Best, Rasmus Swalethorp
-    status: the CTD Explorer app and the Python profile explorer serve the team; the Explorer's sections lens serves the public
-    where: [ctd-qaqc.qmd, explore.qmd]
+    status: the CTD Explorer app serves the team (the Python profile explorer was retired with the PostgreSQL store, 2026-12-19); the Explorer's sections lens serves the public
+    where: [explore.qmd]
   - id: 22
     phase: Ingest
     scope: additional task

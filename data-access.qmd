@@ -9,7 +9,7 @@ The integrated database is published as **parquet files on a public bucket**, an
 R, Python, a SQL shell, a browser tab — reads those same bytes through the same catalog. There is
 no server to be slow, no credentials to request and nothing to download whole: DuckDB reads only
 the columns and row groups a query touches, over HTTPS. This chapter is the one guide to both
-paths CalCOFI.io offers, the public release and the team's working store:
+paths CalCOFI.io offers, the public release and a private preview:
 
 ```{r}
 #| label: setup
@@ -32,17 +32,17 @@ tabs <- purrr::map_dfr(catalog$tables, \(t) tibble::tibble(
   twin = any(purrr::map_lgl(t$objects %||% list(), \(o) is.null(o$partition_by))) && isTRUE(t$partitioned)))
 ```
 
-| | the public release | the working store |
+| | the public release | a private preview |
 |---|---|---|
-| what | every dataset, integrated, frozen per version, cited by DOI | the CTD team's multi-user PostgreSQL: originals verbatim, a flag ledger beside them — built and running, **not yet the team's practice** ([CTD QA/QC](ctd-qaqc.qmd)) |
-| who | anyone | the CTD team and the data team |
-| how | DuckDB over HTTPS: this page | an SSH tunnel: [Server access](server-access.qmd) |
-| when it changes | at each release, never in place | continuously, once adopted; accepted flags would reach the next release through a nightly snapshot, never a live read |
+| what | every dataset, integrated, frozen per version, cited by DOI | a candidate release holding a dataset not yet released, shown to its provider (@fig-provide-pathway); for the CTD team, QC against a previewed ingest is the intended route, not yet a routine ([The database](db.qmd#sec-ctd-flags)) |
+| who | anyone | the dataset's provider and the people they send the link to |
+| how | DuckDB over HTTPS: this page | a private link: [Providing data](provide.qmd) |
+| when it changes | at each release, never in place | each time the candidate is rebuilt; nothing in it is public until the provider consents |
 
 : The two ways into CalCOFI data. Everything else on this page is the left-hand column. {#tbl-two-paths}
 
-@tbl-two-paths is the whole choice: unless you are on the CTD team, the public release is the
-only path you need. For one dataset as files to open without a query, each is also published as
+@tbl-two-paths is the whole choice: unless you provide a dataset that is not yet released, the
+public release is the only path you need. For one dataset as files to open without a query, each is also published as
 download zips that describe themselves (@sec-bundles).
 
 ## Where the data lives

@@ -1,3 +1,8 @@
+---
+aliases:
+  - server-access.html
+---
+
 # Architecture {#sec-architecture}
 
 CalCOFI.io is a **federated** system: the data stay with the organizations that collect them,
@@ -78,17 +83,12 @@ Everything people use reads the release, and the same bytes:
 
 → [Explore](explore.qmd), [Products, brand and uptime](products.qmd), [Releases](releases.qmd)
 
-## The working store — available, not yet adopted
+## CTD quality control
 
-One piece of the system is built but not yet in use, and the figure above leaves it out for that
-reason. The CTD team's **PostgreSQL** database on the CalCOFI server (PostgreSQL 18, PostGIS,
-`pg_duckdb`, reached over SSH) holds the cast archive verbatim with a flag ledger beside it, and
-a nightly snapshot of its accepted flags is written to the bucket for the next CTD ingest to
-apply. The accounts, the schema and the bridge all work; the team has not adopted it as its
-QA/QC practice, so today CTD flags still arrive with the provider's files. Nothing in the
-pipeline reads the live database in either case. The figure with it in, and what adopting it
-would change, are in [CTD QA/QC](ctd-qaqc.qmd); the how-to is [Server
-access](server-access.qmd).
+CTD quality codes reach the release with the provider's files, plus the committed
+`flag_overrides.csv` for a code a person has signed off ([The database](db.qmd#sec-ctd-flags));
+nothing in the pipeline reads a live database. A multi-user PostgreSQL working store for the CTD
+team, built in August 2026 and never adopted, was retired on 2026-12-19.
 
 ## Where every URL is served from
 
@@ -107,7 +107,7 @@ access](server-access.qmd).
 | `erddap.calcofi.io` | ERDDAP | the CalCOFI server (Docker) |
 | `app.calcofi.io/…` | the Shiny applications | the CalCOFI server (Shiny Server) |
 | `h3t.calcofi.io` | the cached hexagon-tile API behind the Hexagon Explorer | the CalCOFI server (FastAPI behind Varnish) |
-| `rstudio.`, `pgadmin.`, `ssh.calcofi.io` | RStudio Server, pgAdmin, SSH and the PostgreSQL tunnel | the CalCOFI server |
+| `rstudio.`, `pgadmin.`, `ssh.calcofi.io` | RStudio Server, pgAdmin onto the legacy `gis` database, SSH | the CalCOFI server |
 | `tile.calcofi.io`, `file.calcofi.io` | vector tiles from PostGIS; public files on disk | the CalCOFI server |
 
 : Every `calcofi.io` address, what it serves and what serves it. {#tbl-urls}
@@ -129,6 +129,6 @@ an API, so every reader was a request to one server; its *publish* box was a pla
 keeps the boxes and changes what connects them: the database is parquet on a public bucket that
 any DuckDB reads directly — the browser included, so the flagship application has no server at
 all; the API is retired; the *publish* box is generated from one record per dataset at every
-release; and the PostgreSQL that remains serves no consumer at all — it is a working store
-offered to one team, feeding the pipeline through a nightly file rather than answering queries. What did not change is the intent: one integrated, versioned, citable
+release; and the PostgreSQL that remains is the legacy `gis` database behind tile.calcofi.io and the
+old API, which no part of the pipeline reads. What did not change is the intent: one integrated, versioned, citable
 database that every product reads, so that a correction made once reaches everyone.

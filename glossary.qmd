@@ -7,7 +7,7 @@ The words this book uses with a specific meaning, each ending with the chapter t
 → [The database](db.qmd)
 
 **cast** — one lowering of the CTD or the bottle rosette at a station; a root `sample` of type
-`cast` with bottles under it. → [CTD QA/QC](ctd-qaqc.qmd)
+`cast` with bottles under it. → [The database](db.qmd)
 
 **catalog** — `catalog.json`, the release's manifest: every table, its rows and the parquet
 objects that hold it; the contract every reader resolves through. → [Releases](releases.qmd)
@@ -90,11 +90,11 @@ occurrences of taxa at them and measurements of either, kept as three linked kin
 and associated 4 second averaged sensor data)*: the water samples of every bottle since 1949 and,
 from 1993, the CTD's sensor values averaged over the 4 seconds around each bottle's closure. Until
 the names agreed on 2026-12-17 it was the "Bottle Database" (short "Hydrographic Bottle").
-→ [CTD QA/QC](ctd-qaqc.qmd)
+→ [How CTD quality codes reach the release](db.qmd#sec-ctd-flags)
 
 **oceanographic sensor dataset** — `calcofi_ctd-cast`, in full *Oceanographic sensor dataset (1m
 averaged bins)*: the CTD's profiles in 1 m depth bins. Until 2026-12-17 it was the "CTD Cast Files".
-→ [CTD QA/QC](ctd-qaqc.qmd)
+→ [How CTD quality codes reach the release](db.qmd#sec-ctd-flags)
 
 **provider** — the organization that curates, holds and can license a dataset; never the portal
 that serves it. → [Naming conventions](naming.qmd)
@@ -144,8 +144,3 @@ organism in the authority that carries it. → [The database](db.qmd)
 
 **value** — one measured scalar: one row of `obs_env`, one point in a *series*. → [The
 database](db.qmd)
-
-**working store** — the CTD team's PostgreSQL database: originals verbatim, flags beside them,
-built to feed the next release through a nightly snapshot and never read by a consumer. Running
-and available since August 2026; not yet the team's practice, so today CTD flags still arrive
-with the provider's files. → [CTD QA/QC](ctd-qaqc.qmd)
