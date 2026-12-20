@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-41a1ca0c22eea495a11ea9f751965ec2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-bbc4aa6f1a331ee40066436e2848b998.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-41a1ca0c22eea495a11ea9f751965ec2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d579778e2555b6841c6dbe9001bff579.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-da80c2c57418351ff1719636a81c99f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d579778e2555b6841c6dbe9001bff579.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -580,26 +580,14 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./server-access.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Server Access</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./ctd-qaqc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">CTD QA/QC, start to release</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./ingest-loop.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Ingesting a dataset</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Ingesting a dataset</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Products, brand and uptime</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Products, brand and uptime</span></span></a>
   </div>
 </li>
       </ul>
@@ -616,19 +604,19 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./dmp.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The data management plan</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">The data management plan</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./architecture.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Architecture</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Architecture</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./status.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Status</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Status</span></span></a>
   </div>
 </li>
       </ul>
@@ -714,7 +702,7 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 <p>The integrated database is published as <strong>frozen releases</strong>: an immutable, versioned copy of every table, with a catalog that says exactly which bytes it holds and a DOI that names it. Nothing a consumer reads is ever edited in place. This chapter says what a release is, what ships with it, which versions are kept, and what is checked before one is cut.</p>
 <section id="a-release-in-one-line" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="a-release-in-one-line"><span class="header-section-number">7.1</span> A release in one line</h2>
-<p>The promoted release is <strong>v2026.12.19</strong>, cut 2026-12-19: 29 tables, 396,280,191 rows, 3.00 GB of parquet, DOI <a href="https://doi.org/"></a>. A version is a date (<code>vYYYY.MM.DD</code>), and a release is cut whenever the data or the schema change enough to matter — every few weeks, in practice. <code>latest.txt</code> on the bucket names the promoted one, and it is promoted only after the consumer-contract suite, the check of every published object against the catalog, and the client packages’ README examples (<code>calcofi4r</code>, <code>calcofi4py</code>) have passed against the frozen files.</p>
+<p>The promoted release is <strong>v2026.12.19</strong>, cut 2026-12-19: 29 tables, 396,280,191 rows, 3.00 GB of parquet, DOI <a href="https://doi.org/10.5281/zenodo.25434902">10.5281/zenodo.25434902</a>. A version is a date (<code>vYYYY.MM.DD</code>), and a release is cut whenever the data or the schema change enough to matter — every few weeks, in practice. <code>latest.txt</code> on the bucket names the promoted one, and it is promoted only after the consumer-contract suite, the check of every published object against the catalog, and the client packages’ README examples (<code>calcofi4r</code>, <code>calcofi4py</code>) have passed against the frozen files.</p>
 </section>
 <section id="what-ships" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="what-ships"><span class="header-section-number">7.2</span> What ships</h2>
@@ -733,23 +721,23 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
 </figcaption>
 <div aria-describedby="tbl-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="gpolorsdsg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gpolorsdsg table {
+<div id="kitunwehzn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kitunwehzn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gpolorsdsg thead, #gpolorsdsg tbody, #gpolorsdsg tfoot, #gpolorsdsg tr, #gpolorsdsg td, #gpolorsdsg th {
+#kitunwehzn thead, #kitunwehzn tbody, #kitunwehzn tfoot, #kitunwehzn tr, #kitunwehzn td, #kitunwehzn th {
   border-style: none;
 }
 
-#gpolorsdsg p {
+#kitunwehzn p {
   margin: 0;
   padding: 0;
 }
 
-#gpolorsdsg .gt_table {
+#kitunwehzn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -775,12 +763,12 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-left-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_caption {
+#kitunwehzn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gpolorsdsg .gt_title {
+#kitunwehzn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -792,7 +780,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-bottom-width: 0;
 }
 
-#gpolorsdsg .gt_subtitle {
+#kitunwehzn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -804,7 +792,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-top-width: 0;
 }
 
-#gpolorsdsg .gt_heading {
+#kitunwehzn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -816,13 +804,13 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-right-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_bottom_border {
+#kitunwehzn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_col_headings {
+#kitunwehzn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -837,7 +825,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-right-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_col_heading {
+#kitunwehzn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -857,7 +845,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   overflow-x: hidden;
 }
 
-#gpolorsdsg .gt_column_spanner_outer {
+#kitunwehzn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -869,15 +857,15 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   padding-right: 4px;
 }
 
-#gpolorsdsg .gt_column_spanner_outer:first-child {
+#kitunwehzn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gpolorsdsg .gt_column_spanner_outer:last-child {
+#kitunwehzn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gpolorsdsg .gt_column_spanner {
+#kitunwehzn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -889,11 +877,11 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   width: 100%;
 }
 
-#gpolorsdsg .gt_spanner_row {
+#kitunwehzn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gpolorsdsg .gt_group_heading {
+#kitunwehzn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -919,7 +907,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   text-align: left;
 }
 
-#gpolorsdsg .gt_empty_group_heading {
+#kitunwehzn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -934,15 +922,15 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   vertical-align: middle;
 }
 
-#gpolorsdsg .gt_from_md > :first-child {
+#kitunwehzn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gpolorsdsg .gt_from_md > :last-child {
+#kitunwehzn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gpolorsdsg .gt_row {
+#kitunwehzn .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -961,7 +949,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   overflow-x: hidden;
 }
 
-#gpolorsdsg .gt_stub {
+#kitunwehzn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -974,7 +962,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#gpolorsdsg .gt_stub_row_group {
+#kitunwehzn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -988,15 +976,15 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   vertical-align: top;
 }
 
-#gpolorsdsg .gt_row_group_first td {
+#kitunwehzn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gpolorsdsg .gt_row_group_first th {
+#kitunwehzn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gpolorsdsg .gt_summary_row {
+#kitunwehzn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1006,16 +994,16 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#gpolorsdsg .gt_first_summary_row {
+#kitunwehzn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_first_summary_row.thick {
+#kitunwehzn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gpolorsdsg .gt_last_summary_row {
+#kitunwehzn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1025,7 +1013,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-bottom-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_grand_summary_row {
+#kitunwehzn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1035,7 +1023,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#gpolorsdsg .gt_first_grand_summary_row {
+#kitunwehzn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1045,7 +1033,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-top-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_last_grand_summary_row_top {
+#kitunwehzn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1055,11 +1043,11 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-bottom-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_striped {
+#kitunwehzn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gpolorsdsg .gt_table_body {
+#kitunwehzn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1068,7 +1056,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-bottom-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_footnotes {
+#kitunwehzn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1082,7 +1070,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-right-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_footnote {
+#kitunwehzn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1091,7 +1079,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#gpolorsdsg .gt_sourcenotes {
+#kitunwehzn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1105,7 +1093,7 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   border-right-color: #D3D3D3;
 }
 
-#gpolorsdsg .gt_sourcenote {
+#kitunwehzn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1113,72 +1101,72 @@ Table&nbsp;7.1: The tables of v2026.12.19 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#gpolorsdsg .gt_left {
+#kitunwehzn .gt_left {
   text-align: left;
 }
 
-#gpolorsdsg .gt_center {
+#kitunwehzn .gt_center {
   text-align: center;
 }
 
-#gpolorsdsg .gt_right {
+#kitunwehzn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gpolorsdsg .gt_font_normal {
+#kitunwehzn .gt_font_normal {
   font-weight: normal;
 }
 
-#gpolorsdsg .gt_font_bold {
+#kitunwehzn .gt_font_bold {
   font-weight: bold;
 }
 
-#gpolorsdsg .gt_font_italic {
+#kitunwehzn .gt_font_italic {
   font-style: italic;
 }
 
-#gpolorsdsg .gt_super {
+#kitunwehzn .gt_super {
   font-size: 65%;
 }
 
-#gpolorsdsg .gt_footnote_marks {
+#kitunwehzn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gpolorsdsg .gt_asterisk {
+#kitunwehzn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gpolorsdsg .gt_indent_1 {
+#kitunwehzn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gpolorsdsg .gt_indent_2 {
+#kitunwehzn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gpolorsdsg .gt_indent_3 {
+#kitunwehzn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gpolorsdsg .gt_indent_4 {
+#kitunwehzn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gpolorsdsg .gt_indent_5 {
+#kitunwehzn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gpolorsdsg .katex-display {
+#kitunwehzn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gpolorsdsg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#kitunwehzn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1478,23 +1466,23 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
 </figcaption>
 <div aria-describedby="tbl-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="xjoijubhdw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xjoijubhdw table {
+<div id="ctujjkgolb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ctujjkgolb table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xjoijubhdw thead, #xjoijubhdw tbody, #xjoijubhdw tfoot, #xjoijubhdw tr, #xjoijubhdw td, #xjoijubhdw th {
+#ctujjkgolb thead, #ctujjkgolb tbody, #ctujjkgolb tfoot, #ctujjkgolb tr, #ctujjkgolb td, #ctujjkgolb th {
   border-style: none;
 }
 
-#xjoijubhdw p {
+#ctujjkgolb p {
   margin: 0;
   padding: 0;
 }
 
-#xjoijubhdw .gt_table {
+#ctujjkgolb .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1520,12 +1508,12 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-left-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_caption {
+#ctujjkgolb .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xjoijubhdw .gt_title {
+#ctujjkgolb .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1537,7 +1525,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-bottom-width: 0;
 }
 
-#xjoijubhdw .gt_subtitle {
+#ctujjkgolb .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1549,7 +1537,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-top-width: 0;
 }
 
-#xjoijubhdw .gt_heading {
+#ctujjkgolb .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1561,13 +1549,13 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-right-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_bottom_border {
+#ctujjkgolb .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_col_headings {
+#ctujjkgolb .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1582,7 +1570,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-right-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_col_heading {
+#ctujjkgolb .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1602,7 +1590,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   overflow-x: hidden;
 }
 
-#xjoijubhdw .gt_column_spanner_outer {
+#ctujjkgolb .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1614,15 +1602,15 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 4px;
 }
 
-#xjoijubhdw .gt_column_spanner_outer:first-child {
+#ctujjkgolb .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xjoijubhdw .gt_column_spanner_outer:last-child {
+#ctujjkgolb .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xjoijubhdw .gt_column_spanner {
+#ctujjkgolb .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1634,11 +1622,11 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   width: 100%;
 }
 
-#xjoijubhdw .gt_spanner_row {
+#ctujjkgolb .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xjoijubhdw .gt_group_heading {
+#ctujjkgolb .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1664,7 +1652,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   text-align: left;
 }
 
-#xjoijubhdw .gt_empty_group_heading {
+#ctujjkgolb .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1679,15 +1667,15 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   vertical-align: middle;
 }
 
-#xjoijubhdw .gt_from_md > :first-child {
+#ctujjkgolb .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xjoijubhdw .gt_from_md > :last-child {
+#ctujjkgolb .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xjoijubhdw .gt_row {
+#ctujjkgolb .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -1706,7 +1694,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   overflow-x: hidden;
 }
 
-#xjoijubhdw .gt_stub {
+#ctujjkgolb .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1719,7 +1707,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#xjoijubhdw .gt_stub_row_group {
+#ctujjkgolb .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1733,15 +1721,15 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   vertical-align: top;
 }
 
-#xjoijubhdw .gt_row_group_first td {
+#ctujjkgolb .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xjoijubhdw .gt_row_group_first th {
+#ctujjkgolb .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xjoijubhdw .gt_summary_row {
+#ctujjkgolb .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1751,16 +1739,16 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#xjoijubhdw .gt_first_summary_row {
+#ctujjkgolb .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_first_summary_row.thick {
+#ctujjkgolb .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xjoijubhdw .gt_last_summary_row {
+#ctujjkgolb .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1770,7 +1758,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-bottom-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_grand_summary_row {
+#ctujjkgolb .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1780,7 +1768,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#xjoijubhdw .gt_first_grand_summary_row {
+#ctujjkgolb .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1790,7 +1778,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-top-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_last_grand_summary_row_top {
+#ctujjkgolb .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1800,11 +1788,11 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-bottom-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_striped {
+#ctujjkgolb .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xjoijubhdw .gt_table_body {
+#ctujjkgolb .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1813,7 +1801,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-bottom-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_footnotes {
+#ctujjkgolb .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1827,7 +1815,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-right-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_footnote {
+#ctujjkgolb .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1836,7 +1824,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#xjoijubhdw .gt_sourcenotes {
+#ctujjkgolb .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1850,7 +1838,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-right-color: #D3D3D3;
 }
 
-#xjoijubhdw .gt_sourcenote {
+#ctujjkgolb .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1858,72 +1846,72 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#xjoijubhdw .gt_left {
+#ctujjkgolb .gt_left {
   text-align: left;
 }
 
-#xjoijubhdw .gt_center {
+#ctujjkgolb .gt_center {
   text-align: center;
 }
 
-#xjoijubhdw .gt_right {
+#ctujjkgolb .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xjoijubhdw .gt_font_normal {
+#ctujjkgolb .gt_font_normal {
   font-weight: normal;
 }
 
-#xjoijubhdw .gt_font_bold {
+#ctujjkgolb .gt_font_bold {
   font-weight: bold;
 }
 
-#xjoijubhdw .gt_font_italic {
+#ctujjkgolb .gt_font_italic {
   font-style: italic;
 }
 
-#xjoijubhdw .gt_super {
+#ctujjkgolb .gt_super {
   font-size: 65%;
 }
 
-#xjoijubhdw .gt_footnote_marks {
+#ctujjkgolb .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xjoijubhdw .gt_asterisk {
+#ctujjkgolb .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xjoijubhdw .gt_indent_1 {
+#ctujjkgolb .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xjoijubhdw .gt_indent_2 {
+#ctujjkgolb .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xjoijubhdw .gt_indent_3 {
+#ctujjkgolb .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xjoijubhdw .gt_indent_4 {
+#ctujjkgolb .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xjoijubhdw .gt_indent_5 {
+#ctujjkgolb .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xjoijubhdw .katex-display {
+#ctujjkgolb .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xjoijubhdw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ctujjkgolb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1956,8 +1944,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
 <td class="gt_row gt_right" headers="tables">29</td>
 <td class="gt_row gt_right" headers="rows">396,280,191</td>
 <td class="gt_row gt_right" headers="size-(MB)">2,866</td>
-<td class="gt_row gt_left" headers="DOI"><br>
-</td>
+<td class="gt_row gt_left" headers="DOI">10.5281/zenodo.25434902</td>
 <td class="gt_row gt_left" headers="kept">current</td>
 </tr>
 <tr class="even">
@@ -2477,7 +2464,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
 <h2 data-number="7.4" class="anchored" data-anchor-id="two-dois"><span class="header-section-number">7.4</span> Two DOIs</h2>
 <p>Each release is tagged on GitHub, and Zenodo mints a <strong>version DOI</strong> for it; one <strong>concept DOI</strong> always resolves to the newest. Cite the version DOI in a paper — it names exactly the bytes you used — and the concept DOI where a living pointer is wanted. Both are in <code>catalog.json</code>, in the release notes’ <em>How to cite</em>, and on <a href="./cite.html">Cite this data</a>:</p>
 <ul>
-<li>this release: <a href="https://doi.org/" class="uri">https://doi.org/</a></li>
+<li>this release: <a href="https://doi.org/10.5281/zenodo.25434902" class="uri">https://doi.org/10.5281/zenodo.25434902</a></li>
 <li>every release: <a href="https://doi.org/10.5281/zenodo.22281994" class="uri">https://doi.org/10.5281/zenodo.22281994</a></li>
 </ul>
 </section>
