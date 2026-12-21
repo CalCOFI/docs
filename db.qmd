@@ -732,16 +732,20 @@ Institute's strip-transect census (`farallon_bird-mammal`, seabirds and marine m
 Scripps Whale Acoustics Lab's line-transect cetacean survey (`sio_cetacean-sightings`) run with
 independent observer teams, so a whale or dolphin group can be logged by both, and summing the two
 counts it twice. The rule is that **the dedicated survey is kept and the other dataset's overlapping
-records are cut by whole cruise**: `ingest_farallon_bird-mammal.qmd` drops Farallon's marine-mammal
-observations on every cruise where the SIO survey has effort segments (the distinct `cruise_key`
-of its `sample_track` paths), and keeps its birds, fish and turtles, its transects, and its mammals
-on the cruises the SIO survey did not sail. It is enforced at the Farallon ingest, which depends on
+records are cut by whole cruise**: `ingest_farallon_bird-mammal.qmd` drops Farallon's cetacean
+(whale, dolphin and porpoise) observations on every cruise where the SIO survey has effort segments
+(the distinct `cruise_key` of its `sample_track` paths), and keeps its seals, sea lions and sea
+otters (animals the SIO survey does not target), its birds, fish and turtles, its transects, and
+its cetaceans on the cruises the SIO survey did not sail. The notebook names every Farallon mammal
+code as cetacean or not, and a code it has not named stops the ingest. It is enforced at the Farallon ingest, which depends on
 the sightings ingest, and it is **gated on the replacement being public**: the cut applies when
 `sio_cetacean-sightings` is `in_release: true`, and until then Farallon's rows are unchanged, so a
-release never loses the mammals before the dedicated survey can replace them. A private preview
+release never loses the cetaceans before the dedicated survey can replace them. A private preview
 candidate applies it with `CALCOFI_FARALLON_CUT_COVERED=1`. Each dataset's description states the
-rule, and the notebook lists every Farallon cruise with marine mammals since the SIO survey began,
-covered or not.
+rule, and the notebook lists every Farallon cruise with cetaceans since the SIO survey began,
+covered or not. A survey's provider may hold its newest cruises back: the sightings ingest
+releases cruises through 2025 and holds any later one until the lab sets the length of its
+embargo.
 
 ## Integrated database ingestion strategy
 
