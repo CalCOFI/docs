@@ -227,5 +227,9 @@ version), the `calcofi4r` and `calcofi4py` workflows that re-run their examples 
 re-renders ([Architecture](architecture.qmd)). In the same `targets` run the four publishers
 follow `test_release`, rebuilding only the datasets that changed, and `publish_status.qmd` lists
 what each portal is due ([Portals](portals.qmd#publish-after-release)).
-A **staging** run exercises the whole path under a separate prefix without touching
-the promoted release or the shared object store.
+A release is built once: it is uploaded to its own version folder, which nothing reads until
+`latest.txt` names it, and tested there. The files all releases share (the STAC catalog,
+`versions.json` and `RELEASES.md`) are published only after the promotion, so a build that fails its
+tests changes nothing a reader sees. A **staging** run exercises the whole path under a separate
+prefix without touching the promoted release or the shared object store; it is used when the release
+code itself has changed.
