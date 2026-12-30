@@ -679,31 +679,31 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 <section id="fields" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="fields"><span class="header-section-number">6.2</span> Fields</h2>
 <p>The field dictionary is <strong>prescriptive</strong>: a new dataset’s columns are mapped onto these names at ingest, and the aliases record what each source called them. <code>dwc_term</code> is the Darwin Core term a field publishes as, filled only where one term means exactly this (76 of 76 today). <a href="#tbl-fields" class="quarto-xref">Table&nbsp;<span>6.1</span></a> is the dictionary itself.</p>
-<div class="cell">
-<div id="tbl-fields" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;fld |>&quot;,&quot;  dplyr::mutate(dwc = ifelse(nzchar(dwc_term), basename(dwc_term), &quot;&quot;)) |>&quot;,&quot;  dplyr::arrange(category, fld_new) |>&quot;,&quot;  dplyr::select(field = fld_new, type = type_new, units, category, description = fld_description, aliases, dwc) |>&quot;,&quot;  gt(groupname_col = &quot;category&quot;) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  mono(c(field, type, units, aliases, dwc)) |>&quot;,&quot;  compact()&quot;]">
+<div id="tbl-fields" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;fld |>&quot;,&quot;  dplyr::mutate(dwc = ifelse(nzchar(dwc_term), basename(dwc_term), &quot;&quot;)) |>&quot;,&quot;  dplyr::arrange(category, fld_new) |>&quot;,&quot;  dplyr::select(field = fld_new, type = type_new, units, category, description = fld_description, aliases, dwc) |>&quot;,&quot;  gt(groupname_col = &quot;category&quot;) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  mono(c(field, type, units, aliases, dwc)) |>&quot;,&quot;  compact()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>).
 </figcaption>
 <div aria-describedby="tbl-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="fgfvihtnuw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#fgfvihtnuw table {
+<div id="dpvkuwscip" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dpvkuwscip table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#fgfvihtnuw thead, #fgfvihtnuw tbody, #fgfvihtnuw tfoot, #fgfvihtnuw tr, #fgfvihtnuw td, #fgfvihtnuw th {
+#dpvkuwscip thead, #dpvkuwscip tbody, #dpvkuwscip tfoot, #dpvkuwscip tr, #dpvkuwscip td, #dpvkuwscip th {
   border-style: none;
 }
 
-#fgfvihtnuw p {
+#dpvkuwscip p {
   margin: 0;
   padding: 0;
 }
 
-#fgfvihtnuw .gt_table {
+#dpvkuwscip .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -729,12 +729,12 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-left-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_caption {
+#dpvkuwscip .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#fgfvihtnuw .gt_title {
+#dpvkuwscip .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -746,7 +746,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-bottom-width: 0;
 }
 
-#fgfvihtnuw .gt_subtitle {
+#dpvkuwscip .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -758,7 +758,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-top-width: 0;
 }
 
-#fgfvihtnuw .gt_heading {
+#dpvkuwscip .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -770,13 +770,13 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-right-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_bottom_border {
+#dpvkuwscip .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_col_headings {
+#dpvkuwscip .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -791,7 +791,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-right-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_col_heading {
+#dpvkuwscip .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -811,7 +811,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   overflow-x: hidden;
 }
 
-#fgfvihtnuw .gt_column_spanner_outer {
+#dpvkuwscip .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -823,15 +823,15 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   padding-right: 4px;
 }
 
-#fgfvihtnuw .gt_column_spanner_outer:first-child {
+#dpvkuwscip .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#fgfvihtnuw .gt_column_spanner_outer:last-child {
+#dpvkuwscip .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#fgfvihtnuw .gt_column_spanner {
+#dpvkuwscip .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -843,11 +843,11 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   width: 100%;
 }
 
-#fgfvihtnuw .gt_spanner_row {
+#dpvkuwscip .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#fgfvihtnuw .gt_group_heading {
+#dpvkuwscip .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -873,7 +873,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   text-align: left;
 }
 
-#fgfvihtnuw .gt_empty_group_heading {
+#dpvkuwscip .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -888,15 +888,15 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   vertical-align: middle;
 }
 
-#fgfvihtnuw .gt_from_md > :first-child {
+#dpvkuwscip .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#fgfvihtnuw .gt_from_md > :last-child {
+#dpvkuwscip .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#fgfvihtnuw .gt_row {
+#dpvkuwscip .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -915,7 +915,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   overflow-x: hidden;
 }
 
-#fgfvihtnuw .gt_stub {
+#dpvkuwscip .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -928,7 +928,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   padding-right: 5px;
 }
 
-#fgfvihtnuw .gt_stub_row_group {
+#dpvkuwscip .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -942,15 +942,15 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   vertical-align: top;
 }
 
-#fgfvihtnuw .gt_row_group_first td {
+#dpvkuwscip .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#fgfvihtnuw .gt_row_group_first th {
+#dpvkuwscip .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#fgfvihtnuw .gt_summary_row {
+#dpvkuwscip .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -960,16 +960,16 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   padding-right: 5px;
 }
 
-#fgfvihtnuw .gt_first_summary_row {
+#dpvkuwscip .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_first_summary_row.thick {
+#dpvkuwscip .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#fgfvihtnuw .gt_last_summary_row {
+#dpvkuwscip .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -979,7 +979,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-bottom-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_grand_summary_row {
+#dpvkuwscip .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -989,7 +989,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   padding-right: 5px;
 }
 
-#fgfvihtnuw .gt_first_grand_summary_row {
+#dpvkuwscip .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -999,7 +999,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-top-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_last_grand_summary_row_top {
+#dpvkuwscip .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1009,11 +1009,11 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-bottom-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_striped {
+#dpvkuwscip .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#fgfvihtnuw .gt_table_body {
+#dpvkuwscip .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1022,7 +1022,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-bottom-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_footnotes {
+#dpvkuwscip .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1036,7 +1036,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-right-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_footnote {
+#dpvkuwscip .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1045,7 +1045,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   padding-right: 5px;
 }
 
-#fgfvihtnuw .gt_sourcenotes {
+#dpvkuwscip .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1059,7 +1059,7 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   border-right-color: #D3D3D3;
 }
 
-#fgfvihtnuw .gt_sourcenote {
+#dpvkuwscip .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1067,72 +1067,72 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
   padding-right: 5px;
 }
 
-#fgfvihtnuw .gt_left {
+#dpvkuwscip .gt_left {
   text-align: left;
 }
 
-#fgfvihtnuw .gt_center {
+#dpvkuwscip .gt_center {
   text-align: center;
 }
 
-#fgfvihtnuw .gt_right {
+#dpvkuwscip .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#fgfvihtnuw .gt_font_normal {
+#dpvkuwscip .gt_font_normal {
   font-weight: normal;
 }
 
-#fgfvihtnuw .gt_font_bold {
+#dpvkuwscip .gt_font_bold {
   font-weight: bold;
 }
 
-#fgfvihtnuw .gt_font_italic {
+#dpvkuwscip .gt_font_italic {
   font-style: italic;
 }
 
-#fgfvihtnuw .gt_super {
+#dpvkuwscip .gt_super {
   font-size: 65%;
 }
 
-#fgfvihtnuw .gt_footnote_marks {
+#dpvkuwscip .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#fgfvihtnuw .gt_asterisk {
+#dpvkuwscip .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#fgfvihtnuw .gt_indent_1 {
+#dpvkuwscip .gt_indent_1 {
   text-indent: 5px;
 }
 
-#fgfvihtnuw .gt_indent_2 {
+#dpvkuwscip .gt_indent_2 {
   text-indent: 10px;
 }
 
-#fgfvihtnuw .gt_indent_3 {
+#dpvkuwscip .gt_indent_3 {
   text-indent: 15px;
 }
 
-#fgfvihtnuw .gt_indent_4 {
+#dpvkuwscip .gt_indent_4 {
   text-indent: 20px;
 }
 
-#fgfvihtnuw .gt_indent_5 {
+#dpvkuwscip .gt_indent_5 {
   text-indent: 25px;
 }
 
-#fgfvihtnuw .katex-display {
+#dpvkuwscip .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#fgfvihtnuw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#dpvkuwscip div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1973,31 +1973,31 @@ Table&nbsp;6.1: The field dictionary (<code>metadata/field_dictionary.csv</code>
 <section id="measured-quantities" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="measured-quantities"><span class="header-section-number">6.3</span> Measured quantities</h2>
 <p><code>measurement_type.csv</code> is the vocabulary of everything measured, filed under the twelve categories every dataset and type belongs to. A type carries its units, the physical bounds a value must lie within (<code>valid_min</code> / <code>valid_max</code> — enforced per dataset at ingest, and a release fails on a value outside them), the depth range over which it is defined, how a <em>derived</em> type was produced, and — where one concept says exactly this — the NERC P01 concept and P06 unit a Darwin Core export emits. <code>is_canonical</code> marks the headline types the apps offer first. The categories are <a href="#tbl-categories" class="quarto-xref">Table&nbsp;<span>6.2</span></a>, the types themselves <a href="#tbl-measurement-types" class="quarto-xref">Table&nbsp;<span>6.3</span></a>.</p>
-<div class="cell">
-<div id="tbl-categories" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;cat_ |>&quot;,&quot;  dplyr::arrange(order) |>&quot;,&quot;  dplyr::mutate(types = purrr::map_int(category, \(k) sum(mt$category == k, na.rm = TRUE)),&quot;,&quot;                datasets = purrr::map_int(category, \(k) sum(ds$category == k, na.rm = TRUE))) |>&quot;,&quot;  dplyr::select(category, realm, description, `measurement types` = types, datasets) |>&quot;,&quot;  gt() |> mono(category) |> compact()&quot;]">
+<div id="tbl-categories" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;cat_ |>&quot;,&quot;  dplyr::arrange(order) |>&quot;,&quot;  dplyr::mutate(types = purrr::map_int(category, \(k) sum(mt$category == k, na.rm = TRUE)),&quot;,&quot;                datasets = purrr::map_int(category, \(k) sum(ds$category == k, na.rm = TRUE))) |>&quot;,&quot;  dplyr::select(category, realm, description, `measurement types` = types, datasets) |>&quot;,&quot;  gt() |> mono(category) |> compact()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-categories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
 </figcaption>
 <div aria-describedby="tbl-categories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="lnihorhxim" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lnihorhxim table {
+<div id="wfthpsozek" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wfthpsozek table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lnihorhxim thead, #lnihorhxim tbody, #lnihorhxim tfoot, #lnihorhxim tr, #lnihorhxim td, #lnihorhxim th {
+#wfthpsozek thead, #wfthpsozek tbody, #wfthpsozek tfoot, #wfthpsozek tr, #wfthpsozek td, #wfthpsozek th {
   border-style: none;
 }
 
-#lnihorhxim p {
+#wfthpsozek p {
   margin: 0;
   padding: 0;
 }
 
-#lnihorhxim .gt_table {
+#wfthpsozek .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2023,12 +2023,12 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-left-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_caption {
+#wfthpsozek .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lnihorhxim .gt_title {
+#wfthpsozek .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2040,7 +2040,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-bottom-width: 0;
 }
 
-#lnihorhxim .gt_subtitle {
+#wfthpsozek .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2052,7 +2052,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-top-width: 0;
 }
 
-#lnihorhxim .gt_heading {
+#wfthpsozek .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2064,13 +2064,13 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_bottom_border {
+#wfthpsozek .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_col_headings {
+#wfthpsozek .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2085,7 +2085,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_col_heading {
+#wfthpsozek .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2105,7 +2105,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   overflow-x: hidden;
 }
 
-#lnihorhxim .gt_column_spanner_outer {
+#wfthpsozek .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2117,15 +2117,15 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   padding-right: 4px;
 }
 
-#lnihorhxim .gt_column_spanner_outer:first-child {
+#wfthpsozek .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lnihorhxim .gt_column_spanner_outer:last-child {
+#wfthpsozek .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lnihorhxim .gt_column_spanner {
+#wfthpsozek .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2137,11 +2137,11 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   width: 100%;
 }
 
-#lnihorhxim .gt_spanner_row {
+#wfthpsozek .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lnihorhxim .gt_group_heading {
+#wfthpsozek .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2167,7 +2167,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   text-align: left;
 }
 
-#lnihorhxim .gt_empty_group_heading {
+#wfthpsozek .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2182,15 +2182,15 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   vertical-align: middle;
 }
 
-#lnihorhxim .gt_from_md > :first-child {
+#wfthpsozek .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lnihorhxim .gt_from_md > :last-child {
+#wfthpsozek .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lnihorhxim .gt_row {
+#wfthpsozek .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -2209,7 +2209,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   overflow-x: hidden;
 }
 
-#lnihorhxim .gt_stub {
+#wfthpsozek .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2222,7 +2222,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   padding-right: 5px;
 }
 
-#lnihorhxim .gt_stub_row_group {
+#wfthpsozek .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2236,15 +2236,15 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   vertical-align: top;
 }
 
-#lnihorhxim .gt_row_group_first td {
+#wfthpsozek .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lnihorhxim .gt_row_group_first th {
+#wfthpsozek .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lnihorhxim .gt_summary_row {
+#wfthpsozek .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2254,16 +2254,16 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   padding-right: 5px;
 }
 
-#lnihorhxim .gt_first_summary_row {
+#wfthpsozek .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_first_summary_row.thick {
+#wfthpsozek .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lnihorhxim .gt_last_summary_row {
+#wfthpsozek .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2273,7 +2273,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-bottom-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_grand_summary_row {
+#wfthpsozek .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2283,7 +2283,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   padding-right: 5px;
 }
 
-#lnihorhxim .gt_first_grand_summary_row {
+#wfthpsozek .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2293,7 +2293,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-top-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_last_grand_summary_row_top {
+#wfthpsozek .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2303,11 +2303,11 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-bottom-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_striped {
+#wfthpsozek .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lnihorhxim .gt_table_body {
+#wfthpsozek .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2316,7 +2316,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-bottom-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_footnotes {
+#wfthpsozek .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2330,7 +2330,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_footnote {
+#wfthpsozek .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2339,7 +2339,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   padding-right: 5px;
 }
 
-#lnihorhxim .gt_sourcenotes {
+#wfthpsozek .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2353,7 +2353,7 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#lnihorhxim .gt_sourcenote {
+#wfthpsozek .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2361,72 +2361,72 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
   padding-right: 5px;
 }
 
-#lnihorhxim .gt_left {
+#wfthpsozek .gt_left {
   text-align: left;
 }
 
-#lnihorhxim .gt_center {
+#wfthpsozek .gt_center {
   text-align: center;
 }
 
-#lnihorhxim .gt_right {
+#wfthpsozek .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lnihorhxim .gt_font_normal {
+#wfthpsozek .gt_font_normal {
   font-weight: normal;
 }
 
-#lnihorhxim .gt_font_bold {
+#wfthpsozek .gt_font_bold {
   font-weight: bold;
 }
 
-#lnihorhxim .gt_font_italic {
+#wfthpsozek .gt_font_italic {
   font-style: italic;
 }
 
-#lnihorhxim .gt_super {
+#wfthpsozek .gt_super {
   font-size: 65%;
 }
 
-#lnihorhxim .gt_footnote_marks {
+#wfthpsozek .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lnihorhxim .gt_asterisk {
+#wfthpsozek .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lnihorhxim .gt_indent_1 {
+#wfthpsozek .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lnihorhxim .gt_indent_2 {
+#wfthpsozek .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lnihorhxim .gt_indent_3 {
+#wfthpsozek .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lnihorhxim .gt_indent_4 {
+#wfthpsozek .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lnihorhxim .gt_indent_5 {
+#wfthpsozek .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lnihorhxim .katex-display {
+#wfthpsozek .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lnihorhxim div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wfthpsozek div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2542,31 +2542,31 @@ Table&nbsp;6.2: The twelve categories (<code>metadata/category.csv</code>).
 </figure>
 </div>
 </div>
-<div class="cell">
-<div id="tbl-measurement-types" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;mt |>&quot;,&quot;  dplyr::mutate(&quot;,&quot;    canonical = ifelse(coalesce(as.logical(is_canonical), FALSE), &quot;yes&quot;, &quot;&quot;),&quot;,&quot;    bounds = dplyr::case_when(&quot;,&quot;      !is.na(valid_min) &amp; !is.na(valid_max) ~ paste0(valid_min, &quot; – &quot;, valid_max),&quot;,&quot;      !is.na(valid_min) ~ paste0(&quot;≥ &quot;, valid_min),&quot;,&quot;      !is.na(valid_max) ~ paste0(&quot;≤ &quot;, valid_max),&quot;,&quot;      TRUE ~ &quot;&quot;),&quot;,&quot;    p01 = ifelse(nzchar(coalesce(nerc_p01, &quot;&quot;)), basename(nerc_p01), &quot;&quot;)) |>&quot;,&quot;  dplyr::arrange(category, dplyr::desc(canonical), measurement_type) |>&quot;,&quot;  dplyr::select(category, `measurement type` = measurement_type, canonical, units, bounds, description, `P01` = p01) |>&quot;,&quot;  gt(groupname_col = &quot;category&quot;) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  mono(c(`measurement type`, units, bounds, P01)) |>&quot;,&quot;  compact()&quot;]">
+<div id="tbl-measurement-types" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;mt |>&quot;,&quot;  dplyr::mutate(&quot;,&quot;    canonical = ifelse(coalesce(as.logical(is_canonical), FALSE), &quot;yes&quot;, &quot;&quot;),&quot;,&quot;    bounds = dplyr::case_when(&quot;,&quot;      !is.na(valid_min) &amp; !is.na(valid_max) ~ paste0(valid_min, &quot; – &quot;, valid_max),&quot;,&quot;      !is.na(valid_min) ~ paste0(&quot;≥ &quot;, valid_min),&quot;,&quot;      !is.na(valid_max) ~ paste0(&quot;≤ &quot;, valid_max),&quot;,&quot;      TRUE ~ &quot;&quot;),&quot;,&quot;    p01 = ifelse(nzchar(coalesce(nerc_p01, &quot;&quot;)), basename(nerc_p01), &quot;&quot;)) |>&quot;,&quot;  dplyr::arrange(category, dplyr::desc(canonical), measurement_type) |>&quot;,&quot;  dplyr::select(category, `measurement type` = measurement_type, canonical, units, bounds, description, `P01` = p01) |>&quot;,&quot;  gt(groupname_col = &quot;category&quot;) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  mono(c(`measurement type`, units, bounds, P01)) |>&quot;,&quot;  compact()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-measurement-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical limits, not observed ranges; a blank NERC column means no concept states exactly this, never that it was not looked at.
 </figcaption>
 <div aria-describedby="tbl-measurement-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="pawddnjsqa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#pawddnjsqa table {
+<div id="nujrgrbsew" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nujrgrbsew table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#pawddnjsqa thead, #pawddnjsqa tbody, #pawddnjsqa tfoot, #pawddnjsqa tr, #pawddnjsqa td, #pawddnjsqa th {
+#nujrgrbsew thead, #nujrgrbsew tbody, #nujrgrbsew tfoot, #nujrgrbsew tr, #nujrgrbsew td, #nujrgrbsew th {
   border-style: none;
 }
 
-#pawddnjsqa p {
+#nujrgrbsew p {
   margin: 0;
   padding: 0;
 }
 
-#pawddnjsqa .gt_table {
+#nujrgrbsew .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2592,12 +2592,12 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-left-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_caption {
+#nujrgrbsew .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#pawddnjsqa .gt_title {
+#nujrgrbsew .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2609,7 +2609,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-bottom-width: 0;
 }
 
-#pawddnjsqa .gt_subtitle {
+#nujrgrbsew .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2621,7 +2621,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-top-width: 0;
 }
 
-#pawddnjsqa .gt_heading {
+#nujrgrbsew .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2633,13 +2633,13 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-right-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_bottom_border {
+#nujrgrbsew .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_col_headings {
+#nujrgrbsew .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2654,7 +2654,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-right-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_col_heading {
+#nujrgrbsew .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2674,7 +2674,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   overflow-x: hidden;
 }
 
-#pawddnjsqa .gt_column_spanner_outer {
+#nujrgrbsew .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2686,15 +2686,15 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   padding-right: 4px;
 }
 
-#pawddnjsqa .gt_column_spanner_outer:first-child {
+#nujrgrbsew .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#pawddnjsqa .gt_column_spanner_outer:last-child {
+#nujrgrbsew .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#pawddnjsqa .gt_column_spanner {
+#nujrgrbsew .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2706,11 +2706,11 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   width: 100%;
 }
 
-#pawddnjsqa .gt_spanner_row {
+#nujrgrbsew .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#pawddnjsqa .gt_group_heading {
+#nujrgrbsew .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2736,7 +2736,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   text-align: left;
 }
 
-#pawddnjsqa .gt_empty_group_heading {
+#nujrgrbsew .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2751,15 +2751,15 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   vertical-align: middle;
 }
 
-#pawddnjsqa .gt_from_md > :first-child {
+#nujrgrbsew .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#pawddnjsqa .gt_from_md > :last-child {
+#nujrgrbsew .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#pawddnjsqa .gt_row {
+#nujrgrbsew .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -2778,7 +2778,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   overflow-x: hidden;
 }
 
-#pawddnjsqa .gt_stub {
+#nujrgrbsew .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2791,7 +2791,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   padding-right: 5px;
 }
 
-#pawddnjsqa .gt_stub_row_group {
+#nujrgrbsew .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2805,15 +2805,15 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   vertical-align: top;
 }
 
-#pawddnjsqa .gt_row_group_first td {
+#nujrgrbsew .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#pawddnjsqa .gt_row_group_first th {
+#nujrgrbsew .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#pawddnjsqa .gt_summary_row {
+#nujrgrbsew .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2823,16 +2823,16 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   padding-right: 5px;
 }
 
-#pawddnjsqa .gt_first_summary_row {
+#nujrgrbsew .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_first_summary_row.thick {
+#nujrgrbsew .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#pawddnjsqa .gt_last_summary_row {
+#nujrgrbsew .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2842,7 +2842,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-bottom-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_grand_summary_row {
+#nujrgrbsew .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2852,7 +2852,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   padding-right: 5px;
 }
 
-#pawddnjsqa .gt_first_grand_summary_row {
+#nujrgrbsew .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2862,7 +2862,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-top-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_last_grand_summary_row_top {
+#nujrgrbsew .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2872,11 +2872,11 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-bottom-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_striped {
+#nujrgrbsew .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#pawddnjsqa .gt_table_body {
+#nujrgrbsew .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2885,7 +2885,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-bottom-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_footnotes {
+#nujrgrbsew .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2899,7 +2899,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-right-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_footnote {
+#nujrgrbsew .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2908,7 +2908,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   padding-right: 5px;
 }
 
-#pawddnjsqa .gt_sourcenotes {
+#nujrgrbsew .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2922,7 +2922,7 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   border-right-color: #D3D3D3;
 }
 
-#pawddnjsqa .gt_sourcenote {
+#nujrgrbsew .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2930,72 +2930,72 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
   padding-right: 5px;
 }
 
-#pawddnjsqa .gt_left {
+#nujrgrbsew .gt_left {
   text-align: left;
 }
 
-#pawddnjsqa .gt_center {
+#nujrgrbsew .gt_center {
   text-align: center;
 }
 
-#pawddnjsqa .gt_right {
+#nujrgrbsew .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#pawddnjsqa .gt_font_normal {
+#nujrgrbsew .gt_font_normal {
   font-weight: normal;
 }
 
-#pawddnjsqa .gt_font_bold {
+#nujrgrbsew .gt_font_bold {
   font-weight: bold;
 }
 
-#pawddnjsqa .gt_font_italic {
+#nujrgrbsew .gt_font_italic {
   font-style: italic;
 }
 
-#pawddnjsqa .gt_super {
+#nujrgrbsew .gt_super {
   font-size: 65%;
 }
 
-#pawddnjsqa .gt_footnote_marks {
+#nujrgrbsew .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#pawddnjsqa .gt_asterisk {
+#nujrgrbsew .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#pawddnjsqa .gt_indent_1 {
+#nujrgrbsew .gt_indent_1 {
   text-indent: 5px;
 }
 
-#pawddnjsqa .gt_indent_2 {
+#nujrgrbsew .gt_indent_2 {
   text-indent: 10px;
 }
 
-#pawddnjsqa .gt_indent_3 {
+#nujrgrbsew .gt_indent_3 {
   text-indent: 15px;
 }
 
-#pawddnjsqa .gt_indent_4 {
+#nujrgrbsew .gt_indent_4 {
   text-indent: 20px;
 }
 
-#pawddnjsqa .gt_indent_5 {
+#nujrgrbsew .gt_indent_5 {
   text-indent: 25px;
 }
 
-#pawddnjsqa .katex-display {
+#nujrgrbsew .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#pawddnjsqa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nujrgrbsew div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -5935,31 +5935,31 @@ Table&nbsp;6.3: Every measurement type (354), by category. Bounds are physical l
 <section id="life-stages-and-gear" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="life-stages-and-gear"><span class="header-section-number">6.4</span> Life stages and gear</h2>
 <p>Two more registries — <a href="#tbl-life-stages" class="quarto-xref">Table&nbsp;<span>6.4</span></a> and <a href="#tbl-gear" class="quarto-xref">Table&nbsp;<span>6.5</span></a> — carry the values that appear on observations and events, each with the Darwin Core label and the NERC concept where one is exact. Two life-stage values are recorded as <em>not</em> life stages (euphausiid <code>damaged</code>, ichthyoplankton <code>invert</code>) and are never published as one.</p>
-<div class="cell">
-<div id="tbl-life-stages" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;ls_ |>&quot;,&quot;  dplyr::mutate(s11 = ifelse(nzchar(coalesce(nerc_s11, &quot;&quot;)), basename(nerc_s11), &quot;&quot;)) |>&quot;,&quot;  dplyr::select(`life stage` = life_stage, `Darwin Core` = dwc_lifeStage, `NERC S11` = s11, parent = life_stage_parent, datasets, note) |>&quot;,&quot;  gt() |> sub_missing(missing_text = &quot;&quot;) |> mono(c(`life stage`, `NERC S11`, datasets)) |> compact()&quot;]">
+<div id="tbl-life-stages" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;ls_ |>&quot;,&quot;  dplyr::mutate(s11 = ifelse(nzchar(coalesce(nerc_s11, &quot;&quot;)), basename(nerc_s11), &quot;&quot;)) |>&quot;,&quot;  dplyr::select(`life stage` = life_stage, `Darwin Core` = dwc_lifeStage, `NERC S11` = s11, parent = life_stage_parent, datasets, note) |>&quot;,&quot;  gt() |> sub_missing(missing_text = &quot;&quot;) |> mono(c(`life stage`, `NERC S11`, datasets)) |> compact()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-life-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
 </figcaption>
 <div aria-describedby="tbl-life-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="nnaawggmbs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#nnaawggmbs table {
+<div id="caqzcjabkc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#caqzcjabkc table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#nnaawggmbs thead, #nnaawggmbs tbody, #nnaawggmbs tfoot, #nnaawggmbs tr, #nnaawggmbs td, #nnaawggmbs th {
+#caqzcjabkc thead, #caqzcjabkc tbody, #caqzcjabkc tfoot, #caqzcjabkc tr, #caqzcjabkc td, #caqzcjabkc th {
   border-style: none;
 }
 
-#nnaawggmbs p {
+#caqzcjabkc p {
   margin: 0;
   padding: 0;
 }
 
-#nnaawggmbs .gt_table {
+#caqzcjabkc .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -5985,12 +5985,12 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-left-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_caption {
+#caqzcjabkc .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#nnaawggmbs .gt_title {
+#caqzcjabkc .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -6002,7 +6002,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-bottom-width: 0;
 }
 
-#nnaawggmbs .gt_subtitle {
+#caqzcjabkc .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -6014,7 +6014,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-top-width: 0;
 }
 
-#nnaawggmbs .gt_heading {
+#caqzcjabkc .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -6026,13 +6026,13 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_bottom_border {
+#caqzcjabkc .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_col_headings {
+#caqzcjabkc .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -6047,7 +6047,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_col_heading {
+#caqzcjabkc .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6067,7 +6067,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   overflow-x: hidden;
 }
 
-#nnaawggmbs .gt_column_spanner_outer {
+#caqzcjabkc .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6079,15 +6079,15 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   padding-right: 4px;
 }
 
-#nnaawggmbs .gt_column_spanner_outer:first-child {
+#caqzcjabkc .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#nnaawggmbs .gt_column_spanner_outer:last-child {
+#caqzcjabkc .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#nnaawggmbs .gt_column_spanner {
+#caqzcjabkc .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -6099,11 +6099,11 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   width: 100%;
 }
 
-#nnaawggmbs .gt_spanner_row {
+#caqzcjabkc .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#nnaawggmbs .gt_group_heading {
+#caqzcjabkc .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6129,7 +6129,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   text-align: left;
 }
 
-#nnaawggmbs .gt_empty_group_heading {
+#caqzcjabkc .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -6144,15 +6144,15 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   vertical-align: middle;
 }
 
-#nnaawggmbs .gt_from_md > :first-child {
+#caqzcjabkc .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#nnaawggmbs .gt_from_md > :last-child {
+#caqzcjabkc .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#nnaawggmbs .gt_row {
+#caqzcjabkc .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -6171,7 +6171,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   overflow-x: hidden;
 }
 
-#nnaawggmbs .gt_stub {
+#caqzcjabkc .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6184,7 +6184,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   padding-right: 5px;
 }
 
-#nnaawggmbs .gt_stub_row_group {
+#caqzcjabkc .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6198,15 +6198,15 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   vertical-align: top;
 }
 
-#nnaawggmbs .gt_row_group_first td {
+#caqzcjabkc .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#nnaawggmbs .gt_row_group_first th {
+#caqzcjabkc .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#nnaawggmbs .gt_summary_row {
+#caqzcjabkc .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -6216,16 +6216,16 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   padding-right: 5px;
 }
 
-#nnaawggmbs .gt_first_summary_row {
+#caqzcjabkc .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_first_summary_row.thick {
+#caqzcjabkc .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#nnaawggmbs .gt_last_summary_row {
+#caqzcjabkc .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6235,7 +6235,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-bottom-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_grand_summary_row {
+#caqzcjabkc .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -6245,7 +6245,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   padding-right: 5px;
 }
 
-#nnaawggmbs .gt_first_grand_summary_row {
+#caqzcjabkc .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6255,7 +6255,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-top-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_last_grand_summary_row_top {
+#caqzcjabkc .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6265,11 +6265,11 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-bottom-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_striped {
+#caqzcjabkc .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#nnaawggmbs .gt_table_body {
+#caqzcjabkc .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -6278,7 +6278,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-bottom-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_footnotes {
+#caqzcjabkc .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -6292,7 +6292,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_footnote {
+#caqzcjabkc .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -6301,7 +6301,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   padding-right: 5px;
 }
 
-#nnaawggmbs .gt_sourcenotes {
+#caqzcjabkc .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -6315,7 +6315,7 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#nnaawggmbs .gt_sourcenote {
+#caqzcjabkc .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -6323,72 +6323,72 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
   padding-right: 5px;
 }
 
-#nnaawggmbs .gt_left {
+#caqzcjabkc .gt_left {
   text-align: left;
 }
 
-#nnaawggmbs .gt_center {
+#caqzcjabkc .gt_center {
   text-align: center;
 }
 
-#nnaawggmbs .gt_right {
+#caqzcjabkc .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#nnaawggmbs .gt_font_normal {
+#caqzcjabkc .gt_font_normal {
   font-weight: normal;
 }
 
-#nnaawggmbs .gt_font_bold {
+#caqzcjabkc .gt_font_bold {
   font-weight: bold;
 }
 
-#nnaawggmbs .gt_font_italic {
+#caqzcjabkc .gt_font_italic {
   font-style: italic;
 }
 
-#nnaawggmbs .gt_super {
+#caqzcjabkc .gt_super {
   font-size: 65%;
 }
 
-#nnaawggmbs .gt_footnote_marks {
+#caqzcjabkc .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#nnaawggmbs .gt_asterisk {
+#caqzcjabkc .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#nnaawggmbs .gt_indent_1 {
+#caqzcjabkc .gt_indent_1 {
   text-indent: 5px;
 }
 
-#nnaawggmbs .gt_indent_2 {
+#caqzcjabkc .gt_indent_2 {
   text-indent: 10px;
 }
 
-#nnaawggmbs .gt_indent_3 {
+#caqzcjabkc .gt_indent_3 {
   text-indent: 15px;
 }
 
-#nnaawggmbs .gt_indent_4 {
+#caqzcjabkc .gt_indent_4 {
   text-indent: 20px;
 }
 
-#nnaawggmbs .gt_indent_5 {
+#caqzcjabkc .gt_indent_5 {
   text-indent: 25px;
 }
 
-#nnaawggmbs .katex-display {
+#caqzcjabkc .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#nnaawggmbs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#caqzcjabkc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -6641,31 +6641,31 @@ Table&nbsp;6.4: Life stages (<code>metadata/life_stage.csv</code>).
 </figure>
 </div>
 </div>
-<div class="cell">
-<div id="tbl-gear" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;gear |>&quot;,&quot;  dplyr::mutate(l22 = ifelse(nzchar(coalesce(nerc_l22, &quot;&quot;)), basename(nerc_l22), &quot;&quot;)) |>&quot;,&quot;  dplyr::select(code = tow_type, gear = gear_name, `sampling protocol` = dwc_samplingProtocol, `NERC L22` = l22, datasets) |>&quot;,&quot;  gt() |> sub_missing(missing_text = &quot;&quot;) |> mono(c(code, `NERC L22`, datasets)) |> compact()&quot;]">
+<div id="tbl-gear" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;gear |>&quot;,&quot;  dplyr::mutate(l22 = ifelse(nzchar(coalesce(nerc_l22, &quot;&quot;)), basename(nerc_l22), &quot;&quot;)) |>&quot;,&quot;  dplyr::select(code = tow_type, gear = gear_name, `sampling protocol` = dwc_samplingProtocol, `NERC L22` = l22, datasets) |>&quot;,&quot;  gt() |> sub_missing(missing_text = &quot;&quot;) |> mono(c(code, `NERC L22`, datasets)) |> compact()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow_type</code> code.
 </figcaption>
 <div aria-describedby="tbl-gear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="huiekymsuh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#huiekymsuh table {
+<div id="bnravsfmij" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bnravsfmij table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#huiekymsuh thead, #huiekymsuh tbody, #huiekymsuh tfoot, #huiekymsuh tr, #huiekymsuh td, #huiekymsuh th {
+#bnravsfmij thead, #bnravsfmij tbody, #bnravsfmij tfoot, #bnravsfmij tr, #bnravsfmij td, #bnravsfmij th {
   border-style: none;
 }
 
-#huiekymsuh p {
+#bnravsfmij p {
   margin: 0;
   padding: 0;
 }
 
-#huiekymsuh .gt_table {
+#bnravsfmij .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -6691,12 +6691,12 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-left-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_caption {
+#bnravsfmij .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#huiekymsuh .gt_title {
+#bnravsfmij .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -6708,7 +6708,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-bottom-width: 0;
 }
 
-#huiekymsuh .gt_subtitle {
+#bnravsfmij .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -6720,7 +6720,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-top-width: 0;
 }
 
-#huiekymsuh .gt_heading {
+#bnravsfmij .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -6732,13 +6732,13 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-right-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_bottom_border {
+#bnravsfmij .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_col_headings {
+#bnravsfmij .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -6753,7 +6753,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-right-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_col_heading {
+#bnravsfmij .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6773,7 +6773,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   overflow-x: hidden;
 }
 
-#huiekymsuh .gt_column_spanner_outer {
+#bnravsfmij .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6785,15 +6785,15 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   padding-right: 4px;
 }
 
-#huiekymsuh .gt_column_spanner_outer:first-child {
+#bnravsfmij .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#huiekymsuh .gt_column_spanner_outer:last-child {
+#bnravsfmij .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#huiekymsuh .gt_column_spanner {
+#bnravsfmij .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -6805,11 +6805,11 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   width: 100%;
 }
 
-#huiekymsuh .gt_spanner_row {
+#bnravsfmij .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#huiekymsuh .gt_group_heading {
+#bnravsfmij .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6835,7 +6835,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   text-align: left;
 }
 
-#huiekymsuh .gt_empty_group_heading {
+#bnravsfmij .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -6850,15 +6850,15 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   vertical-align: middle;
 }
 
-#huiekymsuh .gt_from_md > :first-child {
+#bnravsfmij .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#huiekymsuh .gt_from_md > :last-child {
+#bnravsfmij .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#huiekymsuh .gt_row {
+#bnravsfmij .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -6877,7 +6877,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   overflow-x: hidden;
 }
 
-#huiekymsuh .gt_stub {
+#bnravsfmij .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6890,7 +6890,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   padding-right: 5px;
 }
 
-#huiekymsuh .gt_stub_row_group {
+#bnravsfmij .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6904,15 +6904,15 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   vertical-align: top;
 }
 
-#huiekymsuh .gt_row_group_first td {
+#bnravsfmij .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#huiekymsuh .gt_row_group_first th {
+#bnravsfmij .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#huiekymsuh .gt_summary_row {
+#bnravsfmij .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -6922,16 +6922,16 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   padding-right: 5px;
 }
 
-#huiekymsuh .gt_first_summary_row {
+#bnravsfmij .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_first_summary_row.thick {
+#bnravsfmij .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#huiekymsuh .gt_last_summary_row {
+#bnravsfmij .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6941,7 +6941,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-bottom-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_grand_summary_row {
+#bnravsfmij .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -6951,7 +6951,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   padding-right: 5px;
 }
 
-#huiekymsuh .gt_first_grand_summary_row {
+#bnravsfmij .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6961,7 +6961,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-top-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_last_grand_summary_row_top {
+#bnravsfmij .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6971,11 +6971,11 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-bottom-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_striped {
+#bnravsfmij .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#huiekymsuh .gt_table_body {
+#bnravsfmij .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -6984,7 +6984,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-bottom-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_footnotes {
+#bnravsfmij .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -6998,7 +6998,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-right-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_footnote {
+#bnravsfmij .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -7007,7 +7007,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   padding-right: 5px;
 }
 
-#huiekymsuh .gt_sourcenotes {
+#bnravsfmij .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7021,7 +7021,7 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   border-right-color: #D3D3D3;
 }
 
-#huiekymsuh .gt_sourcenote {
+#bnravsfmij .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -7029,72 +7029,72 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
   padding-right: 5px;
 }
 
-#huiekymsuh .gt_left {
+#bnravsfmij .gt_left {
   text-align: left;
 }
 
-#huiekymsuh .gt_center {
+#bnravsfmij .gt_center {
   text-align: center;
 }
 
-#huiekymsuh .gt_right {
+#bnravsfmij .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#huiekymsuh .gt_font_normal {
+#bnravsfmij .gt_font_normal {
   font-weight: normal;
 }
 
-#huiekymsuh .gt_font_bold {
+#bnravsfmij .gt_font_bold {
   font-weight: bold;
 }
 
-#huiekymsuh .gt_font_italic {
+#bnravsfmij .gt_font_italic {
   font-style: italic;
 }
 
-#huiekymsuh .gt_super {
+#bnravsfmij .gt_super {
   font-size: 65%;
 }
 
-#huiekymsuh .gt_footnote_marks {
+#bnravsfmij .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#huiekymsuh .gt_asterisk {
+#bnravsfmij .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#huiekymsuh .gt_indent_1 {
+#bnravsfmij .gt_indent_1 {
   text-indent: 5px;
 }
 
-#huiekymsuh .gt_indent_2 {
+#bnravsfmij .gt_indent_2 {
   text-indent: 10px;
 }
 
-#huiekymsuh .gt_indent_3 {
+#bnravsfmij .gt_indent_3 {
   text-indent: 15px;
 }
 
-#huiekymsuh .gt_indent_4 {
+#bnravsfmij .gt_indent_4 {
   text-indent: 20px;
 }
 
-#huiekymsuh .gt_indent_5 {
+#bnravsfmij .gt_indent_5 {
   text-indent: 25px;
 }
 
-#huiekymsuh .katex-display {
+#bnravsfmij .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#huiekymsuh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bnravsfmij div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -7200,31 +7200,31 @@ Table&nbsp;6.5: Gear (<code>metadata/gear.csv</code>) — every <code>sample.tow
 <section id="providers-licences-and-dataset-names" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="providers-licences-and-dataset-names"><span class="header-section-number">6.5</span> Providers, licences and dataset names</h2>
 <p><strong>A provider is the organization that curates — holds and can license — the data</strong>, never the portal that serves it and never a collection or lab inside it. CalCOFI program data is <code>calcofi</code> even when served from NCEI or EDI; the Pelagic Invertebrate Collection is a <em>dataset</em> of provider <code>sio</code>. Every provider an ingest names must be registered in <a href="#tbl-providers" class="quarto-xref">Table&nbsp;<span>6.6</span></a>, or the build stops.</p>
-<div class="cell">
-<div id="tbl-providers" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;prov |>&quot;,&quot;  dplyr::filter(coalesce(status, &quot;active&quot;) != &quot;deprecated&quot;) |>&quot;,&quot;  dplyr::mutate(datasets = purrr::map_int(provider, \(k) sum(ds$provider == k))) |>&quot;,&quot;  dplyr::select(provider, name = provider_name, url, status, datasets) |>&quot;,&quot;  (\(tbl) if (knitr::is_html_output()) tbl |> gt() |> fmt_url(columns = url, label = &quot;↗&quot;)&quot;,&quot;          else tbl |> dplyr::select(-url) |> gt())() |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |> mono(provider) |> compact()&quot;]">
+<div id="tbl-providers" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;prov |>&quot;,&quot;  dplyr::filter(coalesce(status, &quot;active&quot;) != &quot;deprecated&quot;) |>&quot;,&quot;  dplyr::mutate(datasets = purrr::map_int(provider, \(k) sum(ds$provider == k))) |>&quot;,&quot;  dplyr::select(provider, name = provider_name, url, status, datasets) |>&quot;,&quot;  (\(tbl) if (knitr::is_html_output()) tbl |> gt() |> fmt_url(columns = url, label = &quot;↗&quot;)&quot;,&quot;          else tbl |> dplyr::select(-url) |> gt())() |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |> mono(provider) |> compact()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-providers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
 </figcaption>
 <div aria-describedby="tbl-providers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="wopbafrfxu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wopbafrfxu table {
+<div id="jahegfhwiu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jahegfhwiu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wopbafrfxu thead, #wopbafrfxu tbody, #wopbafrfxu tfoot, #wopbafrfxu tr, #wopbafrfxu td, #wopbafrfxu th {
+#jahegfhwiu thead, #jahegfhwiu tbody, #jahegfhwiu tfoot, #jahegfhwiu tr, #jahegfhwiu td, #jahegfhwiu th {
   border-style: none;
 }
 
-#wopbafrfxu p {
+#jahegfhwiu p {
   margin: 0;
   padding: 0;
 }
 
-#wopbafrfxu .gt_table {
+#jahegfhwiu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -7250,12 +7250,12 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-left-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_caption {
+#jahegfhwiu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wopbafrfxu .gt_title {
+#jahegfhwiu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -7267,7 +7267,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-bottom-width: 0;
 }
 
-#wopbafrfxu .gt_subtitle {
+#jahegfhwiu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -7279,7 +7279,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-top-width: 0;
 }
 
-#wopbafrfxu .gt_heading {
+#jahegfhwiu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -7291,13 +7291,13 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_bottom_border {
+#jahegfhwiu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_col_headings {
+#jahegfhwiu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -7312,7 +7312,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_col_heading {
+#jahegfhwiu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7332,7 +7332,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   overflow-x: hidden;
 }
 
-#wopbafrfxu .gt_column_spanner_outer {
+#jahegfhwiu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7344,15 +7344,15 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   padding-right: 4px;
 }
 
-#wopbafrfxu .gt_column_spanner_outer:first-child {
+#jahegfhwiu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wopbafrfxu .gt_column_spanner_outer:last-child {
+#jahegfhwiu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wopbafrfxu .gt_column_spanner {
+#jahegfhwiu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -7364,11 +7364,11 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   width: 100%;
 }
 
-#wopbafrfxu .gt_spanner_row {
+#jahegfhwiu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wopbafrfxu .gt_group_heading {
+#jahegfhwiu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7394,7 +7394,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   text-align: left;
 }
 
-#wopbafrfxu .gt_empty_group_heading {
+#jahegfhwiu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -7409,15 +7409,15 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   vertical-align: middle;
 }
 
-#wopbafrfxu .gt_from_md > :first-child {
+#jahegfhwiu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wopbafrfxu .gt_from_md > :last-child {
+#jahegfhwiu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wopbafrfxu .gt_row {
+#jahegfhwiu .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -7436,7 +7436,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   overflow-x: hidden;
 }
 
-#wopbafrfxu .gt_stub {
+#jahegfhwiu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7449,7 +7449,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   padding-right: 5px;
 }
 
-#wopbafrfxu .gt_stub_row_group {
+#jahegfhwiu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7463,15 +7463,15 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   vertical-align: top;
 }
 
-#wopbafrfxu .gt_row_group_first td {
+#jahegfhwiu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wopbafrfxu .gt_row_group_first th {
+#jahegfhwiu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wopbafrfxu .gt_summary_row {
+#jahegfhwiu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -7481,16 +7481,16 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   padding-right: 5px;
 }
 
-#wopbafrfxu .gt_first_summary_row {
+#jahegfhwiu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_first_summary_row.thick {
+#jahegfhwiu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wopbafrfxu .gt_last_summary_row {
+#jahegfhwiu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7500,7 +7500,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-bottom-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_grand_summary_row {
+#jahegfhwiu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -7510,7 +7510,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   padding-right: 5px;
 }
 
-#wopbafrfxu .gt_first_grand_summary_row {
+#jahegfhwiu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7520,7 +7520,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-top-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_last_grand_summary_row_top {
+#jahegfhwiu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7530,11 +7530,11 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-bottom-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_striped {
+#jahegfhwiu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wopbafrfxu .gt_table_body {
+#jahegfhwiu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -7543,7 +7543,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-bottom-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_footnotes {
+#jahegfhwiu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7557,7 +7557,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_footnote {
+#jahegfhwiu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -7566,7 +7566,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   padding-right: 5px;
 }
 
-#wopbafrfxu .gt_sourcenotes {
+#jahegfhwiu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7580,7 +7580,7 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   border-right-color: #D3D3D3;
 }
 
-#wopbafrfxu .gt_sourcenote {
+#jahegfhwiu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -7588,72 +7588,72 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
   padding-right: 5px;
 }
 
-#wopbafrfxu .gt_left {
+#jahegfhwiu .gt_left {
   text-align: left;
 }
 
-#wopbafrfxu .gt_center {
+#jahegfhwiu .gt_center {
   text-align: center;
 }
 
-#wopbafrfxu .gt_right {
+#jahegfhwiu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wopbafrfxu .gt_font_normal {
+#jahegfhwiu .gt_font_normal {
   font-weight: normal;
 }
 
-#wopbafrfxu .gt_font_bold {
+#jahegfhwiu .gt_font_bold {
   font-weight: bold;
 }
 
-#wopbafrfxu .gt_font_italic {
+#jahegfhwiu .gt_font_italic {
   font-style: italic;
 }
 
-#wopbafrfxu .gt_super {
+#jahegfhwiu .gt_super {
   font-size: 65%;
 }
 
-#wopbafrfxu .gt_footnote_marks {
+#jahegfhwiu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wopbafrfxu .gt_asterisk {
+#jahegfhwiu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wopbafrfxu .gt_indent_1 {
+#jahegfhwiu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wopbafrfxu .gt_indent_2 {
+#jahegfhwiu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wopbafrfxu .gt_indent_3 {
+#jahegfhwiu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wopbafrfxu .gt_indent_4 {
+#jahegfhwiu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wopbafrfxu .gt_indent_5 {
+#jahegfhwiu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wopbafrfxu .katex-display {
+#jahegfhwiu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wopbafrfxu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jahegfhwiu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -7749,31 +7749,31 @@ Table&nbsp;6.6: Providers (<code>metadata/provider.csv</code>).
 </div>
 </div>
 <p><strong>A dataset’s key is <code>{provider}_{dataset}</code></strong>, both slugs lower case with hyphens inside a slug (<code>cce-lter_zooscan</code>, <code>cdfw_dungeness-crab</code>). The key names everything about the dataset: its ingest notebook, its folder of metadata, its row in the provider’s Sheet, its record in the release and its page at <code>calcofi.io/datasets/{key}/</code>. The human names — <code>dataset_name</code> and the short form the apps show — are declared once, in the ingest notebook’s <code>calcofi:</code> block, and every surface reads them from there. This is the nomenclature the data management plan’s Task 13 asks to be agreed; <a href="#tbl-datasets" class="quarto-xref">Table&nbsp;<span>6.7</span></a> is the current state of it.</p>
-<div class="cell">
-<div id="tbl-datasets" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;ds |>&quot;,&quot;  dplyr::arrange(provider, dataset) |>&quot;,&quot;  dplyr::select(dataset_key, `name` = dataset_name, `short name` = dataset_name_short, provider, category, license) |>&quot;,&quot;  gt() |> sub_missing(missing_text = &quot;&quot;) |> mono(c(dataset_key, provider, category, license)) |> compact()&quot;]">
+<div id="tbl-datasets" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;ds |>&quot;,&quot;  dplyr::arrange(provider, dataset) |>&quot;,&quot;  dplyr::select(dataset_key, `name` = dataset_name, `short name` = dataset_name_short, provider, category, license) |>&quot;,&quot;  gt() |> sub_missing(missing_text = &quot;&quot;) |> mono(c(dataset_key, provider, category, license)) |> compact()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-datasets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and category.
 </figcaption>
 <div aria-describedby="tbl-datasets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="xakztvjlez" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xakztvjlez table {
+<div id="vmonavvzlk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vmonavvzlk table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xakztvjlez thead, #xakztvjlez tbody, #xakztvjlez tfoot, #xakztvjlez tr, #xakztvjlez td, #xakztvjlez th {
+#vmonavvzlk thead, #vmonavvzlk tbody, #vmonavvzlk tfoot, #vmonavvzlk tr, #vmonavvzlk td, #vmonavvzlk th {
   border-style: none;
 }
 
-#xakztvjlez p {
+#vmonavvzlk p {
   margin: 0;
   padding: 0;
 }
 
-#xakztvjlez .gt_table {
+#vmonavvzlk .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -7799,12 +7799,12 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-left-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_caption {
+#vmonavvzlk .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xakztvjlez .gt_title {
+#vmonavvzlk .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -7816,7 +7816,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-bottom-width: 0;
 }
 
-#xakztvjlez .gt_subtitle {
+#vmonavvzlk .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -7828,7 +7828,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-top-width: 0;
 }
 
-#xakztvjlez .gt_heading {
+#vmonavvzlk .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -7840,13 +7840,13 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-right-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_bottom_border {
+#vmonavvzlk .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_col_headings {
+#vmonavvzlk .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -7861,7 +7861,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-right-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_col_heading {
+#vmonavvzlk .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7881,7 +7881,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   overflow-x: hidden;
 }
 
-#xakztvjlez .gt_column_spanner_outer {
+#vmonavvzlk .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7893,15 +7893,15 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   padding-right: 4px;
 }
 
-#xakztvjlez .gt_column_spanner_outer:first-child {
+#vmonavvzlk .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xakztvjlez .gt_column_spanner_outer:last-child {
+#vmonavvzlk .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xakztvjlez .gt_column_spanner {
+#vmonavvzlk .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -7913,11 +7913,11 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   width: 100%;
 }
 
-#xakztvjlez .gt_spanner_row {
+#vmonavvzlk .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xakztvjlez .gt_group_heading {
+#vmonavvzlk .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7943,7 +7943,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   text-align: left;
 }
 
-#xakztvjlez .gt_empty_group_heading {
+#vmonavvzlk .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -7958,15 +7958,15 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   vertical-align: middle;
 }
 
-#xakztvjlez .gt_from_md > :first-child {
+#vmonavvzlk .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xakztvjlez .gt_from_md > :last-child {
+#vmonavvzlk .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xakztvjlez .gt_row {
+#vmonavvzlk .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -7985,7 +7985,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   overflow-x: hidden;
 }
 
-#xakztvjlez .gt_stub {
+#vmonavvzlk .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7998,7 +7998,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   padding-right: 5px;
 }
 
-#xakztvjlez .gt_stub_row_group {
+#vmonavvzlk .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -8012,15 +8012,15 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   vertical-align: top;
 }
 
-#xakztvjlez .gt_row_group_first td {
+#vmonavvzlk .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xakztvjlez .gt_row_group_first th {
+#vmonavvzlk .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xakztvjlez .gt_summary_row {
+#vmonavvzlk .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -8030,16 +8030,16 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   padding-right: 5px;
 }
 
-#xakztvjlez .gt_first_summary_row {
+#vmonavvzlk .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_first_summary_row.thick {
+#vmonavvzlk .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xakztvjlez .gt_last_summary_row {
+#vmonavvzlk .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8049,7 +8049,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-bottom-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_grand_summary_row {
+#vmonavvzlk .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -8059,7 +8059,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   padding-right: 5px;
 }
 
-#xakztvjlez .gt_first_grand_summary_row {
+#vmonavvzlk .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8069,7 +8069,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-top-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_last_grand_summary_row_top {
+#vmonavvzlk .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8079,11 +8079,11 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-bottom-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_striped {
+#vmonavvzlk .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xakztvjlez .gt_table_body {
+#vmonavvzlk .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -8092,7 +8092,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-bottom-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_footnotes {
+#vmonavvzlk .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -8106,7 +8106,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-right-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_footnote {
+#vmonavvzlk .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -8115,7 +8115,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   padding-right: 5px;
 }
 
-#xakztvjlez .gt_sourcenotes {
+#vmonavvzlk .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -8129,7 +8129,7 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   border-right-color: #D3D3D3;
 }
 
-#xakztvjlez .gt_sourcenote {
+#vmonavvzlk .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -8137,72 +8137,72 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
   padding-right: 5px;
 }
 
-#xakztvjlez .gt_left {
+#vmonavvzlk .gt_left {
   text-align: left;
 }
 
-#xakztvjlez .gt_center {
+#vmonavvzlk .gt_center {
   text-align: center;
 }
 
-#xakztvjlez .gt_right {
+#vmonavvzlk .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xakztvjlez .gt_font_normal {
+#vmonavvzlk .gt_font_normal {
   font-weight: normal;
 }
 
-#xakztvjlez .gt_font_bold {
+#vmonavvzlk .gt_font_bold {
   font-weight: bold;
 }
 
-#xakztvjlez .gt_font_italic {
+#vmonavvzlk .gt_font_italic {
   font-style: italic;
 }
 
-#xakztvjlez .gt_super {
+#vmonavvzlk .gt_super {
   font-size: 65%;
 }
 
-#xakztvjlez .gt_footnote_marks {
+#vmonavvzlk .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xakztvjlez .gt_asterisk {
+#vmonavvzlk .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xakztvjlez .gt_indent_1 {
+#vmonavvzlk .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xakztvjlez .gt_indent_2 {
+#vmonavvzlk .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xakztvjlez .gt_indent_3 {
+#vmonavvzlk .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xakztvjlez .gt_indent_4 {
+#vmonavvzlk .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xakztvjlez .gt_indent_5 {
+#vmonavvzlk .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xakztvjlez .katex-display {
+#vmonavvzlk .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xakztvjlez div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#vmonavvzlk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -8415,31 +8415,31 @@ Table&nbsp;6.7: The datasets of v2026.12.22 — key, names, provider and categor
 </div>
 </div>
 <p>A dataset’s <code>license</code> is one of the ids in <a href="#tbl-licenses" class="quarto-xref">Table&nbsp;<span>6.8</span></a>, and nothing else is accepted. One of the ids, <code>unknown</code>, means the licence is <strong>pending</strong>: the source states none and the provider has been asked. A dataset carrying it shows <code>unknown</code> in <a href="#tbl-datasets" class="quarto-xref">Table&nbsp;<span>6.7</span></a>, its citation may be empty for the same reason, and <code>check_dataset_citation()</code> lets it through only while an open question on the <code>license</code> field names the gap — no licence is ever invented to fill it, and none is implied for reuse until the provider answers.</p>
-<div class="cell">
-<div id="tbl-licenses" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;lic |>&quot;,&quot;  dplyr::select(license, name, url, status, notes) |>&quot;,&quot;  (\(tbl) if (knitr::is_html_output()) tbl |> gt() |> fmt_url(columns = url, label = &quot;↗&quot;)&quot;,&quot;          else tbl |> dplyr::select(-url) |> gt())() |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |> mono(license) |> compact()&quot;]">
+<div id="tbl-licenses" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;lic |>&quot;,&quot;  dplyr::select(license, name, url, status, notes) |>&quot;,&quot;  (\(tbl) if (knitr::is_html_output()) tbl |> gt() |> fmt_url(columns = url, label = &quot;↗&quot;)&quot;,&quot;          else tbl |> dplyr::select(-url) |> gt())() |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |> mono(license) |> compact()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-licenses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</code>); <code>custom</code> needs a <code>license_url</code>.
 </figcaption>
 <div aria-describedby="tbl-licenses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="snkivzxygw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#snkivzxygw table {
+<div id="chlxwnbkls" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#chlxwnbkls table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#snkivzxygw thead, #snkivzxygw tbody, #snkivzxygw tfoot, #snkivzxygw tr, #snkivzxygw td, #snkivzxygw th {
+#chlxwnbkls thead, #chlxwnbkls tbody, #chlxwnbkls tfoot, #chlxwnbkls tr, #chlxwnbkls td, #chlxwnbkls th {
   border-style: none;
 }
 
-#snkivzxygw p {
+#chlxwnbkls p {
   margin: 0;
   padding: 0;
 }
 
-#snkivzxygw .gt_table {
+#chlxwnbkls .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -8465,12 +8465,12 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-left-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_caption {
+#chlxwnbkls .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#snkivzxygw .gt_title {
+#chlxwnbkls .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -8482,7 +8482,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-bottom-width: 0;
 }
 
-#snkivzxygw .gt_subtitle {
+#chlxwnbkls .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -8494,7 +8494,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-top-width: 0;
 }
 
-#snkivzxygw .gt_heading {
+#chlxwnbkls .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -8506,13 +8506,13 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-right-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_bottom_border {
+#chlxwnbkls .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_col_headings {
+#chlxwnbkls .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -8527,7 +8527,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-right-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_col_heading {
+#chlxwnbkls .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -8547,7 +8547,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   overflow-x: hidden;
 }
 
-#snkivzxygw .gt_column_spanner_outer {
+#chlxwnbkls .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -8559,15 +8559,15 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   padding-right: 4px;
 }
 
-#snkivzxygw .gt_column_spanner_outer:first-child {
+#chlxwnbkls .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#snkivzxygw .gt_column_spanner_outer:last-child {
+#chlxwnbkls .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#snkivzxygw .gt_column_spanner {
+#chlxwnbkls .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -8579,11 +8579,11 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   width: 100%;
 }
 
-#snkivzxygw .gt_spanner_row {
+#chlxwnbkls .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#snkivzxygw .gt_group_heading {
+#chlxwnbkls .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8609,7 +8609,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   text-align: left;
 }
 
-#snkivzxygw .gt_empty_group_heading {
+#chlxwnbkls .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -8624,15 +8624,15 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   vertical-align: middle;
 }
 
-#snkivzxygw .gt_from_md > :first-child {
+#chlxwnbkls .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#snkivzxygw .gt_from_md > :last-child {
+#chlxwnbkls .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#snkivzxygw .gt_row {
+#chlxwnbkls .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -8651,7 +8651,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   overflow-x: hidden;
 }
 
-#snkivzxygw .gt_stub {
+#chlxwnbkls .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -8664,7 +8664,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   padding-right: 5px;
 }
 
-#snkivzxygw .gt_stub_row_group {
+#chlxwnbkls .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -8678,15 +8678,15 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   vertical-align: top;
 }
 
-#snkivzxygw .gt_row_group_first td {
+#chlxwnbkls .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#snkivzxygw .gt_row_group_first th {
+#chlxwnbkls .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#snkivzxygw .gt_summary_row {
+#chlxwnbkls .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -8696,16 +8696,16 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   padding-right: 5px;
 }
 
-#snkivzxygw .gt_first_summary_row {
+#chlxwnbkls .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_first_summary_row.thick {
+#chlxwnbkls .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#snkivzxygw .gt_last_summary_row {
+#chlxwnbkls .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8715,7 +8715,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-bottom-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_grand_summary_row {
+#chlxwnbkls .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -8725,7 +8725,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   padding-right: 5px;
 }
 
-#snkivzxygw .gt_first_grand_summary_row {
+#chlxwnbkls .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8735,7 +8735,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-top-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_last_grand_summary_row_top {
+#chlxwnbkls .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8745,11 +8745,11 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-bottom-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_striped {
+#chlxwnbkls .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#snkivzxygw .gt_table_body {
+#chlxwnbkls .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -8758,7 +8758,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-bottom-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_footnotes {
+#chlxwnbkls .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -8772,7 +8772,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-right-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_footnote {
+#chlxwnbkls .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -8781,7 +8781,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   padding-right: 5px;
 }
 
-#snkivzxygw .gt_sourcenotes {
+#chlxwnbkls .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -8795,7 +8795,7 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   border-right-color: #D3D3D3;
 }
 
-#snkivzxygw .gt_sourcenote {
+#chlxwnbkls .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -8803,72 +8803,72 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
   padding-right: 5px;
 }
 
-#snkivzxygw .gt_left {
+#chlxwnbkls .gt_left {
   text-align: left;
 }
 
-#snkivzxygw .gt_center {
+#chlxwnbkls .gt_center {
   text-align: center;
 }
 
-#snkivzxygw .gt_right {
+#chlxwnbkls .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#snkivzxygw .gt_font_normal {
+#chlxwnbkls .gt_font_normal {
   font-weight: normal;
 }
 
-#snkivzxygw .gt_font_bold {
+#chlxwnbkls .gt_font_bold {
   font-weight: bold;
 }
 
-#snkivzxygw .gt_font_italic {
+#chlxwnbkls .gt_font_italic {
   font-style: italic;
 }
 
-#snkivzxygw .gt_super {
+#chlxwnbkls .gt_super {
   font-size: 65%;
 }
 
-#snkivzxygw .gt_footnote_marks {
+#chlxwnbkls .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#snkivzxygw .gt_asterisk {
+#chlxwnbkls .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#snkivzxygw .gt_indent_1 {
+#chlxwnbkls .gt_indent_1 {
   text-indent: 5px;
 }
 
-#snkivzxygw .gt_indent_2 {
+#chlxwnbkls .gt_indent_2 {
   text-indent: 10px;
 }
 
-#snkivzxygw .gt_indent_3 {
+#chlxwnbkls .gt_indent_3 {
   text-indent: 15px;
 }
 
-#snkivzxygw .gt_indent_4 {
+#chlxwnbkls .gt_indent_4 {
   text-indent: 20px;
 }
 
-#snkivzxygw .gt_indent_5 {
+#chlxwnbkls .gt_indent_5 {
   text-indent: 25px;
 }
 
-#snkivzxygw .katex-display {
+#chlxwnbkls .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#snkivzxygw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#chlxwnbkls div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -8955,31 +8955,31 @@ Table&nbsp;6.8: Licence ids a dataset may declare (<code>metadata/license.csv</c
 <section id="legacy-names-mapped" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="legacy-names-mapped"><span class="header-section-number">6.6</span> Legacy names, mapped</h2>
 <p>Every dataset arrived with its own names, and every one of them is recorded: the dictionary’s <code>aliases</code> column lists what each standard field was called in the sources, and each ingest keeps a crosswalk, <code>metadata/{provider}/{dataset}/flds_redefine.csv</code>, from every source column to its standard name and type. Nothing is renamed in a source file; the mapping is applied at ingest and kept so the provider’s own names remain answerable; <a href="#tbl-crosswalk-summary" class="quarto-xref">Table&nbsp;<span>6.9</span></a> counts them per dataset.</p>
-<div class="cell">
-<div id="tbl-crosswalk-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;xw_summary |>&quot;,&quot;  dplyr::mutate(crosswalk = paste0(&quot;https://github.com/CalCOFI/workflows/blob/main/metadata/&quot;,&quot;,&quot;                                   sub(&quot;_&quot;, &quot;/&quot;, dataset_key, fixed = TRUE), &quot;/flds_redefine.csv&quot;)) |>&quot;,&quot;  dplyr::arrange(dataset_key) |>&quot;,&quot;  (\(tbl) if (knitr::is_html_output())&quot;,&quot;    tbl |> gt() |> fmt_url(columns = crosswalk, label = &quot;flds_redefine.csv&quot;)&quot;,&quot;  else&quot;,&quot;    tbl |> dplyr::select(-crosswalk) |> gt())() |>&quot;,&quot;  mono(dataset_key) |> compact()&quot;]">
+<div id="tbl-crosswalk-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;xw_summary |>&quot;,&quot;  dplyr::mutate(crosswalk = paste0(&quot;https://github.com/CalCOFI/workflows/blob/main/metadata/&quot;,&quot;,&quot;                                   sub(&quot;_&quot;, &quot;/&quot;, dataset_key, fixed = TRUE), &quot;/flds_redefine.csv&quot;)) |>&quot;,&quot;  dplyr::arrange(dataset_key) |>&quot;,&quot;  (\(tbl) if (knitr::is_html_output())&quot;,&quot;    tbl |> gt() |> fmt_url(columns = crosswalk, label = &quot;flds_redefine.csv&quot;)&quot;,&quot;  else&quot;,&quot;    tbl |> dplyr::select(-crosswalk) |> gt())() |>&quot;,&quot;  mono(dataset_key) |> compact()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-crosswalk-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, and how many change name on the way in. The full crosswalk per dataset follows (HTML), and each is a CSV in CalCOFI/workflows.
 </figcaption>
 <div aria-describedby="tbl-crosswalk-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="bquwdqcbkl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#bquwdqcbkl table {
+<div id="ategsufobq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ategsufobq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#bquwdqcbkl thead, #bquwdqcbkl tbody, #bquwdqcbkl tfoot, #bquwdqcbkl tr, #bquwdqcbkl td, #bquwdqcbkl th {
+#ategsufobq thead, #ategsufobq tbody, #ategsufobq tfoot, #ategsufobq tr, #ategsufobq td, #ategsufobq th {
   border-style: none;
 }
 
-#bquwdqcbkl p {
+#ategsufobq p {
   margin: 0;
   padding: 0;
 }
 
-#bquwdqcbkl .gt_table {
+#ategsufobq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -9005,12 +9005,12 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-left-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_caption {
+#ategsufobq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#bquwdqcbkl .gt_title {
+#ategsufobq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -9022,7 +9022,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-bottom-width: 0;
 }
 
-#bquwdqcbkl .gt_subtitle {
+#ategsufobq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -9034,7 +9034,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-top-width: 0;
 }
 
-#bquwdqcbkl .gt_heading {
+#ategsufobq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -9046,13 +9046,13 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-right-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_bottom_border {
+#ategsufobq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_col_headings {
+#ategsufobq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -9067,7 +9067,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-right-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_col_heading {
+#ategsufobq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -9087,7 +9087,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   overflow-x: hidden;
 }
 
-#bquwdqcbkl .gt_column_spanner_outer {
+#ategsufobq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -9099,15 +9099,15 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   padding-right: 4px;
 }
 
-#bquwdqcbkl .gt_column_spanner_outer:first-child {
+#ategsufobq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#bquwdqcbkl .gt_column_spanner_outer:last-child {
+#ategsufobq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#bquwdqcbkl .gt_column_spanner {
+#ategsufobq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -9119,11 +9119,11 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   width: 100%;
 }
 
-#bquwdqcbkl .gt_spanner_row {
+#ategsufobq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#bquwdqcbkl .gt_group_heading {
+#ategsufobq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -9149,7 +9149,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   text-align: left;
 }
 
-#bquwdqcbkl .gt_empty_group_heading {
+#ategsufobq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -9164,15 +9164,15 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   vertical-align: middle;
 }
 
-#bquwdqcbkl .gt_from_md > :first-child {
+#ategsufobq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#bquwdqcbkl .gt_from_md > :last-child {
+#ategsufobq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#bquwdqcbkl .gt_row {
+#ategsufobq .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -9191,7 +9191,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   overflow-x: hidden;
 }
 
-#bquwdqcbkl .gt_stub {
+#ategsufobq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -9204,7 +9204,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   padding-right: 5px;
 }
 
-#bquwdqcbkl .gt_stub_row_group {
+#ategsufobq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -9218,15 +9218,15 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   vertical-align: top;
 }
 
-#bquwdqcbkl .gt_row_group_first td {
+#ategsufobq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#bquwdqcbkl .gt_row_group_first th {
+#ategsufobq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#bquwdqcbkl .gt_summary_row {
+#ategsufobq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -9236,16 +9236,16 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   padding-right: 5px;
 }
 
-#bquwdqcbkl .gt_first_summary_row {
+#ategsufobq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_first_summary_row.thick {
+#ategsufobq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#bquwdqcbkl .gt_last_summary_row {
+#ategsufobq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -9255,7 +9255,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-bottom-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_grand_summary_row {
+#ategsufobq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -9265,7 +9265,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   padding-right: 5px;
 }
 
-#bquwdqcbkl .gt_first_grand_summary_row {
+#ategsufobq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -9275,7 +9275,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-top-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_last_grand_summary_row_top {
+#ategsufobq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -9285,11 +9285,11 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-bottom-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_striped {
+#ategsufobq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#bquwdqcbkl .gt_table_body {
+#ategsufobq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -9298,7 +9298,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-bottom-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_footnotes {
+#ategsufobq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -9312,7 +9312,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-right-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_footnote {
+#ategsufobq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -9321,7 +9321,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   padding-right: 5px;
 }
 
-#bquwdqcbkl .gt_sourcenotes {
+#ategsufobq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -9335,7 +9335,7 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   border-right-color: #D3D3D3;
 }
 
-#bquwdqcbkl .gt_sourcenote {
+#ategsufobq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -9343,72 +9343,72 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
   padding-right: 5px;
 }
 
-#bquwdqcbkl .gt_left {
+#ategsufobq .gt_left {
   text-align: left;
 }
 
-#bquwdqcbkl .gt_center {
+#ategsufobq .gt_center {
   text-align: center;
 }
 
-#bquwdqcbkl .gt_right {
+#ategsufobq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#bquwdqcbkl .gt_font_normal {
+#ategsufobq .gt_font_normal {
   font-weight: normal;
 }
 
-#bquwdqcbkl .gt_font_bold {
+#ategsufobq .gt_font_bold {
   font-weight: bold;
 }
 
-#bquwdqcbkl .gt_font_italic {
+#ategsufobq .gt_font_italic {
   font-style: italic;
 }
 
-#bquwdqcbkl .gt_super {
+#ategsufobq .gt_super {
   font-size: 65%;
 }
 
-#bquwdqcbkl .gt_footnote_marks {
+#ategsufobq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#bquwdqcbkl .gt_asterisk {
+#ategsufobq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#bquwdqcbkl .gt_indent_1 {
+#ategsufobq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#bquwdqcbkl .gt_indent_2 {
+#ategsufobq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#bquwdqcbkl .gt_indent_3 {
+#ategsufobq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#bquwdqcbkl .gt_indent_4 {
+#ategsufobq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#bquwdqcbkl .gt_indent_5 {
+#ategsufobq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#bquwdqcbkl .katex-display {
+#ategsufobq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#bquwdqcbkl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ategsufobq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -9552,11 +9552,12 @@ Table&nbsp;6.9: Each dataset’s crosswalk — how many source fields it maps, a
 </figure>
 </div>
 </div>
+<div class="cell" data-original.code="[&quot;# one tab per dataset; only the fields whose name changes are listed, since an unchanged&quot;,&quot;# name needs no map. HTML only — a 600-row appendix would double the pdf.&quot;,&quot;cat(&quot;::: {.panel-tabset}\n\n&quot;)&quot;,&quot;for (k in sort(unique(xw$dataset_key))) {&quot;,&quot;  d <- xw |>&quot;,&quot;    dplyr::filter(dataset_key == k, !is.na(`source name`), `source name` != coalesce(`standard name`, &quot;&quot;)) |>&quot;,&quot;    dplyr::arrange(table, `standard name`) |>&quot;,&quot;    dplyr::select(-dataset_key)&quot;,&quot;  cat(&quot;## &quot;, k, &quot;\n\n&quot;, sep = &quot;&quot;)&quot;,&quot;  if (nrow(d) == 0) { cat(&quot;*Every source field keeps its name.*\n\n&quot;); next }&quot;,&quot;  print(d |> gt(groupname_col = &quot;table&quot;) |> sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;          mono(c(`source name`, `standard name`, `source type`, type, units)) |> compact() |> as_raw_html())&quot;,&quot;  cat(&quot;\n\n&quot;)&quot;,&quot;}&quot;,&quot;cat(&quot;:::\n&quot;)&quot;]">
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">calcofi_2022-edna</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">calcofi_bottle</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">calcofi_ctd-cast</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">calcofi_ctd-derived</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">calcofi_dic</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">calcofi_mets</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-7-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-7" role="tab" aria-controls="tabset-1-7" aria-selected="false" href="">calcofi_phyllosoma</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-8-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-8" role="tab" aria-controls="tabset-1-8" aria-selected="false" href="">cce-lter_euphausiids</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-9-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-9" role="tab" aria-controls="tabset-1-9" aria-selected="false" href="">cce-lter_iron</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-10-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-10" role="tab" aria-controls="tabset-1-10" aria-selected="false" href="">cce-lter_picoplankton-bacteria</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-11-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-11" role="tab" aria-controls="tabset-1-11" aria-selected="false" href="">cce-lter_zoodb</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-12-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-12" role="tab" aria-controls="tabset-1-12" aria-selected="false" href="">cce-lter_zooscan</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-13-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-13" role="tab" aria-controls="tabset-1-13" aria-selected="false" href="">cdfw_dungeness-crab</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-14-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-14" role="tab" aria-controls="tabset-1-14" aria-selected="false" href="">farallon_bird-mammal</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-15-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-15" role="tab" aria-controls="tabset-1-15" aria-selected="false" href="">sccoos_ifcb-ctd</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-16-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-16" role="tab" aria-controls="tabset-1-16" aria-selected="false" href="">sio_cetacean-sightings</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-17-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-17" role="tab" aria-controls="tabset-1-17" aria-selected="false" href="">sio_mesopelagic-fish</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-18-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-18" role="tab" aria-controls="tabset-1-18" aria-selected="false" href="">sio_pic-zooplankton</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-19-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-19" role="tab" aria-controls="tabset-1-19" aria-selected="false" href="">swfsc_cufes</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-20-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-20" role="tab" aria-controls="tabset-1-20" aria-selected="false" href="">swfsc_ichthyo</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="hzjonhhbvm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="qpyxktziun" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -9858,7 +9859,7 @@ varchar
 </div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<div id="fgxydmnhat" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="advjjesxev" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -11986,7 +11987,7 @@ smallint
 </div>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<div id="onioutphih" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="zkdnuhsfqr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -12111,7 +12112,7 @@ decimal
 <p><em>Every source field keeps its name.</em></p>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
-<div id="wcxjgkehbi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="qpathqcfng" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -12449,7 +12450,7 @@ smallint
 </div>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
-<div id="gwhdawbonf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="edhqjwrgaa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -14198,7 +14199,7 @@ numeric
 </div>
 </div>
 <div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
-<div id="ceshfwukzy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="ahazhdcstq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -14592,7 +14593,7 @@ m3
 </div>
 </div>
 <div id="tabset-1-8" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-8-tab">
-<div id="yxmxkhmpmp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="mttieliutw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -14833,7 +14834,7 @@ INTEGER
 </div>
 </div>
 <div id="tabset-1-9" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-9-tab">
-<div id="vvrzagyuzn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="pwfzahwkml" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -15091,7 +15092,7 @@ VARCHAR
 </div>
 </div>
 <div id="tabset-1-10" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-10-tab">
-<div id="zpczresmpq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="zmoeznmtmt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -15400,7 +15401,7 @@ number/ml
 </div>
 </div>
 <div id="tabset-1-11" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-11-tab">
-<div id="vlrtgrqyqs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="kaxkpelsum" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -15544,7 +15545,7 @@ VARCHAR
 </div>
 </div>
 <div id="tabset-1-12" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-12-tab">
-<div id="ynktyaqesv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="mzxureedtg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -15637,7 +15638,7 @@ VARCHAR
 </div>
 </div>
 <div id="tabset-1-13" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-13-tab">
-<div id="chvmccwnjf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="thzjwaooka" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -16284,7 +16285,7 @@ s
 </div>
 </div>
 <div id="tabset-1-14" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-14-tab">
-<div id="vrqexguurq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="lxxiqyykyb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -16994,7 +16995,7 @@ m
 </div>
 </div>
 <div id="tabset-1-15" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-15-tab">
-<div id="miqzanxnjq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="gumtfumvsq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -17704,7 +17705,7 @@ varchar
 </div>
 </div>
 <div id="tabset-1-16" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-16-tab">
-<div id="zrmpuryytd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="wfdouuyhrn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -18868,7 +18869,7 @@ VARCHAR
 </div>
 </div>
 <div id="tabset-1-17" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-17-tab">
-<div id="jfwjlyazhk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="zbtqcguxpo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -19296,7 +19297,7 @@ VARCHAR
 </div>
 </div>
 <div id="tabset-1-18" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-18-tab">
-<div id="nydxpinrxk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="jdudqduoko" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -19668,7 +19669,7 @@ VARCHAR
 </div>
 </div>
 <div id="tabset-1-19" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-19-tab">
-<div id="uowxsmsuew" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="nnykfprmmt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -20159,7 +20160,7 @@ knots
 </div>
 </div>
 <div id="tabset-1-20" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-20-tab">
-<div id="llghxaoezd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="rahqmdcade" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 0.86em; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: 100%; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" width="100%" bgcolor="#FFFFFF">
 <thead style="border-style: none;">
 <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -21934,6 +21935,7 @@ varchar
 </tr>
 </tbody>
 </table>
+</div>
 </div>
 </div>
 </div>

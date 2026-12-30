@@ -667,31 +667,31 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 <section id="every-product" class="level2" data-number="12.1">
 <h2 data-number="12.1" class="anchored" data-anchor-id="every-product"><span class="header-section-number">12.1</span> Every product</h2>
 <p><a href="#tbl-products" class="quarto-xref">Table&nbsp;<span>12.1</span></a> is every card on the landing page, by section, with where the product lives, where its source is and how it is doing.</p>
-<div class="cell">
-<div id="tbl-products" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;d <- cards |>&quot;,&quot;  dplyr::arrange(factor(section, levels = unique(secs$section)), status_text, title) |>&quot;,&quot;  dplyr::select(section = section_title, key, title, live_url, source_url, uptime_url, status = status_text, tech)&quot;,&quot;if (knitr::is_html_output()) {&quot;,&quot;  d |>&quot;,&quot;    gt(groupname_col = &quot;section&quot;) |>&quot;,&quot;    fmt_url(columns = live_url,   label = from_column(&quot;title&quot;)) |>&quot;,&quot;    fmt_url(columns = source_url, label = &quot;source&quot;) |>&quot;,&quot;    fmt_url(columns = uptime_url, label = &quot;uptime&quot;) |>&quot;,&quot;    cols_hide(title) |>&quot;,&quot;    cols_label(live_url = &quot;product&quot;, source_url = &quot;&quot;, uptime_url = &quot;&quot;) |>&quot;,&quot;    sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;    tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = c(key, tech))) |>&quot;,&quot;    tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;,&quot;} else {&quot;,&quot;  d |>&quot;,&quot;    dplyr::select(section, key, title, status, tech) |>&quot;,&quot;    gt(groupname_col = &quot;section&quot;) |>&quot;,&quot;    sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;    tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;,&quot;}&quot;]">
+<div id="tbl-products" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;d <- cards |>&quot;,&quot;  dplyr::arrange(factor(section, levels = unique(secs$section)), status_text, title) |>&quot;,&quot;  dplyr::select(section = section_title, key, title, live_url, source_url, uptime_url, status = status_text, tech)&quot;,&quot;if (knitr::is_html_output()) {&quot;,&quot;  d |>&quot;,&quot;    gt(groupname_col = &quot;section&quot;) |>&quot;,&quot;    fmt_url(columns = live_url,   label = from_column(&quot;title&quot;)) |>&quot;,&quot;    fmt_url(columns = source_url, label = &quot;source&quot;) |>&quot;,&quot;    fmt_url(columns = uptime_url, label = &quot;uptime&quot;) |>&quot;,&quot;    cols_hide(title) |>&quot;,&quot;    cols_label(live_url = &quot;product&quot;, source_url = &quot;&quot;, uptime_url = &quot;&quot;) |>&quot;,&quot;    sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;    tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = c(key, tech))) |>&quot;,&quot;    tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;,&quot;} else {&quot;,&quot;  d |>&quot;,&quot;    dplyr::select(section, key, title, status, tech) |>&quot;,&quot;    gt(groupname_col = &quot;section&quot;) |>&quot;,&quot;    sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;    tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;,&quot;}&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-products-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page’s cards (<code>_data/products.yml</code> in CalCOFI/CalCOFI.github.io). Usage per product is at <a href="https://calcofi.io/analytics/">calcofi.io/analytics</a>.
 </figcaption>
 <div aria-describedby="tbl-products-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="abedacprrc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#abedacprrc table {
+<div id="gbulgvlasf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gbulgvlasf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#abedacprrc thead, #abedacprrc tbody, #abedacprrc tfoot, #abedacprrc tr, #abedacprrc td, #abedacprrc th {
+#gbulgvlasf thead, #gbulgvlasf tbody, #gbulgvlasf tfoot, #gbulgvlasf tr, #gbulgvlasf td, #gbulgvlasf th {
   border-style: none;
 }
 
-#abedacprrc p {
+#gbulgvlasf p {
   margin: 0;
   padding: 0;
 }
 
-#abedacprrc .gt_table {
+#gbulgvlasf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -717,12 +717,12 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-left-color: #D3D3D3;
 }
 
-#abedacprrc .gt_caption {
+#gbulgvlasf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#abedacprrc .gt_title {
+#gbulgvlasf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -734,7 +734,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-bottom-width: 0;
 }
 
-#abedacprrc .gt_subtitle {
+#gbulgvlasf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -746,7 +746,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-top-width: 0;
 }
 
-#abedacprrc .gt_heading {
+#gbulgvlasf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -758,13 +758,13 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-right-color: #D3D3D3;
 }
 
-#abedacprrc .gt_bottom_border {
+#gbulgvlasf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#abedacprrc .gt_col_headings {
+#gbulgvlasf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -779,7 +779,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-right-color: #D3D3D3;
 }
 
-#abedacprrc .gt_col_heading {
+#gbulgvlasf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -799,7 +799,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   overflow-x: hidden;
 }
 
-#abedacprrc .gt_column_spanner_outer {
+#gbulgvlasf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -811,15 +811,15 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   padding-right: 4px;
 }
 
-#abedacprrc .gt_column_spanner_outer:first-child {
+#gbulgvlasf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#abedacprrc .gt_column_spanner_outer:last-child {
+#gbulgvlasf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#abedacprrc .gt_column_spanner {
+#gbulgvlasf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -831,11 +831,11 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   width: 100%;
 }
 
-#abedacprrc .gt_spanner_row {
+#gbulgvlasf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#abedacprrc .gt_group_heading {
+#gbulgvlasf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -861,7 +861,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   text-align: left;
 }
 
-#abedacprrc .gt_empty_group_heading {
+#gbulgvlasf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -876,15 +876,15 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   vertical-align: middle;
 }
 
-#abedacprrc .gt_from_md > :first-child {
+#gbulgvlasf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#abedacprrc .gt_from_md > :last-child {
+#gbulgvlasf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#abedacprrc .gt_row {
+#gbulgvlasf .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -903,7 +903,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   overflow-x: hidden;
 }
 
-#abedacprrc .gt_stub {
+#gbulgvlasf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -916,7 +916,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   padding-right: 5px;
 }
 
-#abedacprrc .gt_stub_row_group {
+#gbulgvlasf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -930,15 +930,15 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   vertical-align: top;
 }
 
-#abedacprrc .gt_row_group_first td {
+#gbulgvlasf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#abedacprrc .gt_row_group_first th {
+#gbulgvlasf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#abedacprrc .gt_summary_row {
+#gbulgvlasf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -948,16 +948,16 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   padding-right: 5px;
 }
 
-#abedacprrc .gt_first_summary_row {
+#gbulgvlasf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#abedacprrc .gt_first_summary_row.thick {
+#gbulgvlasf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#abedacprrc .gt_last_summary_row {
+#gbulgvlasf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -967,7 +967,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-bottom-color: #D3D3D3;
 }
 
-#abedacprrc .gt_grand_summary_row {
+#gbulgvlasf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -977,7 +977,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   padding-right: 5px;
 }
 
-#abedacprrc .gt_first_grand_summary_row {
+#gbulgvlasf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -987,7 +987,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-top-color: #D3D3D3;
 }
 
-#abedacprrc .gt_last_grand_summary_row_top {
+#gbulgvlasf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -997,11 +997,11 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-bottom-color: #D3D3D3;
 }
 
-#abedacprrc .gt_striped {
+#gbulgvlasf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#abedacprrc .gt_table_body {
+#gbulgvlasf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1010,7 +1010,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-bottom-color: #D3D3D3;
 }
 
-#abedacprrc .gt_footnotes {
+#gbulgvlasf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1024,7 +1024,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-right-color: #D3D3D3;
 }
 
-#abedacprrc .gt_footnote {
+#gbulgvlasf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1033,7 +1033,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   padding-right: 5px;
 }
 
-#abedacprrc .gt_sourcenotes {
+#gbulgvlasf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1047,7 +1047,7 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   border-right-color: #D3D3D3;
 }
 
-#abedacprrc .gt_sourcenote {
+#gbulgvlasf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1055,72 +1055,72 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
   padding-right: 5px;
 }
 
-#abedacprrc .gt_left {
+#gbulgvlasf .gt_left {
   text-align: left;
 }
 
-#abedacprrc .gt_center {
+#gbulgvlasf .gt_center {
   text-align: center;
 }
 
-#abedacprrc .gt_right {
+#gbulgvlasf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#abedacprrc .gt_font_normal {
+#gbulgvlasf .gt_font_normal {
   font-weight: normal;
 }
 
-#abedacprrc .gt_font_bold {
+#gbulgvlasf .gt_font_bold {
   font-weight: bold;
 }
 
-#abedacprrc .gt_font_italic {
+#gbulgvlasf .gt_font_italic {
   font-style: italic;
 }
 
-#abedacprrc .gt_super {
+#gbulgvlasf .gt_super {
   font-size: 65%;
 }
 
-#abedacprrc .gt_footnote_marks {
+#gbulgvlasf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#abedacprrc .gt_asterisk {
+#gbulgvlasf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#abedacprrc .gt_indent_1 {
+#gbulgvlasf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#abedacprrc .gt_indent_2 {
+#gbulgvlasf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#abedacprrc .gt_indent_3 {
+#gbulgvlasf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#abedacprrc .gt_indent_4 {
+#gbulgvlasf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#abedacprrc .gt_indent_5 {
+#gbulgvlasf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#abedacprrc .katex-display {
+#gbulgvlasf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#abedacprrc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gbulgvlasf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1385,31 +1385,31 @@ Table&nbsp;12.1: The products on calcofi.io, by section, from the landing page�
 <h2 data-number="12.2" class="anchored" data-anchor-id="the-ships-log"><span class="header-section-number">12.2</span> The ship’s log</h2>
 <p>calcofi.io/news merges four kinds of entry into one history, newest first — releases, datasets entering the release, new products, and hand-written notes — generated by <code>_plugins/news.rb</code> in <code>CalCOFI/CalCOFI.github.io</code> and republished as the Atom feed <code>/feed.xml</code>; the header’s News link wears a dot while any entry is under 30 days old. Three of the four are read off records this book already reads; only the fourth — a feature, a change to the site, a paper — is typed by hand, in the site’s <code>_data/news.yml</code>. A hand-written row carrying <code>version:</code> or <code>dataset_key:</code> replaces the generated entry of that key, for when the generated title is not the story.</p>
 <p><a href="#tbl-ship-log" class="quarto-xref">Table&nbsp;<span>12.2</span></a> is what each kind is: its source, who is responsible for it appearing, when it shows up, and where it sends a reader — with how many of each this snapshot carries.</p>
-<div class="cell">
-<div id="tbl-ship-log" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;rel_versions <- jsonlite::fromJSON(here(&quot;data/release/versions.json&quot;), simplifyVector = TRUE)$versions&quot;,&quot;rel_datasets <- jsonlite::fromJSON(here(&quot;data/release/datasets.json&quot;), simplifyVector = FALSE)$datasets&quot;,&quot;news_rows    <- yaml::read_yaml(here(&quot;data/news.yml&quot;))&quot;,&quot;&quot;,&quot;n_release <- sum(!is.na(rel_versions$release_date))&quot;,&quot;since_v   <- purrr::map_chr(rel_datasets, \(d) d[[&quot;since_version&quot;]] %||% NA_character_)&quot;,&quot;n_dataset <- sum(since_v %in% rel_versions$version)&quot;,&quot;n_app     <- sum(!is.na(cards$added))&quot;,&quot;news_type <- purrr::map_chr(news_rows, \(r) r[[&quot;type&quot;]] %||% NA_character_)&quot;,&quot;n_hand    <- sum(news_type %in% c(&quot;data&quot;, &quot;site&quot;, &quot;paper&quot;))&quot;,&quot;&quot;,&quot;log_tbl <- tibble::tibble(&quot;,&quot;  type              = c(&quot;release&quot;, &quot;dataset&quot;, &quot;app&quot;, &quot;data · site · paper&quot;),&quot;,&quot;  count             = c(n_release, n_dataset, n_app, n_hand),&quot;,&quot;  source            = c(&quot;,&quot;    &quot;versions.json + the first ## heading of the version's section in RELEASES.md&quot;,&quot;,&quot;    &quot;datasets[].since_version in the record&quot;,&quot;,&quot;    &quot;products.yml added:&quot;,&quot;,&quot;    &quot;_data/news.yml&quot;),&quot;,&quot;  `who writes it`   = c(&quot;,&quot;    &quot;the release runner, in RELEASES.md # Unreleased before the cut&quot;,&quot;,&quot;    &quot;nobody — the release that first carries the dataset&quot;,&quot;,&quot;    &quot;whoever adds the card&quot;,&quot;,&quot;    &quot;whoever has the story: a feature, a change to the site, a paper&quot;),&quot;,&quot;  `when it appears` = c(&quot;,&quot;    &quot;minutes after latest.txt is promoted (test_release.qmd dispatches refresh.yml), or the Monday cron&quot;,&quot;,&quot;    &quot;with that release&quot;,&quot;,&quot;    &quot;on push&quot;,&quot;,&quot;    &quot;on push&quot;),&quot;,&quot;  `where it links`  = c(&quot;,&quot;    &quot;RELEASES.html#v{version}&quot;,&quot;,&quot;    &quot;the dataset page&quot;,&quot;,&quot;    &quot;the product&quot;,&quot;,&quot;    &quot;the row's url&quot;))&quot;,&quot;&quot;,&quot;log_tbl |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = count) |>&quot;,&quot;  tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = c(source, `where it links`))) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;]">
+<div id="tbl-ship-log" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;rel_versions <- jsonlite::fromJSON(here(&quot;data/release/versions.json&quot;), simplifyVector = TRUE)$versions&quot;,&quot;rel_datasets <- jsonlite::fromJSON(here(&quot;data/release/datasets.json&quot;), simplifyVector = FALSE)$datasets&quot;,&quot;news_rows    <- yaml::read_yaml(here(&quot;data/news.yml&quot;))&quot;,&quot;&quot;,&quot;n_release <- sum(!is.na(rel_versions$release_date))&quot;,&quot;since_v   <- purrr::map_chr(rel_datasets, \(d) d[[&quot;since_version&quot;]] %||% NA_character_)&quot;,&quot;n_dataset <- sum(since_v %in% rel_versions$version)&quot;,&quot;n_app     <- sum(!is.na(cards$added))&quot;,&quot;news_type <- purrr::map_chr(news_rows, \(r) r[[&quot;type&quot;]] %||% NA_character_)&quot;,&quot;n_hand    <- sum(news_type %in% c(&quot;data&quot;, &quot;site&quot;, &quot;paper&quot;))&quot;,&quot;&quot;,&quot;log_tbl <- tibble::tibble(&quot;,&quot;  type              = c(&quot;release&quot;, &quot;dataset&quot;, &quot;app&quot;, &quot;data · site · paper&quot;),&quot;,&quot;  count             = c(n_release, n_dataset, n_app, n_hand),&quot;,&quot;  source            = c(&quot;,&quot;    &quot;versions.json + the first ## heading of the version's section in RELEASES.md&quot;,&quot;,&quot;    &quot;datasets[].since_version in the record&quot;,&quot;,&quot;    &quot;products.yml added:&quot;,&quot;,&quot;    &quot;_data/news.yml&quot;),&quot;,&quot;  `who writes it`   = c(&quot;,&quot;    &quot;the release runner, in RELEASES.md # Unreleased before the cut&quot;,&quot;,&quot;    &quot;nobody — the release that first carries the dataset&quot;,&quot;,&quot;    &quot;whoever adds the card&quot;,&quot;,&quot;    &quot;whoever has the story: a feature, a change to the site, a paper&quot;),&quot;,&quot;  `when it appears` = c(&quot;,&quot;    &quot;minutes after latest.txt is promoted (test_release.qmd dispatches refresh.yml), or the Monday cron&quot;,&quot;,&quot;    &quot;with that release&quot;,&quot;,&quot;    &quot;on push&quot;,&quot;,&quot;    &quot;on push&quot;),&quot;,&quot;  `where it links`  = c(&quot;,&quot;    &quot;RELEASES.html#v{version}&quot;,&quot;,&quot;    &quot;the dataset page&quot;,&quot;,&quot;    &quot;the product&quot;,&quot;,&quot;    &quot;the row's url&quot;))&quot;,&quot;&quot;,&quot;log_tbl |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = count) |>&quot;,&quot;  tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = c(source, `where it links`))) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ship-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each this snapshot carries.
 </figcaption>
 <div aria-describedby="tbl-ship-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="urhsxxvtro" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#urhsxxvtro table {
+<div id="ddhldkwuxp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ddhldkwuxp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#urhsxxvtro thead, #urhsxxvtro tbody, #urhsxxvtro tfoot, #urhsxxvtro tr, #urhsxxvtro td, #urhsxxvtro th {
+#ddhldkwuxp thead, #ddhldkwuxp tbody, #ddhldkwuxp tfoot, #ddhldkwuxp tr, #ddhldkwuxp td, #ddhldkwuxp th {
   border-style: none;
 }
 
-#urhsxxvtro p {
+#ddhldkwuxp p {
   margin: 0;
   padding: 0;
 }
 
-#urhsxxvtro .gt_table {
+#ddhldkwuxp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1435,12 +1435,12 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-left-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_caption {
+#ddhldkwuxp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#urhsxxvtro .gt_title {
+#ddhldkwuxp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1452,7 +1452,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-bottom-width: 0;
 }
 
-#urhsxxvtro .gt_subtitle {
+#ddhldkwuxp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1464,7 +1464,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-top-width: 0;
 }
 
-#urhsxxvtro .gt_heading {
+#ddhldkwuxp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1476,13 +1476,13 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-right-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_bottom_border {
+#ddhldkwuxp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_col_headings {
+#ddhldkwuxp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1497,7 +1497,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-right-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_col_heading {
+#ddhldkwuxp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1517,7 +1517,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   overflow-x: hidden;
 }
 
-#urhsxxvtro .gt_column_spanner_outer {
+#ddhldkwuxp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1529,15 +1529,15 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   padding-right: 4px;
 }
 
-#urhsxxvtro .gt_column_spanner_outer:first-child {
+#ddhldkwuxp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#urhsxxvtro .gt_column_spanner_outer:last-child {
+#ddhldkwuxp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#urhsxxvtro .gt_column_spanner {
+#ddhldkwuxp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1549,11 +1549,11 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   width: 100%;
 }
 
-#urhsxxvtro .gt_spanner_row {
+#ddhldkwuxp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#urhsxxvtro .gt_group_heading {
+#ddhldkwuxp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1579,7 +1579,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   text-align: left;
 }
 
-#urhsxxvtro .gt_empty_group_heading {
+#ddhldkwuxp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1594,15 +1594,15 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   vertical-align: middle;
 }
 
-#urhsxxvtro .gt_from_md > :first-child {
+#ddhldkwuxp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#urhsxxvtro .gt_from_md > :last-child {
+#ddhldkwuxp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#urhsxxvtro .gt_row {
+#ddhldkwuxp .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -1621,7 +1621,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   overflow-x: hidden;
 }
 
-#urhsxxvtro .gt_stub {
+#ddhldkwuxp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1634,7 +1634,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   padding-right: 5px;
 }
 
-#urhsxxvtro .gt_stub_row_group {
+#ddhldkwuxp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1648,15 +1648,15 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   vertical-align: top;
 }
 
-#urhsxxvtro .gt_row_group_first td {
+#ddhldkwuxp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#urhsxxvtro .gt_row_group_first th {
+#ddhldkwuxp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#urhsxxvtro .gt_summary_row {
+#ddhldkwuxp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1666,16 +1666,16 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   padding-right: 5px;
 }
 
-#urhsxxvtro .gt_first_summary_row {
+#ddhldkwuxp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_first_summary_row.thick {
+#ddhldkwuxp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#urhsxxvtro .gt_last_summary_row {
+#ddhldkwuxp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1685,7 +1685,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-bottom-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_grand_summary_row {
+#ddhldkwuxp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1695,7 +1695,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   padding-right: 5px;
 }
 
-#urhsxxvtro .gt_first_grand_summary_row {
+#ddhldkwuxp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1705,7 +1705,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-top-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_last_grand_summary_row_top {
+#ddhldkwuxp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1715,11 +1715,11 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-bottom-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_striped {
+#ddhldkwuxp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#urhsxxvtro .gt_table_body {
+#ddhldkwuxp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1728,7 +1728,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-bottom-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_footnotes {
+#ddhldkwuxp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1742,7 +1742,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-right-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_footnote {
+#ddhldkwuxp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1751,7 +1751,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   padding-right: 5px;
 }
 
-#urhsxxvtro .gt_sourcenotes {
+#ddhldkwuxp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1765,7 +1765,7 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   border-right-color: #D3D3D3;
 }
 
-#urhsxxvtro .gt_sourcenote {
+#ddhldkwuxp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1773,72 +1773,72 @@ Table&nbsp;12.2: The ship’s log’s four kinds of entry, and how many of each 
   padding-right: 5px;
 }
 
-#urhsxxvtro .gt_left {
+#ddhldkwuxp .gt_left {
   text-align: left;
 }
 
-#urhsxxvtro .gt_center {
+#ddhldkwuxp .gt_center {
   text-align: center;
 }
 
-#urhsxxvtro .gt_right {
+#ddhldkwuxp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#urhsxxvtro .gt_font_normal {
+#ddhldkwuxp .gt_font_normal {
   font-weight: normal;
 }
 
-#urhsxxvtro .gt_font_bold {
+#ddhldkwuxp .gt_font_bold {
   font-weight: bold;
 }
 
-#urhsxxvtro .gt_font_italic {
+#ddhldkwuxp .gt_font_italic {
   font-style: italic;
 }
 
-#urhsxxvtro .gt_super {
+#ddhldkwuxp .gt_super {
   font-size: 65%;
 }
 
-#urhsxxvtro .gt_footnote_marks {
+#ddhldkwuxp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#urhsxxvtro .gt_asterisk {
+#ddhldkwuxp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#urhsxxvtro .gt_indent_1 {
+#ddhldkwuxp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#urhsxxvtro .gt_indent_2 {
+#ddhldkwuxp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#urhsxxvtro .gt_indent_3 {
+#ddhldkwuxp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#urhsxxvtro .gt_indent_4 {
+#ddhldkwuxp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#urhsxxvtro .gt_indent_5 {
+#ddhldkwuxp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#urhsxxvtro .katex-display {
+#ddhldkwuxp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#urhsxxvtro div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ddhldkwuxp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

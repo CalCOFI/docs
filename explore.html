@@ -866,6 +866,7 @@ Figure&nbsp;1.6: The Hexagons lens: the same selection as the opening view, pool
 <li><strong>what is drawn over it</strong> — the input points the surface was fitted to, and the level labels along the isolines.</li>
 </ul>
 <p>Under the options, the fit reports itself: the leave-one-out RMSE, the variogram (nugget, sill, range) or the effective degrees of freedom, and how long it took. The surface is blank beyond 60 km from any point and clipped at the coastline, so the map never extrapolates and never draws ocean over land. <code>calcofi4r::cc_interpolate()</code> and <code>calcofi4py.interpolate()</code> are the same algorithm, pinned to the browser’s own output by a shared fixture, so a surface made in R or Python matches the map cell for cell (<a href="./data-access.html">Access the data</a>).</p>
+<p><strong>The surface downloads as a GeoTIFF.</strong> <em>Surface as GeoTIFF</em>, in the download bar, saves the numbers behind the map as a Cloud Optimized GeoTIFF that opens in QGIS, R (<code>terra</code>) or Python (<code>rasterio</code>); the zip carries the same file. Band <code>value</code> is the surface and, for kriging and splines, band <code>se</code> is its standard error. The file is in Web Mercator (EPSG:3857) and is not clipped at the coastline, which only the map does. <a href="https://calcofi.io/workflows/verify_contour-parity.html">One contour map, three programs</a> compares this file, cell by cell, with what R and Python make from the same release.</p>
 <div id="fig-explore-contours" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-explore-contours-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
@@ -994,31 +995,31 @@ Figure&nbsp;1.14: A lens pane’s own bar with its export menu open — PNG at 2
 <section id="sec-explore-share" class="level2 page-columns page-full" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="sec-explore-share"><span class="header-section-number">1.6</span> Share: every view is a URL</h2>
 <p>There is no view the address bar does not carry. <em>Share → Copy link</em> hands over the whole state — including the map extent — and pasting one back reproduces it exactly, on any machine, without an account. <a href="#tbl-explore-url" class="quarto-xref">Table&nbsp;<span>1.1</span></a> lists the parameters; <code>src/state.ts</code> in <a href="https://github.com/CalCOFI/explore">CalCOFI/explore</a> is the authority that reads and writes them.</p>
-<div class="cell">
-<div id="tbl-explore-url" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;librarian::shelf(dplyr, gt, tibble, quiet = TRUE)&quot;,&quot;tibble::tribble(&quot;,&quot;  ~Sets,                    ~Parameters,                              ~Example,&quot;,&quot;  &quot;the lens&quot;,               &quot;lens&quot;,                                   &quot;lens=section&quot;,&quot;,&quot;  &quot;an organism&quot;,            &quot;taxon, stage, den, zeros&quot;,               &quot;taxon=worms:217452&amp;stage=larva&amp;den=per_10m2&quot;,&quot;,&quot;  &quot;an ocean variable&quot;,      &quot;var&quot;,                                    &quot;var=temperature&quot;,&quot;,&quot;  &quot;the filters&quot;,            &quot;years, q, depth, datasets&quot;,              &quot;years=1990-2020&amp;q=2,3&amp;depth=250-350&quot;,&quot;,&quot;  &quot;the summary&quot;,            &quot;stat&quot;,                                   &quot;stat=med&quot;,&quot;,&quot;  &quot;hexagon size&quot;,           &quot;res&quot;,                                    &quot;res=5&quot;,&quot;,&quot;  &quot;the contour surface&quot;,    &quot;interp, grain, surface, inputs, labels&quot;, &quot;interp=ok&amp;grain=station&amp;surface=se&quot;,&quot;,&quot;  &quot;the section&quot;,            &quot;line, anom, cruise, view, exag, cam&quot;,    &quot;line=90&amp;anom=1&amp;view=3d&amp;cam=-121.2,32.6,7.6,55,-40&quot;,&quot;,&quot;  &quot;the region&quot;,             &quot;layer, region&quot;,                          &quot;layer=National+Marine+Sanctuaries&quot;,&quot;,&quot;  &quot;the map extent&quot;,         &quot;map&quot;,                                    &quot;map=-120.4,34.1,6.2&quot;,&quot;,&quot;  &quot;the map layers&quot;,         &quot;layers, data, datao, ramp, obs, lines&quot;,  &quot;layers=noaa_onms_sanctuaries,data&amp;obs=on&amp;lines=on&quot;,&quot;,&quot;  &quot;the sea floor&quot;,          &quot;bathy, bathyo&quot;,                          &quot;bathy=relief,contours&amp;bathyo=0.5&quot;,&quot;,&quot;  &quot;the Time panel&quot;,         &quot;strip, yview&quot;,                           &quot;strip=mean&quot;,&quot;,&quot;  &quot;the panes&quot;,              &quot;show, hide, max&quot;,                        &quot;show=depth&amp;max=section&quot;,&quot;,&quot;  &quot;a station's card&quot;,       &quot;station&quot;,                                &quot;station=<grid_key>&quot;,&quot;,&quot;  &quot;which release&quot;,          &quot;release&quot;,                                &quot;release=vYYYY.MM.DD&quot;,&quot;,&quot;  &quot;the theme&quot;,              &quot;theme&quot;,                                  &quot;theme=dark&quot;,&quot;,&quot;  &quot;the welcome and tour&quot;,   &quot;tour&quot;,                                   &quot;tour=off&quot;,&quot;,&quot;  &quot;the attribution modal&quot;,  &quot;modal&quot;,                                  &quot;modal=sources&quot;) |>&quot;,&quot;  gt() |>&quot;,&quot;  cols_align(&quot;left&quot;) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(5), table.font.size = &quot;0.92em&quot;)&quot;]">
+<div id="tbl-explore-url" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;librarian::shelf(dplyr, gt, tibble, quiet = TRUE)&quot;,&quot;tibble::tribble(&quot;,&quot;  ~Sets,                    ~Parameters,                              ~Example,&quot;,&quot;  &quot;the lens&quot;,               &quot;lens&quot;,                                   &quot;lens=section&quot;,&quot;,&quot;  &quot;an organism&quot;,            &quot;taxon, stage, den, zeros&quot;,               &quot;taxon=worms:217452&amp;stage=larva&amp;den=per_10m2&quot;,&quot;,&quot;  &quot;an ocean variable&quot;,      &quot;var&quot;,                                    &quot;var=temperature&quot;,&quot;,&quot;  &quot;the filters&quot;,            &quot;years, q, depth, datasets&quot;,              &quot;years=1990-2020&amp;q=2,3&amp;depth=250-350&quot;,&quot;,&quot;  &quot;the summary&quot;,            &quot;stat&quot;,                                   &quot;stat=med&quot;,&quot;,&quot;  &quot;hexagon size&quot;,           &quot;res&quot;,                                    &quot;res=5&quot;,&quot;,&quot;  &quot;the contour surface&quot;,    &quot;interp, grain, surface, inputs, labels&quot;, &quot;interp=ok&amp;grain=station&amp;surface=se&quot;,&quot;,&quot;  &quot;the section&quot;,            &quot;line, anom, cruise, view, exag, cam&quot;,    &quot;line=90&amp;anom=1&amp;view=3d&amp;cam=-121.2,32.6,7.6,55,-40&quot;,&quot;,&quot;  &quot;the region&quot;,             &quot;layer, region&quot;,                          &quot;layer=National+Marine+Sanctuaries&quot;,&quot;,&quot;  &quot;the map extent&quot;,         &quot;map&quot;,                                    &quot;map=-120.4,34.1,6.2&quot;,&quot;,&quot;  &quot;the map layers&quot;,         &quot;layers, data, datao, ramp, obs, lines&quot;,  &quot;layers=noaa_onms_sanctuaries,data&amp;obs=on&amp;lines=on&quot;,&quot;,&quot;  &quot;the sea floor&quot;,          &quot;bathy, bathyo&quot;,                          &quot;bathy=relief,contours&amp;bathyo=0.5&quot;,&quot;,&quot;  &quot;the Time panel&quot;,         &quot;strip, yview&quot;,                           &quot;strip=mean&quot;,&quot;,&quot;  &quot;the panes&quot;,              &quot;show, hide, max&quot;,                        &quot;show=depth&amp;max=section&quot;,&quot;,&quot;  &quot;a station's card&quot;,       &quot;station&quot;,                                &quot;station=<grid_key>&quot;,&quot;,&quot;  &quot;which release&quot;,          &quot;release&quot;,                                &quot;release=vYYYY.MM.DD&quot;,&quot;,&quot;  &quot;the theme&quot;,              &quot;theme&quot;,                                  &quot;theme=dark&quot;,&quot;,&quot;  &quot;the welcome and tour&quot;,   &quot;tour&quot;,                                   &quot;tour=off&quot;,&quot;,&quot;  &quot;the attribution modal&quot;,  &quot;modal&quot;,                                  &quot;modal=sources&quot;) |>&quot;,&quot;  gt() |>&quot;,&quot;  cols_align(&quot;left&quot;) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(5), table.font.size = &quot;0.92em&quot;)&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-explore-url-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anything left out takes its default, so a link only carries what you changed.
 </figcaption>
 <div aria-describedby="tbl-explore-url-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ckpzcdjscz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ckpzcdjscz table {
+<div id="gvjowexqsf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gvjowexqsf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ckpzcdjscz thead, #ckpzcdjscz tbody, #ckpzcdjscz tfoot, #ckpzcdjscz tr, #ckpzcdjscz td, #ckpzcdjscz th {
+#gvjowexqsf thead, #gvjowexqsf tbody, #gvjowexqsf tfoot, #gvjowexqsf tr, #gvjowexqsf td, #gvjowexqsf th {
   border-style: none;
 }
 
-#ckpzcdjscz p {
+#gvjowexqsf p {
   margin: 0;
   padding: 0;
 }
 
-#ckpzcdjscz .gt_table {
+#gvjowexqsf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1044,12 +1045,12 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-left-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_caption {
+#gvjowexqsf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ckpzcdjscz .gt_title {
+#gvjowexqsf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1061,7 +1062,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-bottom-width: 0;
 }
 
-#ckpzcdjscz .gt_subtitle {
+#gvjowexqsf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1073,7 +1074,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-top-width: 0;
 }
 
-#ckpzcdjscz .gt_heading {
+#gvjowexqsf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1085,13 +1086,13 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-right-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_bottom_border {
+#gvjowexqsf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_col_headings {
+#gvjowexqsf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1106,7 +1107,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-right-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_col_heading {
+#gvjowexqsf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1126,7 +1127,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   overflow-x: hidden;
 }
 
-#ckpzcdjscz .gt_column_spanner_outer {
+#gvjowexqsf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1138,15 +1139,15 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   padding-right: 4px;
 }
 
-#ckpzcdjscz .gt_column_spanner_outer:first-child {
+#gvjowexqsf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ckpzcdjscz .gt_column_spanner_outer:last-child {
+#gvjowexqsf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ckpzcdjscz .gt_column_spanner {
+#gvjowexqsf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1158,11 +1159,11 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   width: 100%;
 }
 
-#ckpzcdjscz .gt_spanner_row {
+#gvjowexqsf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ckpzcdjscz .gt_group_heading {
+#gvjowexqsf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1188,7 +1189,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   text-align: left;
 }
 
-#ckpzcdjscz .gt_empty_group_heading {
+#gvjowexqsf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1203,15 +1204,15 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   vertical-align: middle;
 }
 
-#ckpzcdjscz .gt_from_md > :first-child {
+#gvjowexqsf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ckpzcdjscz .gt_from_md > :last-child {
+#gvjowexqsf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ckpzcdjscz .gt_row {
+#gvjowexqsf .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -1230,7 +1231,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   overflow-x: hidden;
 }
 
-#ckpzcdjscz .gt_stub {
+#gvjowexqsf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1243,7 +1244,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   padding-right: 5px;
 }
 
-#ckpzcdjscz .gt_stub_row_group {
+#gvjowexqsf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1257,15 +1258,15 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   vertical-align: top;
 }
 
-#ckpzcdjscz .gt_row_group_first td {
+#gvjowexqsf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ckpzcdjscz .gt_row_group_first th {
+#gvjowexqsf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ckpzcdjscz .gt_summary_row {
+#gvjowexqsf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1275,16 +1276,16 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   padding-right: 5px;
 }
 
-#ckpzcdjscz .gt_first_summary_row {
+#gvjowexqsf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_first_summary_row.thick {
+#gvjowexqsf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ckpzcdjscz .gt_last_summary_row {
+#gvjowexqsf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1294,7 +1295,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-bottom-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_grand_summary_row {
+#gvjowexqsf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1304,7 +1305,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   padding-right: 5px;
 }
 
-#ckpzcdjscz .gt_first_grand_summary_row {
+#gvjowexqsf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1314,7 +1315,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-top-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_last_grand_summary_row_top {
+#gvjowexqsf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1324,11 +1325,11 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-bottom-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_striped {
+#gvjowexqsf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ckpzcdjscz .gt_table_body {
+#gvjowexqsf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1337,7 +1338,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-bottom-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_footnotes {
+#gvjowexqsf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1351,7 +1352,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-right-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_footnote {
+#gvjowexqsf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1360,7 +1361,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   padding-right: 5px;
 }
 
-#ckpzcdjscz .gt_sourcenotes {
+#gvjowexqsf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1374,7 +1375,7 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   border-right-color: #D3D3D3;
 }
 
-#ckpzcdjscz .gt_sourcenote {
+#gvjowexqsf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1382,72 +1383,72 @@ Table&nbsp;1.1: The Explorer’s URL parameters, grouped by what they set. Anyth
   padding-right: 5px;
 }
 
-#ckpzcdjscz .gt_left {
+#gvjowexqsf .gt_left {
   text-align: left;
 }
 
-#ckpzcdjscz .gt_center {
+#gvjowexqsf .gt_center {
   text-align: center;
 }
 
-#ckpzcdjscz .gt_right {
+#gvjowexqsf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ckpzcdjscz .gt_font_normal {
+#gvjowexqsf .gt_font_normal {
   font-weight: normal;
 }
 
-#ckpzcdjscz .gt_font_bold {
+#gvjowexqsf .gt_font_bold {
   font-weight: bold;
 }
 
-#ckpzcdjscz .gt_font_italic {
+#gvjowexqsf .gt_font_italic {
   font-style: italic;
 }
 
-#ckpzcdjscz .gt_super {
+#gvjowexqsf .gt_super {
   font-size: 65%;
 }
 
-#ckpzcdjscz .gt_footnote_marks {
+#gvjowexqsf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ckpzcdjscz .gt_asterisk {
+#gvjowexqsf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ckpzcdjscz .gt_indent_1 {
+#gvjowexqsf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ckpzcdjscz .gt_indent_2 {
+#gvjowexqsf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ckpzcdjscz .gt_indent_3 {
+#gvjowexqsf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ckpzcdjscz .gt_indent_4 {
+#gvjowexqsf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ckpzcdjscz .gt_indent_5 {
+#gvjowexqsf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ckpzcdjscz .katex-display {
+#gvjowexqsf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ckpzcdjscz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gvjowexqsf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1608,31 +1609,31 @@ Figure&nbsp;1.16: The Help menu open, with the feedback bubble and the theme tog
 <section id="the-other-applications" class="level2" data-number="1.10">
 <h2 data-number="1.10" class="anchored" data-anchor-id="the-other-applications"><span class="header-section-number">1.10</span> The other applications</h2>
 <p>The Explorer superseded the server-side applications that each showed one of its lenses; they keep serving, and their cards on <a href="https://calcofi.io">calcofi.io</a> say what replaced them. The table reads the same cards.</p>
-<div class="cell">
-<div id="tbl-apps" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;cards_df |>&quot;,&quot;  dplyr::filter(section == &quot;explore&quot;, key != &quot;explore&quot;) |>&quot;,&quot;  dplyr::arrange(status_text(status, superseded_by), title) |>&quot;,&quot;  apps_tbl()&quot;]">
+<div id="tbl-apps" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;cards_df |>&quot;,&quot;  dplyr::filter(section == &quot;explore&quot;, key != &quot;explore&quot;) |>&quot;,&quot;  dplyr::arrange(status_text(status, superseded_by), title) |>&quot;,&quot;  apps_tbl()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-apps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the landing page’s product cards.
 </figcaption>
 <div aria-describedby="tbl-apps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ihzzbheurl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ihzzbheurl table {
+<div id="nwvyalzyaq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nwvyalzyaq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ihzzbheurl thead, #ihzzbheurl tbody, #ihzzbheurl tfoot, #ihzzbheurl tr, #ihzzbheurl td, #ihzzbheurl th {
+#nwvyalzyaq thead, #nwvyalzyaq tbody, #nwvyalzyaq tfoot, #nwvyalzyaq tr, #nwvyalzyaq td, #nwvyalzyaq th {
   border-style: none;
 }
 
-#ihzzbheurl p {
+#nwvyalzyaq p {
   margin: 0;
   padding: 0;
 }
 
-#ihzzbheurl .gt_table {
+#nwvyalzyaq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1658,12 +1659,12 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-left-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_caption {
+#nwvyalzyaq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ihzzbheurl .gt_title {
+#nwvyalzyaq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1675,7 +1676,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-bottom-width: 0;
 }
 
-#ihzzbheurl .gt_subtitle {
+#nwvyalzyaq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1687,7 +1688,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-top-width: 0;
 }
 
-#ihzzbheurl .gt_heading {
+#nwvyalzyaq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1699,13 +1700,13 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-right-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_bottom_border {
+#nwvyalzyaq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_col_headings {
+#nwvyalzyaq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1720,7 +1721,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-right-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_col_heading {
+#nwvyalzyaq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1740,7 +1741,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   overflow-x: hidden;
 }
 
-#ihzzbheurl .gt_column_spanner_outer {
+#nwvyalzyaq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1752,15 +1753,15 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   padding-right: 4px;
 }
 
-#ihzzbheurl .gt_column_spanner_outer:first-child {
+#nwvyalzyaq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ihzzbheurl .gt_column_spanner_outer:last-child {
+#nwvyalzyaq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ihzzbheurl .gt_column_spanner {
+#nwvyalzyaq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1772,11 +1773,11 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   width: 100%;
 }
 
-#ihzzbheurl .gt_spanner_row {
+#nwvyalzyaq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ihzzbheurl .gt_group_heading {
+#nwvyalzyaq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1802,7 +1803,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   text-align: left;
 }
 
-#ihzzbheurl .gt_empty_group_heading {
+#nwvyalzyaq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1817,15 +1818,15 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   vertical-align: middle;
 }
 
-#ihzzbheurl .gt_from_md > :first-child {
+#nwvyalzyaq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ihzzbheurl .gt_from_md > :last-child {
+#nwvyalzyaq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ihzzbheurl .gt_row {
+#nwvyalzyaq .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -1844,7 +1845,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   overflow-x: hidden;
 }
 
-#ihzzbheurl .gt_stub {
+#nwvyalzyaq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1857,7 +1858,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   padding-right: 5px;
 }
 
-#ihzzbheurl .gt_stub_row_group {
+#nwvyalzyaq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1871,15 +1872,15 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   vertical-align: top;
 }
 
-#ihzzbheurl .gt_row_group_first td {
+#nwvyalzyaq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ihzzbheurl .gt_row_group_first th {
+#nwvyalzyaq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ihzzbheurl .gt_summary_row {
+#nwvyalzyaq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1889,16 +1890,16 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   padding-right: 5px;
 }
 
-#ihzzbheurl .gt_first_summary_row {
+#nwvyalzyaq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_first_summary_row.thick {
+#nwvyalzyaq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ihzzbheurl .gt_last_summary_row {
+#nwvyalzyaq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1908,7 +1909,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-bottom-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_grand_summary_row {
+#nwvyalzyaq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1918,7 +1919,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   padding-right: 5px;
 }
 
-#ihzzbheurl .gt_first_grand_summary_row {
+#nwvyalzyaq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1928,7 +1929,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-top-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_last_grand_summary_row_top {
+#nwvyalzyaq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1938,11 +1939,11 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-bottom-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_striped {
+#nwvyalzyaq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ihzzbheurl .gt_table_body {
+#nwvyalzyaq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1951,7 +1952,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-bottom-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_footnotes {
+#nwvyalzyaq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1965,7 +1966,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-right-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_footnote {
+#nwvyalzyaq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1974,7 +1975,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   padding-right: 5px;
 }
 
-#ihzzbheurl .gt_sourcenotes {
+#nwvyalzyaq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1988,7 +1989,7 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   border-right-color: #D3D3D3;
 }
 
-#ihzzbheurl .gt_sourcenote {
+#nwvyalzyaq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1996,72 +1997,72 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
   padding-right: 5px;
 }
 
-#ihzzbheurl .gt_left {
+#nwvyalzyaq .gt_left {
   text-align: left;
 }
 
-#ihzzbheurl .gt_center {
+#nwvyalzyaq .gt_center {
   text-align: center;
 }
 
-#ihzzbheurl .gt_right {
+#nwvyalzyaq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ihzzbheurl .gt_font_normal {
+#nwvyalzyaq .gt_font_normal {
   font-weight: normal;
 }
 
-#ihzzbheurl .gt_font_bold {
+#nwvyalzyaq .gt_font_bold {
   font-weight: bold;
 }
 
-#ihzzbheurl .gt_font_italic {
+#nwvyalzyaq .gt_font_italic {
   font-style: italic;
 }
 
-#ihzzbheurl .gt_super {
+#nwvyalzyaq .gt_super {
   font-size: 65%;
 }
 
-#ihzzbheurl .gt_footnote_marks {
+#nwvyalzyaq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ihzzbheurl .gt_asterisk {
+#nwvyalzyaq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ihzzbheurl .gt_indent_1 {
+#nwvyalzyaq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ihzzbheurl .gt_indent_2 {
+#nwvyalzyaq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ihzzbheurl .gt_indent_3 {
+#nwvyalzyaq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ihzzbheurl .gt_indent_4 {
+#nwvyalzyaq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ihzzbheurl .gt_indent_5 {
+#nwvyalzyaq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ihzzbheurl .katex-display {
+#nwvyalzyaq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ihzzbheurl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nwvyalzyaq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2123,31 +2124,31 @@ Table&nbsp;1.2: The applications on calcofi.io besides the Explorer, from the la
 <section id="student-contributions" class="level2" data-number="1.11">
 <h2 data-number="1.11" class="anchored" data-anchor-id="student-contributions"><span class="header-section-number">1.11</span> Student contributions</h2>
 <p>Student teams at UCSB, UCLA and UCSD have built portals, dashboards and stories on the database; their repositories are archived and their sites keep serving.</p>
-<div class="cell">
-<div id="tbl-students" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;cards_df |>&quot;,&quot;  dplyr::filter(section == &quot;students&quot;) |>&quot;,&quot;  dplyr::arrange(dplyr::desc(added), title) |>&quot;,&quot;  dplyr::mutate(description = ifelse(is.na(credits), description, paste0(description, &quot; — &quot;, credits))) |>&quot;,&quot;  apps_tbl()&quot;]">
+<div id="tbl-students" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;cards_df |>&quot;,&quot;  dplyr::filter(section == &quot;students&quot;) |>&quot;,&quot;  dplyr::arrange(dplyr::desc(added), title) |>&quot;,&quot;  dplyr::mutate(description = ifelse(is.na(credits), description, paste0(description, &quot; — &quot;, credits))) |>&quot;,&quot;  apps_tbl()&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-students-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
 </figcaption>
 <div aria-describedby="tbl-students-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="itxlxeurbs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#itxlxeurbs table {
+<div id="jeubqhpubo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jeubqhpubo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#itxlxeurbs thead, #itxlxeurbs tbody, #itxlxeurbs tfoot, #itxlxeurbs tr, #itxlxeurbs td, #itxlxeurbs th {
+#jeubqhpubo thead, #jeubqhpubo tbody, #jeubqhpubo tfoot, #jeubqhpubo tr, #jeubqhpubo td, #jeubqhpubo th {
   border-style: none;
 }
 
-#itxlxeurbs p {
+#jeubqhpubo p {
   margin: 0;
   padding: 0;
 }
 
-#itxlxeurbs .gt_table {
+#jeubqhpubo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2173,12 +2174,12 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-left-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_caption {
+#jeubqhpubo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#itxlxeurbs .gt_title {
+#jeubqhpubo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2190,7 +2191,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-bottom-width: 0;
 }
 
-#itxlxeurbs .gt_subtitle {
+#jeubqhpubo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2202,7 +2203,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-top-width: 0;
 }
 
-#itxlxeurbs .gt_heading {
+#jeubqhpubo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2214,13 +2215,13 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-right-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_bottom_border {
+#jeubqhpubo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_col_headings {
+#jeubqhpubo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2235,7 +2236,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-right-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_col_heading {
+#jeubqhpubo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2255,7 +2256,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   overflow-x: hidden;
 }
 
-#itxlxeurbs .gt_column_spanner_outer {
+#jeubqhpubo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2267,15 +2268,15 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   padding-right: 4px;
 }
 
-#itxlxeurbs .gt_column_spanner_outer:first-child {
+#jeubqhpubo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#itxlxeurbs .gt_column_spanner_outer:last-child {
+#jeubqhpubo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#itxlxeurbs .gt_column_spanner {
+#jeubqhpubo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2287,11 +2288,11 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   width: 100%;
 }
 
-#itxlxeurbs .gt_spanner_row {
+#jeubqhpubo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#itxlxeurbs .gt_group_heading {
+#jeubqhpubo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2317,7 +2318,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   text-align: left;
 }
 
-#itxlxeurbs .gt_empty_group_heading {
+#jeubqhpubo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2332,15 +2333,15 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   vertical-align: middle;
 }
 
-#itxlxeurbs .gt_from_md > :first-child {
+#jeubqhpubo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#itxlxeurbs .gt_from_md > :last-child {
+#jeubqhpubo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#itxlxeurbs .gt_row {
+#jeubqhpubo .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -2359,7 +2360,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   overflow-x: hidden;
 }
 
-#itxlxeurbs .gt_stub {
+#jeubqhpubo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2372,7 +2373,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   padding-right: 5px;
 }
 
-#itxlxeurbs .gt_stub_row_group {
+#jeubqhpubo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2386,15 +2387,15 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   vertical-align: top;
 }
 
-#itxlxeurbs .gt_row_group_first td {
+#jeubqhpubo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#itxlxeurbs .gt_row_group_first th {
+#jeubqhpubo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#itxlxeurbs .gt_summary_row {
+#jeubqhpubo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2404,16 +2405,16 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   padding-right: 5px;
 }
 
-#itxlxeurbs .gt_first_summary_row {
+#jeubqhpubo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_first_summary_row.thick {
+#jeubqhpubo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#itxlxeurbs .gt_last_summary_row {
+#jeubqhpubo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2423,7 +2424,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-bottom-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_grand_summary_row {
+#jeubqhpubo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2433,7 +2434,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   padding-right: 5px;
 }
 
-#itxlxeurbs .gt_first_grand_summary_row {
+#jeubqhpubo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2443,7 +2444,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-top-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_last_grand_summary_row_top {
+#jeubqhpubo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2453,11 +2454,11 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-bottom-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_striped {
+#jeubqhpubo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#itxlxeurbs .gt_table_body {
+#jeubqhpubo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2466,7 +2467,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-bottom-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_footnotes {
+#jeubqhpubo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2480,7 +2481,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-right-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_footnote {
+#jeubqhpubo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2489,7 +2490,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   padding-right: 5px;
 }
 
-#itxlxeurbs .gt_sourcenotes {
+#jeubqhpubo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2503,7 +2504,7 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   border-right-color: #D3D3D3;
 }
 
-#itxlxeurbs .gt_sourcenote {
+#jeubqhpubo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2511,72 +2512,72 @@ Table&nbsp;1.3: Student contributions, from the landing page’s product cards.
   padding-right: 5px;
 }
 
-#itxlxeurbs .gt_left {
+#jeubqhpubo .gt_left {
   text-align: left;
 }
 
-#itxlxeurbs .gt_center {
+#jeubqhpubo .gt_center {
   text-align: center;
 }
 
-#itxlxeurbs .gt_right {
+#jeubqhpubo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#itxlxeurbs .gt_font_normal {
+#jeubqhpubo .gt_font_normal {
   font-weight: normal;
 }
 
-#itxlxeurbs .gt_font_bold {
+#jeubqhpubo .gt_font_bold {
   font-weight: bold;
 }
 
-#itxlxeurbs .gt_font_italic {
+#jeubqhpubo .gt_font_italic {
   font-style: italic;
 }
 
-#itxlxeurbs .gt_super {
+#jeubqhpubo .gt_super {
   font-size: 65%;
 }
 
-#itxlxeurbs .gt_footnote_marks {
+#jeubqhpubo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#itxlxeurbs .gt_asterisk {
+#jeubqhpubo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#itxlxeurbs .gt_indent_1 {
+#jeubqhpubo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#itxlxeurbs .gt_indent_2 {
+#jeubqhpubo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#itxlxeurbs .gt_indent_3 {
+#jeubqhpubo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#itxlxeurbs .gt_indent_4 {
+#jeubqhpubo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#itxlxeurbs .gt_indent_5 {
+#jeubqhpubo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#itxlxeurbs .katex-display {
+#jeubqhpubo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#itxlxeurbs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jeubqhpubo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

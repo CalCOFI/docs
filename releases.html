@@ -702,7 +702,7 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 <p>The integrated database is published as <strong>frozen releases</strong>: an immutable, versioned copy of every table, with a catalog that says exactly which bytes it holds and a DOI that names it. Nothing a consumer reads is ever edited in place. This chapter says what a release is, what ships with it, which versions are kept, and what is checked before one is cut.</p>
 <section id="a-release-in-one-line" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="a-release-in-one-line"><span class="header-section-number">7.1</span> A release in one line</h2>
-<p>The promoted release is <strong>v2026.12.22</strong>, cut 2026-12-22: 30 tables, 396,428,876 rows, 3.01 GB of parquet, DOI <a href="https://doi.org/"></a>. A version is a date (<code>vYYYY.MM.DD</code>), and a release is cut whenever the data or the schema change enough to matter — every few weeks, in practice. <code>latest.txt</code> on the bucket names the promoted one, and it is promoted only after the consumer-contract suite, the check of every published object against the catalog, and the client packages’ README examples (<code>calcofi4r</code>, <code>calcofi4py</code>) have passed against the frozen files.</p>
+<p>The promoted release is <strong>v2026.12.22</strong>, cut 2026-12-22: 30 tables, 396,428,876 rows, 3.01 GB of parquet, DOI <a href="https://doi.org/10.5281/zenodo.25546765">10.5281/zenodo.25546765</a>. A version is a date (<code>vYYYY.MM.DD</code>), and a release is cut whenever the data or the schema change enough to matter — every few weeks, in practice. <code>latest.txt</code> on the bucket names the promoted one, and it is promoted only after the consumer-contract suite, the check of every published object against the catalog, and the client packages’ README examples (<code>calcofi4r</code>, <code>calcofi4py</code>) have passed against the frozen files.</p>
 </section>
 <section id="what-ships" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="what-ships"><span class="header-section-number">7.2</span> What ships</h2>
@@ -713,31 +713,31 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 <li><strong>the sidecars</strong>: <code>metadata.json</code> (every table and column, with units and descriptions), <code>relationships.json</code> (every key, <a href="./keys.html">Keys and integrity</a>), <code>integrity.json</code> (the keys measured), <code>datasets.json</code> (one record per dataset — the record every portal reads), <code>eml/</code> (one EML document per dataset), <code>coverage.json</code> and <code>coverage_stations.json</code> (what the Explorer paints first), <code>grid.geojson</code>, <code>spatial.geojson</code>, <code>spatial_layers.json</code>, a static <code>stac/</code> catalog, <code>erd.mmd</code>, <code>test_results.json</code>, and <code>RELEASE_NOTES.md</code>.</li>
 </ul>
 <p><a href="#tbl-objects" class="quarto-xref">Table&nbsp;<span>7.1</span></a> is that catalog rendered: every table of the promoted release, how many objects carry it, and the version its bytes last changed in.</p>
-<div class="cell">
-<div id="tbl-objects" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;tabs |>&quot;,&quot;  dplyr::mutate(tier = dplyr::case_when(deprecated ~ &quot;deprecated&quot;, supplemental ~ &quot;supplemental&quot;, TRUE ~ &quot;core&quot;)) |>&quot;,&quot;  dplyr::arrange(tier, table) |>&quot;,&quot;  dplyr::select(table, tier, rows, objects, `partitioned by` = partition_by, bytes, `last changed` = since) |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = c(rows, objects)) |>&quot;,&quot;  fmt_bytes(columns = bytes, standard = &quot;decimal&quot;, decimals = 1) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = c(table, `partitioned by`))) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;]">
+<div id="tbl-objects" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;tabs |>&quot;,&quot;  dplyr::mutate(tier = dplyr::case_when(deprecated ~ &quot;deprecated&quot;, supplemental ~ &quot;supplemental&quot;, TRUE ~ &quot;core&quot;)) |>&quot;,&quot;  dplyr::arrange(tier, table) |>&quot;,&quot;  dplyr::select(table, tier, rows, objects, `partitioned by` = partition_by, bytes, `last changed` = since) |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = c(rows, objects)) |>&quot;,&quot;  fmt_bytes(columns = bytes, standard = &quot;decimal&quot;, decimals = 1) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = c(table, `partitioned by`))) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — objects, partitioning, size, and the release whose bytes each table last changed in.
 </figcaption>
 <div aria-describedby="tbl-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="wxsmhsjelp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wxsmhsjelp table {
+<div id="muuxthbndy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#muuxthbndy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wxsmhsjelp thead, #wxsmhsjelp tbody, #wxsmhsjelp tfoot, #wxsmhsjelp tr, #wxsmhsjelp td, #wxsmhsjelp th {
+#muuxthbndy thead, #muuxthbndy tbody, #muuxthbndy tfoot, #muuxthbndy tr, #muuxthbndy td, #muuxthbndy th {
   border-style: none;
 }
 
-#wxsmhsjelp p {
+#muuxthbndy p {
   margin: 0;
   padding: 0;
 }
 
-#wxsmhsjelp .gt_table {
+#muuxthbndy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -763,12 +763,12 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-left-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_caption {
+#muuxthbndy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wxsmhsjelp .gt_title {
+#muuxthbndy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -780,7 +780,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-bottom-width: 0;
 }
 
-#wxsmhsjelp .gt_subtitle {
+#muuxthbndy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -792,7 +792,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-top-width: 0;
 }
 
-#wxsmhsjelp .gt_heading {
+#muuxthbndy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -804,13 +804,13 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-right-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_bottom_border {
+#muuxthbndy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_col_headings {
+#muuxthbndy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -825,7 +825,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-right-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_col_heading {
+#muuxthbndy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -845,7 +845,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   overflow-x: hidden;
 }
 
-#wxsmhsjelp .gt_column_spanner_outer {
+#muuxthbndy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -857,15 +857,15 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   padding-right: 4px;
 }
 
-#wxsmhsjelp .gt_column_spanner_outer:first-child {
+#muuxthbndy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wxsmhsjelp .gt_column_spanner_outer:last-child {
+#muuxthbndy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wxsmhsjelp .gt_column_spanner {
+#muuxthbndy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -877,11 +877,11 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   width: 100%;
 }
 
-#wxsmhsjelp .gt_spanner_row {
+#muuxthbndy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wxsmhsjelp .gt_group_heading {
+#muuxthbndy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -907,7 +907,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   text-align: left;
 }
 
-#wxsmhsjelp .gt_empty_group_heading {
+#muuxthbndy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -922,15 +922,15 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   vertical-align: middle;
 }
 
-#wxsmhsjelp .gt_from_md > :first-child {
+#muuxthbndy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wxsmhsjelp .gt_from_md > :last-child {
+#muuxthbndy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wxsmhsjelp .gt_row {
+#muuxthbndy .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -949,7 +949,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   overflow-x: hidden;
 }
 
-#wxsmhsjelp .gt_stub {
+#muuxthbndy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -962,7 +962,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#wxsmhsjelp .gt_stub_row_group {
+#muuxthbndy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -976,15 +976,15 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   vertical-align: top;
 }
 
-#wxsmhsjelp .gt_row_group_first td {
+#muuxthbndy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wxsmhsjelp .gt_row_group_first th {
+#muuxthbndy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wxsmhsjelp .gt_summary_row {
+#muuxthbndy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -994,16 +994,16 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#wxsmhsjelp .gt_first_summary_row {
+#muuxthbndy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_first_summary_row.thick {
+#muuxthbndy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wxsmhsjelp .gt_last_summary_row {
+#muuxthbndy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1013,7 +1013,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-bottom-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_grand_summary_row {
+#muuxthbndy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1023,7 +1023,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#wxsmhsjelp .gt_first_grand_summary_row {
+#muuxthbndy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1033,7 +1033,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-top-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_last_grand_summary_row_top {
+#muuxthbndy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1043,11 +1043,11 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-bottom-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_striped {
+#muuxthbndy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wxsmhsjelp .gt_table_body {
+#muuxthbndy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1056,7 +1056,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-bottom-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_footnotes {
+#muuxthbndy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1070,7 +1070,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-right-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_footnote {
+#muuxthbndy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1079,7 +1079,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#wxsmhsjelp .gt_sourcenotes {
+#muuxthbndy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1093,7 +1093,7 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   border-right-color: #D3D3D3;
 }
 
-#wxsmhsjelp .gt_sourcenote {
+#muuxthbndy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1101,72 +1101,72 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
   padding-right: 5px;
 }
 
-#wxsmhsjelp .gt_left {
+#muuxthbndy .gt_left {
   text-align: left;
 }
 
-#wxsmhsjelp .gt_center {
+#muuxthbndy .gt_center {
   text-align: center;
 }
 
-#wxsmhsjelp .gt_right {
+#muuxthbndy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wxsmhsjelp .gt_font_normal {
+#muuxthbndy .gt_font_normal {
   font-weight: normal;
 }
 
-#wxsmhsjelp .gt_font_bold {
+#muuxthbndy .gt_font_bold {
   font-weight: bold;
 }
 
-#wxsmhsjelp .gt_font_italic {
+#muuxthbndy .gt_font_italic {
   font-style: italic;
 }
 
-#wxsmhsjelp .gt_super {
+#muuxthbndy .gt_super {
   font-size: 65%;
 }
 
-#wxsmhsjelp .gt_footnote_marks {
+#muuxthbndy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wxsmhsjelp .gt_asterisk {
+#muuxthbndy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wxsmhsjelp .gt_indent_1 {
+#muuxthbndy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wxsmhsjelp .gt_indent_2 {
+#muuxthbndy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wxsmhsjelp .gt_indent_3 {
+#muuxthbndy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wxsmhsjelp .gt_indent_4 {
+#muuxthbndy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wxsmhsjelp .gt_indent_5 {
+#muuxthbndy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wxsmhsjelp .katex-display {
+#muuxthbndy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wxsmhsjelp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#muuxthbndy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1467,31 +1467,31 @@ Table&nbsp;7.1: The tables of v2026.12.22 as the catalog describes them — obje
 <section id="versions-and-which-are-kept" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="versions-and-which-are-kept"><span class="header-section-number">7.3</span> Versions, and which are kept</h2>
 <p>Every version keeps its sidecars forever, so any release can still be browsed. Its parquet copy is kept for the promoted version, the one before it, and the <strong>consolidated</strong> milestones — versions a paper, a docs example or an app pins; the rest is thinned, and a thinned version’s <code>retired</code> marker names the consolidated one to read instead (<code>metadata/release_policy.yml</code> in <code>CalCOFI/workflows</code> decides; <code>scripts/thin_releases.R</code> applies it). The content-addressed store means a kept object is stored once however many versions share it. <a href="#tbl-versions" class="quarto-xref">Table&nbsp;<span>7.2</span></a> is every version, newest first, with what is kept of each.</p>
-<div class="cell">
-<div id="tbl-versions" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;# `retired` is a nested data frame column when any version carries it (jsonlite simplifies it)&quot;,&quot;ret_to <- if (!is.null(versions$retired)) versions$retired$to else rep(NA_character_, nrow(versions))&quot;,&quot;vv <- tibble::tibble(&quot;,&quot;  version = versions$version, date = versions$release_date, tables = versions$tables,&quot;,&quot;  rows = versions$total_rows, `size (MB)` = versions$size_mb,&quot;,&quot;  DOI = if (!is.null(versions$doi)) versions$doi else NA_character_,&quot;,&quot;  kept = dplyr::case_when(&quot;,&quot;    dplyr::coalesce(versions$consolidated, FALSE) ~ &quot;consolidated&quot;,&quot;,&quot;    !is.na(ret_to) ~ paste0(&quot;retired → &quot;, ret_to),&quot;,&quot;    TRUE ~ &quot;current&quot;)) |>&quot;,&quot;  dplyr::arrange(dplyr::desc(version))&quot;,&quot;consolidated_str <- paste0(&quot;`&quot;, unlist(policy$consolidated), &quot;`&quot;, collapse = &quot;, &quot;)&quot;,&quot;vv |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = c(tables, rows)) |>&quot;,&quot;  fmt_number(columns = `size (MB)`, decimals = 0) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;]">
+<div id="tbl-versions" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;# `retired` is a nested data frame column when any version carries it (jsonlite simplifies it)&quot;,&quot;ret_to <- if (!is.null(versions$retired)) versions$retired$to else rep(NA_character_, nrow(versions))&quot;,&quot;vv <- tibble::tibble(&quot;,&quot;  version = versions$version, date = versions$release_date, tables = versions$tables,&quot;,&quot;  rows = versions$total_rows, `size (MB)` = versions$size_mb,&quot;,&quot;  DOI = if (!is.null(versions$doi)) versions$doi else NA_character_,&quot;,&quot;  kept = dplyr::case_when(&quot;,&quot;    dplyr::coalesce(versions$consolidated, FALSE) ~ &quot;consolidated&quot;,&quot;,&quot;    !is.na(ret_to) ~ paste0(&quot;retired → &quot;, ret_to),&quot;,&quot;    TRUE ~ &quot;current&quot;)) |>&quot;,&quot;  dplyr::arrange(dplyr::desc(version))&quot;,&quot;consolidated_str <- paste0(&quot;`&quot;, unlist(policy$consolidated), &quot;`&quot;, collapse = &quot;, &quot;)&quot;,&quot;vv |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = c(tables, rows)) |>&quot;,&quot;  fmt_number(columns = `size (MB)`, decimals = 0) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
 </figcaption>
 <div aria-describedby="tbl-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="vfanxhfzyr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vfanxhfzyr table {
+<div id="izvpabenla" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#izvpabenla table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vfanxhfzyr thead, #vfanxhfzyr tbody, #vfanxhfzyr tfoot, #vfanxhfzyr tr, #vfanxhfzyr td, #vfanxhfzyr th {
+#izvpabenla thead, #izvpabenla tbody, #izvpabenla tfoot, #izvpabenla tr, #izvpabenla td, #izvpabenla th {
   border-style: none;
 }
 
-#vfanxhfzyr p {
+#izvpabenla p {
   margin: 0;
   padding: 0;
 }
 
-#vfanxhfzyr .gt_table {
+#izvpabenla .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1517,12 +1517,12 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-left-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_caption {
+#izvpabenla .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vfanxhfzyr .gt_title {
+#izvpabenla .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1534,7 +1534,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-bottom-width: 0;
 }
 
-#vfanxhfzyr .gt_subtitle {
+#izvpabenla .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1546,7 +1546,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-top-width: 0;
 }
 
-#vfanxhfzyr .gt_heading {
+#izvpabenla .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1558,13 +1558,13 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-right-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_bottom_border {
+#izvpabenla .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_col_headings {
+#izvpabenla .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1579,7 +1579,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-right-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_col_heading {
+#izvpabenla .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1599,7 +1599,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   overflow-x: hidden;
 }
 
-#vfanxhfzyr .gt_column_spanner_outer {
+#izvpabenla .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1611,15 +1611,15 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 4px;
 }
 
-#vfanxhfzyr .gt_column_spanner_outer:first-child {
+#izvpabenla .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vfanxhfzyr .gt_column_spanner_outer:last-child {
+#izvpabenla .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vfanxhfzyr .gt_column_spanner {
+#izvpabenla .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1631,11 +1631,11 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   width: 100%;
 }
 
-#vfanxhfzyr .gt_spanner_row {
+#izvpabenla .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vfanxhfzyr .gt_group_heading {
+#izvpabenla .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1661,7 +1661,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   text-align: left;
 }
 
-#vfanxhfzyr .gt_empty_group_heading {
+#izvpabenla .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1676,15 +1676,15 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   vertical-align: middle;
 }
 
-#vfanxhfzyr .gt_from_md > :first-child {
+#izvpabenla .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vfanxhfzyr .gt_from_md > :last-child {
+#izvpabenla .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vfanxhfzyr .gt_row {
+#izvpabenla .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -1703,7 +1703,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   overflow-x: hidden;
 }
 
-#vfanxhfzyr .gt_stub {
+#izvpabenla .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1716,7 +1716,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#vfanxhfzyr .gt_stub_row_group {
+#izvpabenla .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1730,15 +1730,15 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   vertical-align: top;
 }
 
-#vfanxhfzyr .gt_row_group_first td {
+#izvpabenla .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vfanxhfzyr .gt_row_group_first th {
+#izvpabenla .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vfanxhfzyr .gt_summary_row {
+#izvpabenla .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1748,16 +1748,16 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#vfanxhfzyr .gt_first_summary_row {
+#izvpabenla .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_first_summary_row.thick {
+#izvpabenla .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vfanxhfzyr .gt_last_summary_row {
+#izvpabenla .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1767,7 +1767,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-bottom-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_grand_summary_row {
+#izvpabenla .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1777,7 +1777,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#vfanxhfzyr .gt_first_grand_summary_row {
+#izvpabenla .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1787,7 +1787,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-top-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_last_grand_summary_row_top {
+#izvpabenla .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1797,11 +1797,11 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-bottom-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_striped {
+#izvpabenla .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vfanxhfzyr .gt_table_body {
+#izvpabenla .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1810,7 +1810,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-bottom-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_footnotes {
+#izvpabenla .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1824,7 +1824,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-right-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_footnote {
+#izvpabenla .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1833,7 +1833,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#vfanxhfzyr .gt_sourcenotes {
+#izvpabenla .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1847,7 +1847,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   border-right-color: #D3D3D3;
 }
 
-#vfanxhfzyr .gt_sourcenote {
+#izvpabenla .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1855,72 +1855,72 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
   padding-right: 5px;
 }
 
-#vfanxhfzyr .gt_left {
+#izvpabenla .gt_left {
   text-align: left;
 }
 
-#vfanxhfzyr .gt_center {
+#izvpabenla .gt_center {
   text-align: center;
 }
 
-#vfanxhfzyr .gt_right {
+#izvpabenla .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vfanxhfzyr .gt_font_normal {
+#izvpabenla .gt_font_normal {
   font-weight: normal;
 }
 
-#vfanxhfzyr .gt_font_bold {
+#izvpabenla .gt_font_bold {
   font-weight: bold;
 }
 
-#vfanxhfzyr .gt_font_italic {
+#izvpabenla .gt_font_italic {
   font-style: italic;
 }
 
-#vfanxhfzyr .gt_super {
+#izvpabenla .gt_super {
   font-size: 65%;
 }
 
-#vfanxhfzyr .gt_footnote_marks {
+#izvpabenla .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vfanxhfzyr .gt_asterisk {
+#izvpabenla .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vfanxhfzyr .gt_indent_1 {
+#izvpabenla .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vfanxhfzyr .gt_indent_2 {
+#izvpabenla .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vfanxhfzyr .gt_indent_3 {
+#izvpabenla .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vfanxhfzyr .gt_indent_4 {
+#izvpabenla .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vfanxhfzyr .gt_indent_5 {
+#izvpabenla .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vfanxhfzyr .katex-display {
+#izvpabenla .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vfanxhfzyr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#izvpabenla div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1953,8 +1953,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
 <td class="gt_row gt_right" headers="tables">30</td>
 <td class="gt_row gt_right" headers="rows">396,428,876</td>
 <td class="gt_row gt_right" headers="size-(MB)">2,868</td>
-<td class="gt_row gt_left" headers="DOI"><br>
-</td>
+<td class="gt_row gt_left" headers="DOI">10.5281/zenodo.25546765</td>
 <td class="gt_row gt_left" headers="kept">current</td>
 </tr>
 <tr class="even">
@@ -2483,7 +2482,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
 <h2 data-number="7.4" class="anchored" data-anchor-id="two-dois"><span class="header-section-number">7.4</span> Two DOIs</h2>
 <p>Each release is tagged on GitHub, and Zenodo mints a <strong>version DOI</strong> for it; one <strong>concept DOI</strong> always resolves to the newest. Cite the version DOI in a paper — it names exactly the bytes you used — and the concept DOI where a living pointer is wanted. Both are in <code>catalog.json</code>, in the release notes’ <em>How to cite</em>, and on <a href="./cite.html">Cite this data</a>:</p>
 <ul>
-<li>this release: <a href="https://doi.org/" class="uri">https://doi.org/</a></li>
+<li>this release: <a href="https://doi.org/10.5281/zenodo.25546765" class="uri">https://doi.org/10.5281/zenodo.25546765</a></li>
 <li>every release: <a href="https://doi.org/10.5281/zenodo.22281994" class="uri">https://doi.org/10.5281/zenodo.22281994</a></li>
 </ul>
 </section>
@@ -2491,6 +2490,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
 <h2 data-number="7.5" class="anchored" data-anchor-id="the-changelog"><span class="header-section-number">7.5</span> The changelog</h2>
 <p><code>RELEASES.md</code> is the database’s NEWS file: one section per release, newest first, saying what changed and why, with a <strong>Consumers:</strong> line wherever a change could break a reader, and an <code># Unreleased</code> section collecting changes until the next cut. Each version’s <code>RELEASE_NOTES.md</code> is its section plus a generated appendix (tables and rows, datasets, the consumer-contract result, package versions). A release with no section for itself is refused before the freeze — the notes are written by the change that made them necessary, never reconstructed afterwards.</p>
 <p>The rendered changelog is <a href="https://storage.calcofi.io/calcofi-db/ducklake/releases/RELEASES.html">RELEASES.html</a>, with the raw markdown at <a href="https://storage.googleapis.com/calcofi-db/ducklake/releases/RELEASES.md">RELEASES.md</a> as a secondary link. <code>test_release.qmd</code> renders the page as part of every release, right after promotion, and stops if the page has no section for the new version. Every version heading is anchored <code>#v{version}</code>. The first <code>##</code> heading of a version’s section becomes that release’s headline on calcofi.io/news and in the Atom feed — so it is written as the story of the release.</p>
+<div class="cell" data-original.code="[&quot;heads <- rel_md[grepl(&quot;^# &quot;, rel_md)]&quot;,&quot;heads <- heads[!grepl(&quot;release notes$&quot;, heads, ignore.case = TRUE)]&quot;,&quot;# the working section is not a release: it is usually empty, and the published page omits it then&quot;,&quot;heads <- heads[!grepl(&quot;^# Unreleased\\s*$&quot;, heads)]&quot;,&quot;cat(&quot;The most recent sections of the [rendered changelog](https://storage.calcofi.io/calcofi-db/ducklake/releases/RELEASES.html) (raw markdown at [`RELEASES.md`](https://storage.googleapis.com/calcofi-db/ducklake/releases/RELEASES.md)):\n\n&quot;)&quot;,&quot;for (h in head(heads, 6)) cat(&quot;- &quot;, sub(&quot;^# &quot;, &quot;&quot;, h), &quot;\n&quot;, sep = &quot;&quot;)&quot;]">
 <p>The most recent sections of the <a href="https://storage.calcofi.io/calcofi-db/ducklake/releases/RELEASES.html">rendered changelog</a> (raw markdown at <a href="https://storage.googleapis.com/calcofi-db/ducklake/releases/RELEASES.md"><code>RELEASES.md</code></a>):</p>
 <ul>
 <li>v2026.12.22</li>
@@ -2500,6 +2500,7 @@ Table&nbsp;7.2: Every release, newest first, from <code>versions.json</code>.
 <li>v2026.11.26</li>
 <li>v2026.11.25</li>
 </ul>
+</div>
 </section>
 <section id="sec-release-gates" class="level2" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="sec-release-gates"><span class="header-section-number">7.6</span> What a release checks before it ships</h2>
@@ -2643,7 +2644,9 @@ Table&nbsp;7.4: The gates that report and ratchet rather than stop the release.
 </figure>
 </div>
 <p>A failure in <a href="#tbl-gates" class="quarto-xref">Table&nbsp;<span>7.3</span></a> stops the release; a number in <a href="#tbl-ratchets" class="quarto-xref">Table&nbsp;<span>7.4</span></a> that went up since the last release stops it too, and one that went down becomes the new ceiling.</p>
+<div class="cell" data-original.code="[&quot;if (!is.null(tests)) cat(sprintf(&quot;,&quot;  &quot;For %s the consumer-contract suite ran %d queries: **%d passed**, %d failed, %d skipped (`test_results.json`).\n&quot;,&quot;,&quot;  tests$release_version, tests$n_pass + tests$n_fail + tests$n_skip, tests$n_pass, tests$n_fail, tests$n_skip))&quot;]">
 <p>For v2026.12.22 the consumer-contract suite ran 213 queries: <strong>209 passed</strong>, 0 failed, 4 skipped (<code>test_results.json</code>).</p>
+</div>
 <p>A release that passes is uploaded, tested once more from the bucket by <code>test_release.qmd</code>, and only then promoted; the read-only consumers are refreshed afterwards by <code>scripts/deploy_consumers.sh</code> — the Explorer, ERDDAP and the Shiny apps on the CalCOFI server, and the ones hosted on GitHub Actions, which the script dispatches: <code>db-viz-station</code>, <code>ctd-transects</code>, <strong>the landing site</strong> (<a href="https://calcofi.io">calcofi.io</a>, whose dataset, measurement and species sections are drawn from the promoted release’s <code>datasets.json</code>, <code>measurements.json</code> and <code>taxa.json</code>, and which the script then polls until each shows the promoted version), the <code>calcofi4r</code> and <code>calcofi4py</code> workflows that re-run their examples against it, and <strong>this book</strong>, whose pre-render snapshots the promoted release’s <code>catalog.json</code>, <code>integrity.json</code> and sidecars and so describes the previous version until it re-renders (<a href="./architecture.html">Architecture</a>). In the same <code>targets</code> run the four publishers follow <code>test_release</code>, rebuilding only the datasets that changed, and <code>publish_status.qmd</code> lists what each portal is due (<a href="./portals.html#publish-after-release">Portals</a>). A release is built once: it is uploaded to its own version folder, which nothing reads until <code>latest.txt</code> names it, and tested there. The files all releases share (the STAC catalog, <code>versions.json</code> and <code>RELEASES.md</code>) are published only after the promotion, so a build that fails its tests changes nothing a reader sees. A <strong>staging</strong> run exercises the whole path under a separate prefix without touching the promoted release or the shared object store; it is used when the release code itself has changed.</p>
 
 

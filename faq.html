@@ -722,7 +722,7 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 </section>
 <section id="faq-official" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="faq-official">Is this the official copy, and how current is it?</h2>
-<p>Each dataset’s official version comes from its original source: every dataset page names the provider and links the original (“Original at …”). CalCOFI.io holds a copy of them all in <em>integrated database releases</em>. The current release is <strong>v2026.12.22</strong>, published 22 December 2026 (DOI <a href="https://doi.org/"></a>); a new one comes out whenever the data change enough to matter, 22 times in the last 90 days. If you know a provider has newer data than a dataset page shows, tell us with the feedback button. Every release is listed in <a href="./releases.html">Releases</a>.</p>
+<p>Each dataset’s official version comes from its original source: every dataset page names the provider and links the original (“Original at …”). CalCOFI.io holds a copy of them all in <em>integrated database releases</em>. The current release is <strong>v2026.12.22</strong>, published 22 December 2026 (DOI <a href="https://doi.org/10.5281/zenodo.25546765">10.5281/zenodo.25546765</a>); a new one comes out whenever the data change enough to matter, 22 times in the last 90 days. If you know a provider has newer data than a dataset page shows, tell us with the feedback button. Every release is listed in <a href="./releases.html">Releases</a>.</p>
 </section>
 <section id="faq-feedback" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="faq-feedback">How do I provide feedback on CalCOFI.io and its associated pages?</h2>
@@ -732,7 +732,7 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 <h2 class="unnumbered anchored" data-anchor-id="faq-cite">How do I cite the CalCOFI data?</h2>
 <p>Cite two things: each dataset you used (the people who collected it) and the integrated database release you got it from (the work that put them together). Both citations are on every dataset page under <em>Cite</em>, in every download (the <code>CITATION</code> file in the zip), and behind <em>How to cite</em> in the Explorer. The current release’s citation is:</p>
 <blockquote class="blockquote">
-<p>CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.22 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://calcofi.io/db-schema/?v=v2026.12.22</p>
+<p>CalCOFI (2026). CalCOFI Integrated Database, release v2026.12.22 [Data set]. Scripps Institution of Oceanography, NOAA Fisheries, and California Department of Fish and Wildlife. https://doi.org/10.5281/zenodo.25546765</p>
 </blockquote>
 <p><a href="./cite.html">Cite this data</a> has every dataset’s citation and how to cite from R or Python.</p>
 </section>
@@ -740,12 +740,14 @@ try{localStorage.setItem("quarto-color-scheme",t==="dark"?"alternate":"default")
 <h2 class="unnumbered anchored" data-anchor-id="faq-licence">What am I allowed to do with the data?</h2>
 <p>Each dataset has its own licence (its terms for reuse), and they aren’t all the same. You’ll find it on the dataset’s page and in its download.</p>
 <p>In integrated database release v2026.12.22:</p>
+<div class="cell" data-original.code="[&quot;lic_rows <- list(&quot;,&quot;  c(n_by,  &quot;CC BY 4.0&quot;,                &quot;reuse freely, with credit.&quot;),&quot;,&quot;  c(n_cc0, &quot;CC0, public domain&quot;,       &quot;reuse freely.&quot;),&quot;,&quot;  c(n_cus, &quot;Provider's own terms&quot;,     &quot;see the dataset page.&quot;),&quot;,&quot;  c(n_oth, &quot;Another stated licence&quot;,   &quot;see the dataset page.&quot;),&quot;,&quot;  c(n_non, &quot;No licence yet&quot;,           &quot;ask data@calcofi.io before sharing the data.&quot;))&quot;,&quot;for (r in lic_rows) {&quot;,&quot;  n <- as.integer(r[1])&quot;,&quot;  if (n > 0) cat(sprintf(&quot;- **%s (%s)**: %s\n&quot;, r[2], n_ds_of(n), r[3]))&quot;,&quot;}&quot;,&quot;cat(&quot;\n&quot;)&quot;]">
 <ul>
 <li><strong>CC BY 4.0 (12 datasets)</strong>: reuse freely, with credit.</li>
 <li><strong>CC0, public domain (3 datasets)</strong>: reuse freely.</li>
 <li><strong>Provider’s own terms (5 datasets)</strong>: see the dataset page.</li>
 <li><strong>No licence yet (2 datasets)</strong>: ask data@calcofi.io before sharing the data.</li>
 </ul>
+</div>
 <p>The <em>Licence</em> filter on the <a href="https://calcofi.io/datasets/">list of datasets</a> shows which is which.</p>
 </section>
 <section id="faq-sign-up" class="level2 unnumbered">

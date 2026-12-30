@@ -725,31 +725,31 @@ Figure&nbsp;10.1: Everything a portal sees is generated from one record per data
 <section id="portal-capabilities" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="portal-capabilities"><span class="header-section-number">10.3</span> Portal capabilities</h2>
 <p>While some portals serve as data repositories, others provide advanced data access and visualization tools, and a few are meta-portals that index the others rather than holding data themselves. <a href="#tbl-portals" class="quarto-xref">Table&nbsp;<span>10.1</span></a> is generated from <a href="https://github.com/CalCOFI/workflows/blob/main/metadata/portal.csv"><code>CalCOFI/workflows</code>’ <code>metadata/portal.csv</code></a> — the same registry <code>datasets.json</code>’s <code>registrations[]</code> and this book both read — so a portal added there (CalOOS and the IOOS Catalog joined in 2026-09) shows up here without anyone hand-editing a table.</p>
-<div class="cell">
-<div id="tbl-portals" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;librarian::shelf(&quot;,&quot;  dplyr, glue, gt, here, purrr, readr, scales, tidyr)&quot;,&quot;&quot;,&quot;# the registry snapshot libs/pre-render.R writes from CalCOFI/workflows metadata/portal.csv&quot;,&quot;portals_csv <- here(&quot;data/registry/portal.csv&quot;)&quot;,&quot;&quot;,&quot;# capability columns are &quot;none&quot; | &quot;partial&quot; | &quot;full&quot;; harvests_from_us and kind are&quot;,&quot;# plain text (a mechanism id, or &quot;none&quot;), shown without the symbol treatment&quot;,&quot;cap_cols <- c(&quot;full_archive&quot;, &quot;versioning&quot;, &quot;doi_issued&quot;, &quot;query_by_xyt&quot;,&quot;,&quot;             &quot;query_by_taxa&quot;, &quot;multiple_formats&quot;, &quot;api_access&quot;)&quot;,&quot;cap_symbols <- c(&quot;none&quot; = &quot;✖&quot;, &quot;partial&quot; = &quot;▲&quot;, &quot;full&quot; = &quot;✔&quot;)&quot;,&quot;cap_colors  <- c(&quot;none&quot; = &quot;#FFCCCC&quot;, &quot;partial&quot; = &quot;#FFF2CC&quot;, &quot;full&quot; = &quot;#CCFFCC&quot;)&quot;,&quot;&quot;,&quot;# display label for each capability column, in the order they'll appear&quot;,&quot;cap_labels <- c(&quot;Full Archive&quot;, &quot;Versioning&quot;, &quot;DOI Issued&quot;, &quot;Query by xyt&quot;,&quot;,&quot;                &quot;Query by taxa&quot;, &quot;Multiple formats&quot;, &quot;API Access&quot;)&quot;,&quot;&quot;,&quot;portals_tbl <- read_csv(portals_csv, show_col_types = FALSE) |>&quot;,&quot;  mutate(Portal = glue::glue(&quot;[{name}]({url})&quot;)) |>&quot;,&quot;  select(Portal, kind, all_of(cap_cols), harvests_from_us)&quot;,&quot;names(portals_tbl) <- c(&quot;Portal&quot;, &quot;Kind&quot;, cap_labels, &quot;Harvests from us&quot;)&quot;,&quot;&quot;,&quot;portals_tbl |>&quot;,&quot;  gt(rowname_col = &quot;Portal&quot;) |>&quot;,&quot;  fmt_markdown(columns = &quot;Portal&quot;) |>&quot;,&quot;  data_color(&quot;,&quot;    columns = all_of(cap_labels),&quot;,&quot;    fn = scales::col_factor(palette = as.character(cap_colors), levels = names(cap_colors))) |>&quot;,&quot;  cols_align(align = &quot;center&quot;, columns = everything()) |>&quot;,&quot;  text_transform(&quot;,&quot;    locations = cells_body(columns = all_of(cap_labels)),&quot;,&quot;    fn = function(x) unname(cap_symbols[x])) |>&quot;,&quot;  tab_source_note(source_note = md(&quot;,&quot;    &quot;**Capability legend**: ✔ = full, ▲ = partial, ✖ = none. **Harvests from&quot;,&quot;    us** names the mechanism CalCOFI feeds that portal through (an ERDDAP WAF, a sitemap of&quot;,&quot;    JSON-LD, an IPT upload, …), or `none` for a discovery-only aggregator with no CalCOFI-fed&quot;,&quot;    channel yet.&quot;)) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(5))&quot;]">
+<div id="tbl-portals" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;librarian::shelf(&quot;,&quot;  dplyr, glue, gt, here, purrr, readr, scales, tidyr)&quot;,&quot;&quot;,&quot;# the registry snapshot libs/pre-render.R writes from CalCOFI/workflows metadata/portal.csv&quot;,&quot;portals_csv <- here(&quot;data/registry/portal.csv&quot;)&quot;,&quot;&quot;,&quot;# capability columns are &quot;none&quot; | &quot;partial&quot; | &quot;full&quot;; harvests_from_us and kind are&quot;,&quot;# plain text (a mechanism id, or &quot;none&quot;), shown without the symbol treatment&quot;,&quot;cap_cols <- c(&quot;full_archive&quot;, &quot;versioning&quot;, &quot;doi_issued&quot;, &quot;query_by_xyt&quot;,&quot;,&quot;             &quot;query_by_taxa&quot;, &quot;multiple_formats&quot;, &quot;api_access&quot;)&quot;,&quot;cap_symbols <- c(&quot;none&quot; = &quot;✖&quot;, &quot;partial&quot; = &quot;▲&quot;, &quot;full&quot; = &quot;✔&quot;)&quot;,&quot;cap_colors  <- c(&quot;none&quot; = &quot;#FFCCCC&quot;, &quot;partial&quot; = &quot;#FFF2CC&quot;, &quot;full&quot; = &quot;#CCFFCC&quot;)&quot;,&quot;&quot;,&quot;# display label for each capability column, in the order they'll appear&quot;,&quot;cap_labels <- c(&quot;Full Archive&quot;, &quot;Versioning&quot;, &quot;DOI Issued&quot;, &quot;Query by xyt&quot;,&quot;,&quot;                &quot;Query by taxa&quot;, &quot;Multiple formats&quot;, &quot;API Access&quot;)&quot;,&quot;&quot;,&quot;portals_tbl <- read_csv(portals_csv, show_col_types = FALSE) |>&quot;,&quot;  mutate(Portal = glue::glue(&quot;[{name}]({url})&quot;)) |>&quot;,&quot;  select(Portal, kind, all_of(cap_cols), harvests_from_us)&quot;,&quot;names(portals_tbl) <- c(&quot;Portal&quot;, &quot;Kind&quot;, cap_labels, &quot;Harvests from us&quot;)&quot;,&quot;&quot;,&quot;portals_tbl |>&quot;,&quot;  gt(rowname_col = &quot;Portal&quot;) |>&quot;,&quot;  fmt_markdown(columns = &quot;Portal&quot;) |>&quot;,&quot;  data_color(&quot;,&quot;    columns = all_of(cap_labels),&quot;,&quot;    fn = scales::col_factor(palette = as.character(cap_colors), levels = names(cap_colors))) |>&quot;,&quot;  cols_align(align = &quot;center&quot;, columns = everything()) |>&quot;,&quot;  text_transform(&quot;,&quot;    locations = cells_body(columns = all_of(cap_labels)),&quot;,&quot;    fn = function(x) unname(cap_symbols[x])) |>&quot;,&quot;  tab_source_note(source_note = md(&quot;,&quot;    &quot;**Capability legend**: ✔ = full, ▲ = partial, ✖ = none. **Harvests from&quot;,&quot;    us** names the mechanism CalCOFI feeds that portal through (an ERDDAP WAF, a sitemap of&quot;,&quot;    JSON-LD, an IPT upload, …), or `none` for a discovery-only aggregator with no CalCOFI-fed&quot;,&quot;    channel yet.&quot;)) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(5))&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-portals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (CalCOFI/workflows).
 </figcaption>
 <div aria-describedby="tbl-portals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="mkkljjbonz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mkkljjbonz table {
+<div id="fatppyzgns" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fatppyzgns table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mkkljjbonz thead, #mkkljjbonz tbody, #mkkljjbonz tfoot, #mkkljjbonz tr, #mkkljjbonz td, #mkkljjbonz th {
+#fatppyzgns thead, #fatppyzgns tbody, #fatppyzgns tfoot, #fatppyzgns tr, #fatppyzgns td, #fatppyzgns th {
   border-style: none;
 }
 
-#mkkljjbonz p {
+#fatppyzgns p {
   margin: 0;
   padding: 0;
 }
 
-#mkkljjbonz .gt_table {
+#fatppyzgns .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -775,12 +775,12 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-left-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_caption {
+#fatppyzgns .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mkkljjbonz .gt_title {
+#fatppyzgns .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -792,7 +792,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-bottom-width: 0;
 }
 
-#mkkljjbonz .gt_subtitle {
+#fatppyzgns .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -804,7 +804,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-top-width: 0;
 }
 
-#mkkljjbonz .gt_heading {
+#fatppyzgns .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -816,13 +816,13 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-right-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_bottom_border {
+#fatppyzgns .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_col_headings {
+#fatppyzgns .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -837,7 +837,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-right-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_col_heading {
+#fatppyzgns .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -857,7 +857,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   overflow-x: hidden;
 }
 
-#mkkljjbonz .gt_column_spanner_outer {
+#fatppyzgns .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -869,15 +869,15 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   padding-right: 4px;
 }
 
-#mkkljjbonz .gt_column_spanner_outer:first-child {
+#fatppyzgns .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mkkljjbonz .gt_column_spanner_outer:last-child {
+#fatppyzgns .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mkkljjbonz .gt_column_spanner {
+#fatppyzgns .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -889,11 +889,11 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   width: 100%;
 }
 
-#mkkljjbonz .gt_spanner_row {
+#fatppyzgns .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mkkljjbonz .gt_group_heading {
+#fatppyzgns .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -919,7 +919,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   text-align: left;
 }
 
-#mkkljjbonz .gt_empty_group_heading {
+#fatppyzgns .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -934,15 +934,15 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   vertical-align: middle;
 }
 
-#mkkljjbonz .gt_from_md > :first-child {
+#fatppyzgns .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mkkljjbonz .gt_from_md > :last-child {
+#fatppyzgns .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mkkljjbonz .gt_row {
+#fatppyzgns .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -961,7 +961,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   overflow-x: hidden;
 }
 
-#mkkljjbonz .gt_stub {
+#fatppyzgns .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -974,7 +974,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   padding-right: 5px;
 }
 
-#mkkljjbonz .gt_stub_row_group {
+#fatppyzgns .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -988,15 +988,15 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   vertical-align: top;
 }
 
-#mkkljjbonz .gt_row_group_first td {
+#fatppyzgns .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mkkljjbonz .gt_row_group_first th {
+#fatppyzgns .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mkkljjbonz .gt_summary_row {
+#fatppyzgns .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1006,16 +1006,16 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   padding-right: 5px;
 }
 
-#mkkljjbonz .gt_first_summary_row {
+#fatppyzgns .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_first_summary_row.thick {
+#fatppyzgns .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mkkljjbonz .gt_last_summary_row {
+#fatppyzgns .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1025,7 +1025,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-bottom-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_grand_summary_row {
+#fatppyzgns .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1035,7 +1035,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   padding-right: 5px;
 }
 
-#mkkljjbonz .gt_first_grand_summary_row {
+#fatppyzgns .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1045,7 +1045,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-top-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_last_grand_summary_row_top {
+#fatppyzgns .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1055,11 +1055,11 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-bottom-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_striped {
+#fatppyzgns .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mkkljjbonz .gt_table_body {
+#fatppyzgns .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1068,7 +1068,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-bottom-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_footnotes {
+#fatppyzgns .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1082,7 +1082,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-right-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_footnote {
+#fatppyzgns .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1091,7 +1091,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   padding-right: 5px;
 }
 
-#mkkljjbonz .gt_sourcenotes {
+#fatppyzgns .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1105,7 +1105,7 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   border-right-color: #D3D3D3;
 }
 
-#mkkljjbonz .gt_sourcenote {
+#fatppyzgns .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1113,72 +1113,72 @@ Table&nbsp;10.1: Portal capabilities, from <code>metadata/portal.csv</code> (Cal
   padding-right: 5px;
 }
 
-#mkkljjbonz .gt_left {
+#fatppyzgns .gt_left {
   text-align: left;
 }
 
-#mkkljjbonz .gt_center {
+#fatppyzgns .gt_center {
   text-align: center;
 }
 
-#mkkljjbonz .gt_right {
+#fatppyzgns .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mkkljjbonz .gt_font_normal {
+#fatppyzgns .gt_font_normal {
   font-weight: normal;
 }
 
-#mkkljjbonz .gt_font_bold {
+#fatppyzgns .gt_font_bold {
   font-weight: bold;
 }
 
-#mkkljjbonz .gt_font_italic {
+#fatppyzgns .gt_font_italic {
   font-style: italic;
 }
 
-#mkkljjbonz .gt_super {
+#fatppyzgns .gt_super {
   font-size: 65%;
 }
 
-#mkkljjbonz .gt_footnote_marks {
+#fatppyzgns .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mkkljjbonz .gt_asterisk {
+#fatppyzgns .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mkkljjbonz .gt_indent_1 {
+#fatppyzgns .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mkkljjbonz .gt_indent_2 {
+#fatppyzgns .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mkkljjbonz .gt_indent_3 {
+#fatppyzgns .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mkkljjbonz .gt_indent_4 {
+#fatppyzgns .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mkkljjbonz .gt_indent_5 {
+#fatppyzgns .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mkkljjbonz .katex-display {
+#fatppyzgns .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mkkljjbonz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fatppyzgns div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1545,29 +1545,29 @@ Figure&nbsp;10.2: Metadata in the form of ecological metadata language (EML) is 
 <section id="the-dataset-catalog-and-who-registers-where" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="the-dataset-catalog-and-who-registers-where"><span class="header-section-number">10.6</span> The dataset catalog, and who registers where</h2>
 <p><code>datasets.json</code> (<code>calcofi4db::build_dataset_catalog()</code>, calcofi4db ≥ 4.1.0) is the record this whole chapter is a rendering of: one entry per dataset, its <code>registrations[]</code> naming every portal above with a status of <code>published</code>, <code>planned</code> (usually linking the tracking issue) or <code>n/a</code>. <a href="#tbl-registrations" class="quarto-xref">Table&nbsp;<span>10.2</span></a> reads it from the promoted release (the snapshot under <code>data/</code> that every render refreshes), so it cannot drift from what <code>calcofi.io/datasets/{dataset_key}/</code>’s own Access table shows.</p>
-<div id="tbl-registrations" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-registrations" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;librarian::shelf(dplyr, glue, gt, here, jsonlite, purrr, scales, tidyr)&quot;,&quot;&quot;,&quot;# the promoted release's datasets.json, as snapshotted by libs/pre-render.R&quot;,&quot;latest_version <- jsonlite::fromJSON(here::here(&quot;data/_snapshot.json&quot;))$version&quot;,&quot;catalog_record <- jsonlite::fromJSON(here::here(&quot;data/release/datasets.json&quot;), simplifyVector = TRUE)&quot;,&quot;&quot;,&quot;reg_status_symbols <- c(&quot;n/a&quot; = &quot;✖&quot;, &quot;planned&quot; = &quot;▲&quot;, &quot;published&quot; = &quot;✔&quot;)&quot;,&quot;reg_status_colors  <- c(&quot;n/a&quot; = &quot;#FFCCCC&quot;, &quot;planned&quot; = &quot;#FFF2CC&quot;, &quot;published&quot; = &quot;#CCFFCC&quot;)&quot;,&quot;&quot;,&quot;if (is.null(catalog_record) || is.null(catalog_record$datasets)) {&quot;,&quot;  version_label <- if (is.na(latest_version)) &quot;unresolved&quot; else latest_version&quot;,&quot;  cat(glue::glue(&quot;,&quot;    &quot;> The promoted release ({version_label}) carries no `datasets.json` yet &quot;,&quot;,&quot;    &quot;(the dataset catalog ships from calcofi4db >= 4.1.0). This table renders automatically once &quot;,&quot;,&quot;    &quot;one does — see `https://storage.googleapis.com/calcofi-db/ducklake/releases/latest.txt`.\n&quot;))&quot;,&quot;} else {&quot;,&quot;  ds <- catalog_record$datasets&quot;,&quot;  reg_long <- purrr::map2_dfr(ds$dataset_key, ds$registrations, function(key, regs) {&quot;,&quot;    if (is.null(regs) || !nrow(regs)) return(NULL)&quot;,&quot;    tibble::tibble(dataset_key = key, portal = regs$portal, status = regs$status)&quot;,&quot;  })&quot;,&quot;  reg_wide <- reg_long |>&quot;,&quot;    tidyr::pivot_wider(names_from = portal, values_from = status, values_fill = &quot;n/a&quot;) |>&quot;,&quot;    dplyr::left_join(dplyr::select(ds, dataset_key, dataset_name_short), by = &quot;dataset_key&quot;) |>&quot;,&quot;    dplyr::mutate(Dataset = glue::glue(&quot;https://calcofi.io/datasets/{dataset_key}/&quot;),&quot;,&quot;                  name    = dataset_name_short) |>&quot;,&quot;    dplyr::select(Dataset, name, dplyr::everything(), -dataset_key, -dataset_name_short) |>&quot;,&quot;    dplyr::arrange(name)&quot;,&quot;  portal_cols <- setdiff(names(reg_wide), c(&quot;Dataset&quot;, &quot;name&quot;))&quot;,&quot;&quot;,&quot;  # the dataset link is HTML-only. A markdown link cell breaks gt 1.3.0's Word export on a bare &amp;&quot;,&quot;  # in the name (&quot;Picoplankton &amp; Bacteria&quot;); fmt_url() survives Word but writes the raw URL into&quot;,&quot;  # LaTeX with an unescaped underscore, which fails the pdf download. In the pdf/docx/epub&quot;,&quot;  # downloads the cell is the plain name, which gt escapes correctly in every format.&quot;,&quot;  link_datasets <- function(tbl) {&quot;,&quot;    if (knitr::is_html_output())&quot;,&quot;      tbl |> gt() |> fmt_url(columns = &quot;Dataset&quot;, label = from_column(&quot;name&quot;)) |> cols_hide(&quot;name&quot;)&quot;,&quot;    else&quot;,&quot;      tbl |> dplyr::select(-Dataset) |> dplyr::rename(Dataset = name) |> gt()&quot;,&quot;  }&quot;,&quot;  reg_wide |>&quot;,&quot;    link_datasets() |>&quot;,&quot;    cols_align(align = &quot;left&quot;, columns = &quot;Dataset&quot;) |>&quot;,&quot;    data_color(&quot;,&quot;      columns = all_of(portal_cols),&quot;,&quot;      fn = scales::col_factor(palette = as.character(reg_status_colors), levels = names(reg_status_colors))) |>&quot;,&quot;    cols_align(align = &quot;center&quot;, columns = all_of(portal_cols)) |>&quot;,&quot;    text_transform(&quot;,&quot;      locations = cells_body(columns = all_of(portal_cols)),&quot;,&quot;      fn = function(x) unname(reg_status_symbols[x])) |>&quot;,&quot;    tab_source_note(source_note = md(glue::glue(&quot;,&quot;      &quot;**Status legend**: ✔ = published, ▲ = planned, ✖ = n/a. Read from &quot;,&quot;,&quot;      &quot;`{latest_version}`'s `datasets.json`; the same rows back each dataset's own page.&quot;))) |>&quot;,&quot;    tab_options(table.width = pct(100), data_row.padding = px(5))&quot;,&quot;}&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-registrations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted release’s <code>datasets.json</code>.
 </figcaption>
 <div aria-describedby="tbl-registrations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="dwdbautshb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#dwdbautshb table {
+<div id="chkeggdmll" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#chkeggdmll table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#dwdbautshb thead, #dwdbautshb tbody, #dwdbautshb tfoot, #dwdbautshb tr, #dwdbautshb td, #dwdbautshb th {
+#chkeggdmll thead, #chkeggdmll tbody, #chkeggdmll tfoot, #chkeggdmll tr, #chkeggdmll td, #chkeggdmll th {
   border-style: none;
 }
 
-#dwdbautshb p {
+#chkeggdmll p {
   margin: 0;
   padding: 0;
 }
 
-#dwdbautshb .gt_table {
+#chkeggdmll .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1593,12 +1593,12 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-left-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_caption {
+#chkeggdmll .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#dwdbautshb .gt_title {
+#chkeggdmll .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1610,7 +1610,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-bottom-width: 0;
 }
 
-#dwdbautshb .gt_subtitle {
+#chkeggdmll .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1622,7 +1622,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-top-width: 0;
 }
 
-#dwdbautshb .gt_heading {
+#chkeggdmll .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1634,13 +1634,13 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-right-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_bottom_border {
+#chkeggdmll .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_col_headings {
+#chkeggdmll .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1655,7 +1655,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-right-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_col_heading {
+#chkeggdmll .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1675,7 +1675,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   overflow-x: hidden;
 }
 
-#dwdbautshb .gt_column_spanner_outer {
+#chkeggdmll .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1687,15 +1687,15 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   padding-right: 4px;
 }
 
-#dwdbautshb .gt_column_spanner_outer:first-child {
+#chkeggdmll .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#dwdbautshb .gt_column_spanner_outer:last-child {
+#chkeggdmll .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#dwdbautshb .gt_column_spanner {
+#chkeggdmll .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1707,11 +1707,11 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   width: 100%;
 }
 
-#dwdbautshb .gt_spanner_row {
+#chkeggdmll .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#dwdbautshb .gt_group_heading {
+#chkeggdmll .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1737,7 +1737,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   text-align: left;
 }
 
-#dwdbautshb .gt_empty_group_heading {
+#chkeggdmll .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1752,15 +1752,15 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   vertical-align: middle;
 }
 
-#dwdbautshb .gt_from_md > :first-child {
+#chkeggdmll .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#dwdbautshb .gt_from_md > :last-child {
+#chkeggdmll .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#dwdbautshb .gt_row {
+#chkeggdmll .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -1779,7 +1779,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   overflow-x: hidden;
 }
 
-#dwdbautshb .gt_stub {
+#chkeggdmll .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1792,7 +1792,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   padding-right: 5px;
 }
 
-#dwdbautshb .gt_stub_row_group {
+#chkeggdmll .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1806,15 +1806,15 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   vertical-align: top;
 }
 
-#dwdbautshb .gt_row_group_first td {
+#chkeggdmll .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#dwdbautshb .gt_row_group_first th {
+#chkeggdmll .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#dwdbautshb .gt_summary_row {
+#chkeggdmll .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1824,16 +1824,16 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   padding-right: 5px;
 }
 
-#dwdbautshb .gt_first_summary_row {
+#chkeggdmll .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_first_summary_row.thick {
+#chkeggdmll .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#dwdbautshb .gt_last_summary_row {
+#chkeggdmll .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1843,7 +1843,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-bottom-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_grand_summary_row {
+#chkeggdmll .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1853,7 +1853,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   padding-right: 5px;
 }
 
-#dwdbautshb .gt_first_grand_summary_row {
+#chkeggdmll .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1863,7 +1863,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-top-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_last_grand_summary_row_top {
+#chkeggdmll .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1873,11 +1873,11 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-bottom-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_striped {
+#chkeggdmll .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#dwdbautshb .gt_table_body {
+#chkeggdmll .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1886,7 +1886,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-bottom-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_footnotes {
+#chkeggdmll .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1900,7 +1900,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-right-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_footnote {
+#chkeggdmll .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1909,7 +1909,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   padding-right: 5px;
 }
 
-#dwdbautshb .gt_sourcenotes {
+#chkeggdmll .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1923,7 +1923,7 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   border-right-color: #D3D3D3;
 }
 
-#dwdbautshb .gt_sourcenote {
+#chkeggdmll .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1931,72 +1931,72 @@ Table&nbsp;10.2: Per-dataset portal registrations, read from the promoted releas
   padding-right: 5px;
 }
 
-#dwdbautshb .gt_left {
+#chkeggdmll .gt_left {
   text-align: left;
 }
 
-#dwdbautshb .gt_center {
+#chkeggdmll .gt_center {
   text-align: center;
 }
 
-#dwdbautshb .gt_right {
+#chkeggdmll .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#dwdbautshb .gt_font_normal {
+#chkeggdmll .gt_font_normal {
   font-weight: normal;
 }
 
-#dwdbautshb .gt_font_bold {
+#chkeggdmll .gt_font_bold {
   font-weight: bold;
 }
 
-#dwdbautshb .gt_font_italic {
+#chkeggdmll .gt_font_italic {
   font-style: italic;
 }
 
-#dwdbautshb .gt_super {
+#chkeggdmll .gt_super {
   font-size: 65%;
 }
 
-#dwdbautshb .gt_footnote_marks {
+#chkeggdmll .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#dwdbautshb .gt_asterisk {
+#chkeggdmll .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#dwdbautshb .gt_indent_1 {
+#chkeggdmll .gt_indent_1 {
   text-indent: 5px;
 }
 
-#dwdbautshb .gt_indent_2 {
+#chkeggdmll .gt_indent_2 {
   text-indent: 10px;
 }
 
-#dwdbautshb .gt_indent_3 {
+#chkeggdmll .gt_indent_3 {
   text-indent: 15px;
 }
 
-#dwdbautshb .gt_indent_4 {
+#chkeggdmll .gt_indent_4 {
   text-indent: 20px;
 }
 
-#dwdbautshb .gt_indent_5 {
+#chkeggdmll .gt_indent_5 {
   text-indent: 25px;
 }
 
-#dwdbautshb .katex-display {
+#chkeggdmll .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#dwdbautshb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#chkeggdmll div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2291,29 +2291,29 @@ Table&nbsp;10.3: Where each portal’s current copy is recorded, and what an upl
 <li><strong>Zenodo</strong> holds the integrated database release itself, one DOI per version.</li>
 </ul>
 <p><a href="#tbl-policy" class="quarto-xref">Table&nbsp;<span>10.4</span></a> states that policy per dataset, as the record carries it.</p>
-<div id="tbl-policy" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-policy" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;librarian::shelf(dplyr, glue, gt, here, jsonlite, purrr, readr)&quot;,&quot;&quot;,&quot;latest_version <- jsonlite::fromJSON(here::here(&quot;data/_snapshot.json&quot;))$version&quot;,&quot;rec <- jsonlite::fromJSON(here::here(&quot;data/release/datasets.json&quot;), simplifyVector = TRUE)&quot;,&quot;&quot;,&quot;pol <- NULL&quot;,&quot;if (!is.null(rec) &amp;&amp; !is.null(rec$datasets$status$publish_policy)) {&quot;,&quot;  pol <- tibble::tibble(dataset_key = rec$datasets$dataset_key,&quot;,&quot;                        dataset_name_short = rec$datasets$dataset_name_short,&quot;,&quot;                        policy = rec$datasets$status$publish_policy)&quot;,&quot;  src_note <- glue::glue(&quot;`{latest_version}`'s `datasets.json`&quot;)&quot;,&quot;} else {&quot;,&quot;  # the record predates status.publish_policy: the registry it is read from&quot;,&quot;  st <- tryCatch(readr::read_csv(here::here(&quot;data/registry/dataset_status.csv&quot;),&quot;,&quot;    show_col_types = FALSE, na = &quot;&quot;), error = function(e) NULL)&quot;,&quot;  if (!is.null(st) &amp;&amp; &quot;publish_policy&quot; %in% names(st) &amp;&amp; !is.null(rec)) {&quot;,&quot;    pol <- tibble::tibble(dataset_key = rec$datasets$dataset_key,&quot;,&quot;                          dataset_name_short = rec$datasets$dataset_name_short) |>&quot;,&quot;      dplyr::left_join(st |> dplyr::mutate(dataset_key = paste0(provider, &quot;_&quot;, dataset)) |>&quot;,&quot;                         dplyr::select(dataset_key, policy = publish_policy), by = &quot;dataset_key&quot;)&quot;,&quot;    src_note <- &quot;`metadata/dataset_status.csv` on CalCOFI/workflows main (the promoted release predates `status.publish_policy`)&quot;&quot;,&quot;  }&quot;,&quot;}&quot;,&quot;if (is.null(pol)) {&quot;,&quot;  cat(&quot;> The policy table renders once a promoted release carries `datasets.json` and the registry is reachable.\n&quot;)&quot;,&quot;} else {&quot;,&quot;  pol |>&quot;,&quot;    dplyr::filter(!is.na(policy), nzchar(policy)) |>&quot;,&quot;    dplyr::mutate(Dataset = glue::glue(&quot;https://calcofi.io/datasets/{dataset_key}/&quot;)) |>&quot;,&quot;    dplyr::select(Dataset, name = dataset_name_short, `Archive of record, and why` = policy) |>&quot;,&quot;    dplyr::arrange(name) |>&quot;,&quot;    # the link is HTML-only, for the reasons given at tbl-registrations&quot;,&quot;    (\(tbl) if (knitr::is_html_output())&quot;,&quot;      tbl |> gt() |> fmt_url(columns = &quot;Dataset&quot;, label = from_column(&quot;name&quot;)) |> cols_hide(&quot;name&quot;)&quot;,&quot;    else&quot;,&quot;      tbl |> dplyr::select(-Dataset) |> dplyr::rename(Dataset = name) |> gt())() |>&quot;,&quot;    cols_align(align = &quot;left&quot;, columns = &quot;Dataset&quot;) |>&quot;,&quot;    tab_source_note(source_note = md(glue::glue(&quot;Read from {src_note}; the same sentence heads each dataset page's *Archives &amp; portals* table.&quot;))) |>&quot;,&quot;    tab_options(table.width = pct(100), data_row.padding = px(5))&quot;,&quot;}&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-policy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promoted release’s <code>datasets.json</code> (the registry it comes from until a release carries it).
 </figcaption>
 <div aria-describedby="tbl-policy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="yvlifylibn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yvlifylibn table {
+<div id="yfjhdbezca" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yfjhdbezca table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#yvlifylibn thead, #yvlifylibn tbody, #yvlifylibn tfoot, #yvlifylibn tr, #yvlifylibn td, #yvlifylibn th {
+#yfjhdbezca thead, #yfjhdbezca tbody, #yfjhdbezca tfoot, #yfjhdbezca tr, #yfjhdbezca td, #yfjhdbezca th {
   border-style: none;
 }
 
-#yvlifylibn p {
+#yfjhdbezca p {
   margin: 0;
   padding: 0;
 }
 
-#yvlifylibn .gt_table {
+#yfjhdbezca .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2339,12 +2339,12 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-left-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_caption {
+#yfjhdbezca .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#yvlifylibn .gt_title {
+#yfjhdbezca .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2356,7 +2356,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-bottom-width: 0;
 }
 
-#yvlifylibn .gt_subtitle {
+#yfjhdbezca .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2368,7 +2368,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-top-width: 0;
 }
 
-#yvlifylibn .gt_heading {
+#yfjhdbezca .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2380,13 +2380,13 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-right-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_bottom_border {
+#yfjhdbezca .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_col_headings {
+#yfjhdbezca .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2401,7 +2401,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-right-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_col_heading {
+#yfjhdbezca .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2421,7 +2421,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   overflow-x: hidden;
 }
 
-#yvlifylibn .gt_column_spanner_outer {
+#yfjhdbezca .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2433,15 +2433,15 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   padding-right: 4px;
 }
 
-#yvlifylibn .gt_column_spanner_outer:first-child {
+#yfjhdbezca .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#yvlifylibn .gt_column_spanner_outer:last-child {
+#yfjhdbezca .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#yvlifylibn .gt_column_spanner {
+#yfjhdbezca .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2453,11 +2453,11 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   width: 100%;
 }
 
-#yvlifylibn .gt_spanner_row {
+#yfjhdbezca .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#yvlifylibn .gt_group_heading {
+#yfjhdbezca .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2483,7 +2483,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   text-align: left;
 }
 
-#yvlifylibn .gt_empty_group_heading {
+#yfjhdbezca .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2498,15 +2498,15 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   vertical-align: middle;
 }
 
-#yvlifylibn .gt_from_md > :first-child {
+#yfjhdbezca .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#yvlifylibn .gt_from_md > :last-child {
+#yfjhdbezca .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#yvlifylibn .gt_row {
+#yfjhdbezca .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -2525,7 +2525,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   overflow-x: hidden;
 }
 
-#yvlifylibn .gt_stub {
+#yfjhdbezca .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2538,7 +2538,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   padding-right: 5px;
 }
 
-#yvlifylibn .gt_stub_row_group {
+#yfjhdbezca .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2552,15 +2552,15 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   vertical-align: top;
 }
 
-#yvlifylibn .gt_row_group_first td {
+#yfjhdbezca .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#yvlifylibn .gt_row_group_first th {
+#yfjhdbezca .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#yvlifylibn .gt_summary_row {
+#yfjhdbezca .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2570,16 +2570,16 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   padding-right: 5px;
 }
 
-#yvlifylibn .gt_first_summary_row {
+#yfjhdbezca .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_first_summary_row.thick {
+#yfjhdbezca .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#yvlifylibn .gt_last_summary_row {
+#yfjhdbezca .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2589,7 +2589,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-bottom-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_grand_summary_row {
+#yfjhdbezca .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2599,7 +2599,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   padding-right: 5px;
 }
 
-#yvlifylibn .gt_first_grand_summary_row {
+#yfjhdbezca .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2609,7 +2609,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-top-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_last_grand_summary_row_top {
+#yfjhdbezca .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2619,11 +2619,11 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-bottom-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_striped {
+#yfjhdbezca .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#yvlifylibn .gt_table_body {
+#yfjhdbezca .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2632,7 +2632,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-bottom-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_footnotes {
+#yfjhdbezca .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2646,7 +2646,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-right-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_footnote {
+#yfjhdbezca .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2655,7 +2655,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   padding-right: 5px;
 }
 
-#yvlifylibn .gt_sourcenotes {
+#yfjhdbezca .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2669,7 +2669,7 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   border-right-color: #D3D3D3;
 }
 
-#yvlifylibn .gt_sourcenote {
+#yfjhdbezca .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2677,72 +2677,72 @@ Table&nbsp;10.4: Each dataset’s archive-of-record policy, read from the promot
   padding-right: 5px;
 }
 
-#yvlifylibn .gt_left {
+#yfjhdbezca .gt_left {
   text-align: left;
 }
 
-#yvlifylibn .gt_center {
+#yfjhdbezca .gt_center {
   text-align: center;
 }
 
-#yvlifylibn .gt_right {
+#yfjhdbezca .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#yvlifylibn .gt_font_normal {
+#yfjhdbezca .gt_font_normal {
   font-weight: normal;
 }
 
-#yvlifylibn .gt_font_bold {
+#yfjhdbezca .gt_font_bold {
   font-weight: bold;
 }
 
-#yvlifylibn .gt_font_italic {
+#yfjhdbezca .gt_font_italic {
   font-style: italic;
 }
 
-#yvlifylibn .gt_super {
+#yfjhdbezca .gt_super {
   font-size: 65%;
 }
 
-#yvlifylibn .gt_footnote_marks {
+#yfjhdbezca .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#yvlifylibn .gt_asterisk {
+#yfjhdbezca .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#yvlifylibn .gt_indent_1 {
+#yfjhdbezca .gt_indent_1 {
   text-indent: 5px;
 }
 
-#yvlifylibn .gt_indent_2 {
+#yfjhdbezca .gt_indent_2 {
   text-indent: 10px;
 }
 
-#yvlifylibn .gt_indent_3 {
+#yfjhdbezca .gt_indent_3 {
   text-indent: 15px;
 }
 
-#yvlifylibn .gt_indent_4 {
+#yfjhdbezca .gt_indent_4 {
   text-indent: 20px;
 }
 
-#yvlifylibn .gt_indent_5 {
+#yfjhdbezca .gt_indent_5 {
   text-indent: 25px;
 }
 
-#yvlifylibn .katex-display {
+#yfjhdbezca .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#yvlifylibn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yfjhdbezca div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

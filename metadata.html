@@ -719,31 +719,31 @@ Table&nbsp;9.1: The three states a dataset can be in, what each means, and where
 <li><strong>Measured</strong> — years and area covered, row counts, when the source was last fetched, whether a DOI resolves. These are computed when a release is cut and are never typed; a hand-written extent goes stale the moment the data grows underneath it.</li>
 </ul>
 <p>The authored fields are tiered, so a provider sees the few that matter first. <a href="#tbl-meta-fields" class="quarto-xref">Table&nbsp;<span>9.2</span></a> reads the field registry live from the repository:</p>
-<div class="cell">
-<div id="tbl-meta-fields" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;librarian::shelf(dplyr, gt, here, readr, quiet = TRUE)&quot;,&quot;&quot;,&quot;# the registry snapshot libs/pre-render.R writes (CalCOFI/workflows metadata/)&quot;,&quot;flds <- read_csv(here::here(&quot;data/registry/dataset_meta_fields.csv&quot;), show_col_types = FALSE) |>&quot;,&quot;  mutate(&quot;,&quot;    importance = factor(importance, c(&quot;required&quot;, &quot;recommended&quot;, &quot;optional&quot;)),&quot;,&quot;    editable   = ifelse(editable, &quot;edit&quot;, &quot;read-only&quot;),&quot;,&quot;    guidance   = gsub(&quot;\\\\&quot;, &quot;&quot;, guidance)) |>&quot;,&quot;  arrange(importance, editable) |>&quot;,&quot;  select(field, tier = importance, editable, guidance)&quot;,&quot;&quot;,&quot;flds |>&quot;,&quot;  gt(groupname_col = &quot;tier&quot;) |>&quot;,&quot;  cols_label(field = &quot;field&quot;, editable = &quot;&quot;, guidance = &quot;what it is for&quot;) |>&quot;,&quot;  fmt_markdown(columns = guidance) |>&quot;,&quot;  tab_style(style = cell_text(color = &quot;#66686a&quot;), locations = cells_body(columns = editable)) |>&quot;,&quot;  tab_options(table.font.size = &quot;90%&quot;)&quot;]">
+<div id="tbl-meta-fields" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;librarian::shelf(dplyr, gt, here, readr, quiet = TRUE)&quot;,&quot;&quot;,&quot;# the registry snapshot libs/pre-render.R writes (CalCOFI/workflows metadata/)&quot;,&quot;flds <- read_csv(here::here(&quot;data/registry/dataset_meta_fields.csv&quot;), show_col_types = FALSE) |>&quot;,&quot;  mutate(&quot;,&quot;    importance = factor(importance, c(&quot;required&quot;, &quot;recommended&quot;, &quot;optional&quot;)),&quot;,&quot;    editable   = ifelse(editable, &quot;edit&quot;, &quot;read-only&quot;),&quot;,&quot;    guidance   = gsub(&quot;\\\\&quot;, &quot;&quot;, guidance)) |>&quot;,&quot;  arrange(importance, editable) |>&quot;,&quot;  select(field, tier = importance, editable, guidance)&quot;,&quot;&quot;,&quot;flds |>&quot;,&quot;  gt(groupname_col = &quot;tier&quot;) |>&quot;,&quot;  cols_label(field = &quot;field&quot;, editable = &quot;&quot;, guidance = &quot;what it is for&quot;) |>&quot;,&quot;  fmt_markdown(columns = guidance) |>&quot;,&quot;  tab_style(style = cell_text(color = &quot;#66686a&quot;), locations = cells_body(columns = editable)) |>&quot;,&quot;  tab_options(table.font.size = &quot;90%&quot;)&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-meta-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_fields.csv</code> in CalCOFI/workflows). Read-only rows are what the release measures and shows beside the editable ones for context.
 </figcaption>
 <div aria-describedby="tbl-meta-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ftkfkbcsbe" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ftkfkbcsbe table {
+<div id="tmlofnkqto" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tmlofnkqto table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ftkfkbcsbe thead, #ftkfkbcsbe tbody, #ftkfkbcsbe tfoot, #ftkfkbcsbe tr, #ftkfkbcsbe td, #ftkfkbcsbe th {
+#tmlofnkqto thead, #tmlofnkqto tbody, #tmlofnkqto tfoot, #tmlofnkqto tr, #tmlofnkqto td, #tmlofnkqto th {
   border-style: none;
 }
 
-#ftkfkbcsbe p {
+#tmlofnkqto p {
   margin: 0;
   padding: 0;
 }
 
-#ftkfkbcsbe .gt_table {
+#tmlofnkqto .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -769,12 +769,12 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-left-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_caption {
+#tmlofnkqto .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ftkfkbcsbe .gt_title {
+#tmlofnkqto .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -786,7 +786,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-bottom-width: 0;
 }
 
-#ftkfkbcsbe .gt_subtitle {
+#tmlofnkqto .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -798,7 +798,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-top-width: 0;
 }
 
-#ftkfkbcsbe .gt_heading {
+#tmlofnkqto .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -810,13 +810,13 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-right-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_bottom_border {
+#tmlofnkqto .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_col_headings {
+#tmlofnkqto .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -831,7 +831,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-right-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_col_heading {
+#tmlofnkqto .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -851,7 +851,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   overflow-x: hidden;
 }
 
-#ftkfkbcsbe .gt_column_spanner_outer {
+#tmlofnkqto .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -863,15 +863,15 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   padding-right: 4px;
 }
 
-#ftkfkbcsbe .gt_column_spanner_outer:first-child {
+#tmlofnkqto .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ftkfkbcsbe .gt_column_spanner_outer:last-child {
+#tmlofnkqto .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ftkfkbcsbe .gt_column_spanner {
+#tmlofnkqto .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -883,11 +883,11 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   width: 100%;
 }
 
-#ftkfkbcsbe .gt_spanner_row {
+#tmlofnkqto .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ftkfkbcsbe .gt_group_heading {
+#tmlofnkqto .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -913,7 +913,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   text-align: left;
 }
 
-#ftkfkbcsbe .gt_empty_group_heading {
+#tmlofnkqto .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -928,15 +928,15 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   vertical-align: middle;
 }
 
-#ftkfkbcsbe .gt_from_md > :first-child {
+#tmlofnkqto .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ftkfkbcsbe .gt_from_md > :last-child {
+#tmlofnkqto .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ftkfkbcsbe .gt_row {
+#tmlofnkqto .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -955,7 +955,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   overflow-x: hidden;
 }
 
-#ftkfkbcsbe .gt_stub {
+#tmlofnkqto .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -968,7 +968,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   padding-right: 5px;
 }
 
-#ftkfkbcsbe .gt_stub_row_group {
+#tmlofnkqto .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -982,15 +982,15 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   vertical-align: top;
 }
 
-#ftkfkbcsbe .gt_row_group_first td {
+#tmlofnkqto .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ftkfkbcsbe .gt_row_group_first th {
+#tmlofnkqto .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ftkfkbcsbe .gt_summary_row {
+#tmlofnkqto .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1000,16 +1000,16 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   padding-right: 5px;
 }
 
-#ftkfkbcsbe .gt_first_summary_row {
+#tmlofnkqto .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_first_summary_row.thick {
+#tmlofnkqto .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ftkfkbcsbe .gt_last_summary_row {
+#tmlofnkqto .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1019,7 +1019,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-bottom-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_grand_summary_row {
+#tmlofnkqto .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1029,7 +1029,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   padding-right: 5px;
 }
 
-#ftkfkbcsbe .gt_first_grand_summary_row {
+#tmlofnkqto .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1039,7 +1039,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-top-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_last_grand_summary_row_top {
+#tmlofnkqto .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1049,11 +1049,11 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-bottom-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_striped {
+#tmlofnkqto .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ftkfkbcsbe .gt_table_body {
+#tmlofnkqto .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1062,7 +1062,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-bottom-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_footnotes {
+#tmlofnkqto .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1076,7 +1076,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-right-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_footnote {
+#tmlofnkqto .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1085,7 +1085,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   padding-right: 5px;
 }
 
-#ftkfkbcsbe .gt_sourcenotes {
+#tmlofnkqto .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1099,7 +1099,7 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   border-right-color: #D3D3D3;
 }
 
-#ftkfkbcsbe .gt_sourcenote {
+#tmlofnkqto .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1107,72 +1107,72 @@ Table&nbsp;9.2: Authored metadata fields, by tier (<code>metadata/dataset_meta_f
   padding-right: 5px;
 }
 
-#ftkfkbcsbe .gt_left {
+#tmlofnkqto .gt_left {
   text-align: left;
 }
 
-#ftkfkbcsbe .gt_center {
+#tmlofnkqto .gt_center {
   text-align: center;
 }
 
-#ftkfkbcsbe .gt_right {
+#tmlofnkqto .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ftkfkbcsbe .gt_font_normal {
+#tmlofnkqto .gt_font_normal {
   font-weight: normal;
 }
 
-#ftkfkbcsbe .gt_font_bold {
+#tmlofnkqto .gt_font_bold {
   font-weight: bold;
 }
 
-#ftkfkbcsbe .gt_font_italic {
+#tmlofnkqto .gt_font_italic {
   font-style: italic;
 }
 
-#ftkfkbcsbe .gt_super {
+#tmlofnkqto .gt_super {
   font-size: 65%;
 }
 
-#ftkfkbcsbe .gt_footnote_marks {
+#tmlofnkqto .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ftkfkbcsbe .gt_asterisk {
+#tmlofnkqto .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ftkfkbcsbe .gt_indent_1 {
+#tmlofnkqto .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ftkfkbcsbe .gt_indent_2 {
+#tmlofnkqto .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ftkfkbcsbe .gt_indent_3 {
+#tmlofnkqto .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ftkfkbcsbe .gt_indent_4 {
+#tmlofnkqto .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ftkfkbcsbe .gt_indent_5 {
+#tmlofnkqto .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ftkfkbcsbe .katex-display {
+#tmlofnkqto .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ftkfkbcsbe div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tmlofnkqto div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

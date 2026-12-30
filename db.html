@@ -909,31 +909,31 @@ Table&nbsp;4.1: The core family: what one row of each table stands for, and whet
 <section id="every-table-in-the-release" class="level3" data-number="4.2.4">
 <h3 data-number="4.2.4" class="anchored" data-anchor-id="every-table-in-the-release"><span class="header-section-number">4.2.4</span> Every table in the release</h3>
 <p>The full inventory — what a database client’s object browser would list — read from the promoted release’s <code>catalog.json</code> and <code>metadata.json</code>. A <strong>supplemental</strong> table is hosted and catalogued but left out of <code>cc_get_db()</code>’s default set; a <strong>deprecated</strong> one still ships its objects for one release while its replacement is named.</p>
-<div class="cell">
-<div id="tbl-inventory" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;n_cols  <- table(sub(&quot;\\..*$&quot;, &quot;&quot;, names(meta$columns)))&quot;,&quot;inv <- purrr::map_dfr(catalog$tables, \(t) tibble::tibble(&quot;,&quot;  table = t$name,&quot;,&quot;  tier  = dplyr::case_when(isTRUE(t$deprecated) ~ &quot;deprecated&quot;, isTRUE(t$supplemental) ~ &quot;supplemental&quot;, TRUE ~ &quot;core&quot;),&quot;,&quot;  rows  = as.numeric(t$rows %||% NA),&quot;,&quot;  columns = as.integer(n_cols[t$name] %||% NA),&quot;,&quot;  name  = meta$tables[[t$name]]$name_long %||% &quot;&quot;,&quot;,&quot;  description = meta$tables[[t$name]]$description_md %||% &quot;&quot;))&quot;,&quot;inv |>&quot;,&quot;  dplyr::arrange(tier, table) |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = c(rows, columns)) |>&quot;,&quot;  # markdown cells break gt's Word export on a bare `&amp;` (git log 2026-09-07): HTML only&quot;,&quot;  (\(g) if (knitr::is_html_output()) fmt_markdown(g, columns = description) else g)() |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = table)) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(4), table.font.size = &quot;0.86em&quot;)&quot;]">
+<div id="tbl-inventory" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;n_cols  <- table(sub(&quot;\\..*$&quot;, &quot;&quot;, names(meta$columns)))&quot;,&quot;inv <- purrr::map_dfr(catalog$tables, \(t) tibble::tibble(&quot;,&quot;  table = t$name,&quot;,&quot;  tier  = dplyr::case_when(isTRUE(t$deprecated) ~ &quot;deprecated&quot;, isTRUE(t$supplemental) ~ &quot;supplemental&quot;, TRUE ~ &quot;core&quot;),&quot;,&quot;  rows  = as.numeric(t$rows %||% NA),&quot;,&quot;  columns = as.integer(n_cols[t$name] %||% NA),&quot;,&quot;  name  = meta$tables[[t$name]]$name_long %||% &quot;&quot;,&quot;,&quot;  description = meta$tables[[t$name]]$description_md %||% &quot;&quot;))&quot;,&quot;inv |>&quot;,&quot;  dplyr::arrange(tier, table) |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = c(rows, columns)) |>&quot;,&quot;  # markdown cells break gt's Word export on a bare `&amp;` (git log 2026-09-07): HTML only&quot;,&quot;  (\(g) if (knitr::is_html_output()) fmt_markdown(g, columns = description) else g)() |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = table)) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(4), table.font.size = &quot;0.86em&quot;)&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inventory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and description.
 </figcaption>
 <div aria-describedby="tbl-inventory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="pwapcbjbak" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#pwapcbjbak table {
+<div id="wdhtnubfzc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wdhtnubfzc table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#pwapcbjbak thead, #pwapcbjbak tbody, #pwapcbjbak tfoot, #pwapcbjbak tr, #pwapcbjbak td, #pwapcbjbak th {
+#wdhtnubfzc thead, #wdhtnubfzc tbody, #wdhtnubfzc tfoot, #wdhtnubfzc tr, #wdhtnubfzc td, #wdhtnubfzc th {
   border-style: none;
 }
 
-#pwapcbjbak p {
+#wdhtnubfzc p {
   margin: 0;
   padding: 0;
 }
 
-#pwapcbjbak .gt_table {
+#wdhtnubfzc .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -959,12 +959,12 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-left-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_caption {
+#wdhtnubfzc .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#pwapcbjbak .gt_title {
+#wdhtnubfzc .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -976,7 +976,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-bottom-width: 0;
 }
 
-#pwapcbjbak .gt_subtitle {
+#wdhtnubfzc .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -988,7 +988,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-top-width: 0;
 }
 
-#pwapcbjbak .gt_heading {
+#wdhtnubfzc .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1000,13 +1000,13 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-right-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_bottom_border {
+#wdhtnubfzc .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_col_headings {
+#wdhtnubfzc .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1021,7 +1021,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-right-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_col_heading {
+#wdhtnubfzc .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1041,7 +1041,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   overflow-x: hidden;
 }
 
-#pwapcbjbak .gt_column_spanner_outer {
+#wdhtnubfzc .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1053,15 +1053,15 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   padding-right: 4px;
 }
 
-#pwapcbjbak .gt_column_spanner_outer:first-child {
+#wdhtnubfzc .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#pwapcbjbak .gt_column_spanner_outer:last-child {
+#wdhtnubfzc .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#pwapcbjbak .gt_column_spanner {
+#wdhtnubfzc .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1073,11 +1073,11 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   width: 100%;
 }
 
-#pwapcbjbak .gt_spanner_row {
+#wdhtnubfzc .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#pwapcbjbak .gt_group_heading {
+#wdhtnubfzc .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1103,7 +1103,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   text-align: left;
 }
 
-#pwapcbjbak .gt_empty_group_heading {
+#wdhtnubfzc .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1118,15 +1118,15 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   vertical-align: middle;
 }
 
-#pwapcbjbak .gt_from_md > :first-child {
+#wdhtnubfzc .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#pwapcbjbak .gt_from_md > :last-child {
+#wdhtnubfzc .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#pwapcbjbak .gt_row {
+#wdhtnubfzc .gt_row {
   padding-top: 4px;
   padding-bottom: 4px;
   padding-left: 5px;
@@ -1145,7 +1145,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   overflow-x: hidden;
 }
 
-#pwapcbjbak .gt_stub {
+#wdhtnubfzc .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1158,7 +1158,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#pwapcbjbak .gt_stub_row_group {
+#wdhtnubfzc .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1172,15 +1172,15 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   vertical-align: top;
 }
 
-#pwapcbjbak .gt_row_group_first td {
+#wdhtnubfzc .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#pwapcbjbak .gt_row_group_first th {
+#wdhtnubfzc .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#pwapcbjbak .gt_summary_row {
+#wdhtnubfzc .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1190,16 +1190,16 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#pwapcbjbak .gt_first_summary_row {
+#wdhtnubfzc .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_first_summary_row.thick {
+#wdhtnubfzc .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#pwapcbjbak .gt_last_summary_row {
+#wdhtnubfzc .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1209,7 +1209,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-bottom-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_grand_summary_row {
+#wdhtnubfzc .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1219,7 +1219,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#pwapcbjbak .gt_first_grand_summary_row {
+#wdhtnubfzc .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1229,7 +1229,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-top-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_last_grand_summary_row_top {
+#wdhtnubfzc .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1239,11 +1239,11 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-bottom-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_striped {
+#wdhtnubfzc .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#pwapcbjbak .gt_table_body {
+#wdhtnubfzc .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1252,7 +1252,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-bottom-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_footnotes {
+#wdhtnubfzc .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1266,7 +1266,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-right-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_footnote {
+#wdhtnubfzc .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1275,7 +1275,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#pwapcbjbak .gt_sourcenotes {
+#wdhtnubfzc .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1289,7 +1289,7 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   border-right-color: #D3D3D3;
 }
 
-#pwapcbjbak .gt_sourcenote {
+#wdhtnubfzc .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1297,72 +1297,72 @@ Table&nbsp;4.2: Every table of v2026.12.22, with its tier, rows, columns and des
   padding-right: 5px;
 }
 
-#pwapcbjbak .gt_left {
+#wdhtnubfzc .gt_left {
   text-align: left;
 }
 
-#pwapcbjbak .gt_center {
+#wdhtnubfzc .gt_center {
   text-align: center;
 }
 
-#pwapcbjbak .gt_right {
+#wdhtnubfzc .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#pwapcbjbak .gt_font_normal {
+#wdhtnubfzc .gt_font_normal {
   font-weight: normal;
 }
 
-#pwapcbjbak .gt_font_bold {
+#wdhtnubfzc .gt_font_bold {
   font-weight: bold;
 }
 
-#pwapcbjbak .gt_font_italic {
+#wdhtnubfzc .gt_font_italic {
   font-style: italic;
 }
 
-#pwapcbjbak .gt_super {
+#wdhtnubfzc .gt_super {
   font-size: 65%;
 }
 
-#pwapcbjbak .gt_footnote_marks {
+#wdhtnubfzc .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#pwapcbjbak .gt_asterisk {
+#wdhtnubfzc .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#pwapcbjbak .gt_indent_1 {
+#wdhtnubfzc .gt_indent_1 {
   text-indent: 5px;
 }
 
-#pwapcbjbak .gt_indent_2 {
+#wdhtnubfzc .gt_indent_2 {
   text-indent: 10px;
 }
 
-#pwapcbjbak .gt_indent_3 {
+#wdhtnubfzc .gt_indent_3 {
   text-indent: 15px;
 }
 
-#pwapcbjbak .gt_indent_4 {
+#wdhtnubfzc .gt_indent_4 {
   text-indent: 20px;
 }
 
-#pwapcbjbak .gt_indent_5 {
+#wdhtnubfzc .gt_indent_5 {
   text-indent: 25px;
 }
 
-#pwapcbjbak .katex-display {
+#wdhtnubfzc .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#pwapcbjbak div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wdhtnubfzc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1660,32 +1660,34 @@ Figure&nbsp;4.3: The page head, composed: a PhyloPic silhouette in the page’s 
 <p><strong>One page per measurement key at <a href="https://calcofi.io/measurements/"><code>calcofi.io/measurements/{key}/</code></a></strong> — the registry’s <code>variable</code> where a series belongs to one, else the canonical <code>measurement_type</code> itself — lists every series that measures it, one row per <code>measurement_type</code> × dataset, each with the dataset’s own source and flag column. A series that is not canonical for its key (a raw CTD sensor, a thermosalinograph past the first) gets no page and is listed under its dataset as <code>full_resolution_only[]</code>, the <code>vocabulary_only[]</code> of this catalog. This mirrors <a href="#taxonomy">Taxonomy</a> one-for-one: <code>measurement_type.variable</code> plays <code>dataset_taxon</code>’s crosswalk role, and <code>metadata/variable.csv</code> — read with <code>calcofi4db::read_variable()</code>, appended with <code>register_variables()</code>, never a bare <code>write_csv()</code> — plays <code>taxon</code>’s role of holding the one label, description and NERC P01 concept a key is shown under.</p>
 <p><strong>A <code>variable</code> is assigned only where (i) the NERC P01 concept is identical — or the two concepts differ only by a method qualifier for the same quantity — (ii) the units are the same or a declared conversion, (iii) the series come from the same kind of sample, and (iv) the two are not plausibly the same physical samples.</strong> <code>calcofi4db::check_variable_registry()</code> enforces (i) and (ii) at write time — a <code>variable.csv</code> row whose <code>nerc_p01</code> disagrees with a member series’ own value is refused, so a crosswalk key can never silently misdescribe what it unifies. (iii) and (iv) are judgement calls a person records as evidence, not something a function can check from the column alone: the CTD files carry their own embedded bottle table (<code>btl_*</code>) that shares a P01 with the bottle dataset’s series but is plausibly the <em>same physical bottles</em> measured twice, so it fails (iv) and stays its own key, related to the bottle’s on each page with the reason (<code>same_bottles</code>); a replicate is not a mean (<code>replicate_vs_mean</code>); an underway intake is not a cast (<code>underway_vs_cast</code>). <a href="#tbl-measurements-unified" class="quarto-xref">Table&nbsp;<span>4.3</span></a> is every key <code>variable.csv</code> carries on v2026.12.22, with its member series — <code>sigma_theta</code>’s two series keep their own NERC concepts (the bottle’s <em>by computation</em>, the CTD’s <em>by CTD and computation</em>) because criterion (i) reads “or a method qualifier,” not “identical always.”</p>
 <p>The record, <code>measurements.json</code> (<code>calcofi4db::build_measurements_catalog()</code>, schema <code>measurements.schema.json</code>, written beside <code>taxa.json</code> in <code>release_database.qmd</code>), is <code>taxa.json</code>‘s twin for the environment half of the catalog: counts, one <code>datasets[]</code> entry per dataset carrying an <code>obs_env</code> row, one <code>measurements[]</code> entry per key with <code>series[]</code> carrying each series’ values by year, month, depth band and quality code, the observed quantiles <strong>within</strong> the registry’s declared bounds, and <code>related[]</code> naming the other keys that share a NERC P01 concept and are kept apart on purpose. <code>test_release.qmd</code>’s <code>measurements_catalog</code> gate re-derives the schema check and the <strong>arithmetic gate</strong> every consumer of this record leans on: the sum of <code>series[].n_values</code> over every key equals <code>obs_env</code>’s own row count, which is exactly what a series counted into two keys would break.</p>
+<div class="cell" data-original.code="[&quot;mc <- meas$counts&quot;,&quot;fmt <- function(n) format(n, big.mark = &quot;,&quot;)&quot;,&quot;if (!is.null(mc)) {&quot;,&quot;  cat(sprintf(&quot;,&quot;    &quot;On %s, the record (%s) counts **%s measurements** over **%s series** in **%s datasets** — %s `obs_env` rows, %s once the two full-resolution supplementals are counted.\n&quot;,&quot;,&quot;    snap$version, snap$measurements_source %||% &quot;unknown&quot;,&quot;,&quot;    fmt(mc$measurements), fmt(mc$series), mc$datasets, fmt(mc$obs_env_rows), fmt(mc$full_rows)))&quot;,&quot;} else {&quot;,&quot;  cat(&quot;The record is not available for this render (neither the promoted release nor `MEASUREMENTS_RELEASE_URL` carried a `measurements.json`), so no count is shown here rather than typed.\n&quot;)&quot;,&quot;}&quot;]">
 <p>On v2026.12.22, the record (release) counts <strong>112 measurements</strong> over <strong>118 series</strong> in <strong>7 datasets</strong> — 29,913,926 <code>obs_env</code> rows, 339,500,723 once the two full-resolution supplementals are counted.</p>
-<div class="cell">
-<div id="tbl-measurements-unified" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+</div>
+<div class="cell" data-original.code="[&quot;if (!is.null(mc)) {&quot;,&quot;  unified <- purrr::keep(meas$measurements, \(m) isTRUE(m$is_unified))&quot;,&quot;  purrr::map_dfr(unified, \(m) purrr::map_dfr(m$series, \(s) tibble::tibble(&quot;,&quot;    key = m$key, label = m$label, dataset = s$dataset_key, series = s$measurement_type,&quot;,&quot;    n_values = s$n_values %||% NA_integer_, nerc_p01 = sub(&quot;.*/([A-Z0-9]+)/?$&quot;, &quot;\\1&quot;, s$nerc_p01 %||% &quot;&quot;)))) |>&quot;,&quot;    dplyr::arrange(key, dplyr::desc(n_values)) |>&quot;,&quot;    gt(groupname_col = &quot;label&quot;, rowname_col = &quot;dataset&quot;) |>&quot;,&quot;    fmt_integer(columns = n_values) |>&quot;,&quot;    cols_label(series = &quot;series (column)&quot;, n_values = &quot;values&quot;, nerc_p01 = &quot;NERC P01&quot;) |>&quot;,&quot;    cols_hide(key) |>&quot;,&quot;    tab_options(table.font.size = &quot;0.86em&quot;)&quot;,&quot;} else {&quot;,&quot;  gt::gt(tibble::tibble(note = &quot;measurements.json not available for this render&quot;))&quot;,&quot;}&quot;]">
+<div id="tbl-measurements-unified" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;if (!is.null(mc)) {&quot;,&quot;  unified <- purrr::keep(meas$measurements, \(m) isTRUE(m$is_unified))&quot;,&quot;  purrr::map_dfr(unified, \(m) purrr::map_dfr(m$series, \(s) tibble::tibble(&quot;,&quot;    key = m$key, label = m$label, dataset = s$dataset_key, series = s$measurement_type,&quot;,&quot;    n_values = s$n_values %||% NA_integer_, nerc_p01 = sub(&quot;.*/([A-Z0-9]+)/?$&quot;, &quot;\\1&quot;, s$nerc_p01 %||% &quot;&quot;)))) |>&quot;,&quot;    dplyr::arrange(key, dplyr::desc(n_values)) |>&quot;,&quot;    gt(groupname_col = &quot;label&quot;, rowname_col = &quot;dataset&quot;) |>&quot;,&quot;    fmt_integer(columns = n_values) |>&quot;,&quot;    cols_label(series = &quot;series (column)&quot;, n_values = &quot;values&quot;, nerc_p01 = &quot;NERC P01&quot;) |>&quot;,&quot;    cols_hide(key) |>&quot;,&quot;    tab_options(table.font.size = &quot;0.86em&quot;)&quot;,&quot;} else {&quot;,&quot;  gt::gt(tibble::tibble(note = &quot;measurements.json not available for this render&quot;))&quot;,&quot;}&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-measurements-unified-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;4.3: Every unified measurement key on the record above, with its member series — the dataset, the series’ own column, its values, and its own NERC P01 concept (identical for four keys; <code>sigma_theta</code>’s differ by method qualifier, D3 criterion i).
 </figcaption>
 <div aria-describedby="tbl-measurements-unified-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="odsmzewkbj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#odsmzewkbj table {
+<div id="csuaffwddg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#csuaffwddg table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#odsmzewkbj thead, #odsmzewkbj tbody, #odsmzewkbj tfoot, #odsmzewkbj tr, #odsmzewkbj td, #odsmzewkbj th {
+#csuaffwddg thead, #csuaffwddg tbody, #csuaffwddg tfoot, #csuaffwddg tr, #csuaffwddg td, #csuaffwddg th {
   border-style: none;
 }
 
-#odsmzewkbj p {
+#csuaffwddg p {
   margin: 0;
   padding: 0;
 }
 
-#odsmzewkbj .gt_table {
+#csuaffwddg .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1711,12 +1713,12 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-left-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_caption {
+#csuaffwddg .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#odsmzewkbj .gt_title {
+#csuaffwddg .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1728,7 +1730,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-bottom-width: 0;
 }
 
-#odsmzewkbj .gt_subtitle {
+#csuaffwddg .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1740,7 +1742,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-top-width: 0;
 }
 
-#odsmzewkbj .gt_heading {
+#csuaffwddg .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1752,13 +1754,13 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-right-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_bottom_border {
+#csuaffwddg .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_col_headings {
+#csuaffwddg .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1773,7 +1775,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-right-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_col_heading {
+#csuaffwddg .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1793,7 +1795,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   overflow-x: hidden;
 }
 
-#odsmzewkbj .gt_column_spanner_outer {
+#csuaffwddg .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1805,15 +1807,15 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 4px;
 }
 
-#odsmzewkbj .gt_column_spanner_outer:first-child {
+#csuaffwddg .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#odsmzewkbj .gt_column_spanner_outer:last-child {
+#csuaffwddg .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#odsmzewkbj .gt_column_spanner {
+#csuaffwddg .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1825,11 +1827,11 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   width: 100%;
 }
 
-#odsmzewkbj .gt_spanner_row {
+#csuaffwddg .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#odsmzewkbj .gt_group_heading {
+#csuaffwddg .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1855,7 +1857,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   text-align: left;
 }
 
-#odsmzewkbj .gt_empty_group_heading {
+#csuaffwddg .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1870,15 +1872,15 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   vertical-align: middle;
 }
 
-#odsmzewkbj .gt_from_md > :first-child {
+#csuaffwddg .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#odsmzewkbj .gt_from_md > :last-child {
+#csuaffwddg .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#odsmzewkbj .gt_row {
+#csuaffwddg .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1897,7 +1899,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   overflow-x: hidden;
 }
 
-#odsmzewkbj .gt_stub {
+#csuaffwddg .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1910,7 +1912,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#odsmzewkbj .gt_stub_row_group {
+#csuaffwddg .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1924,15 +1926,15 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   vertical-align: top;
 }
 
-#odsmzewkbj .gt_row_group_first td {
+#csuaffwddg .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#odsmzewkbj .gt_row_group_first th {
+#csuaffwddg .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#odsmzewkbj .gt_summary_row {
+#csuaffwddg .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1942,16 +1944,16 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#odsmzewkbj .gt_first_summary_row {
+#csuaffwddg .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_first_summary_row.thick {
+#csuaffwddg .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#odsmzewkbj .gt_last_summary_row {
+#csuaffwddg .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1961,7 +1963,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-bottom-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_grand_summary_row {
+#csuaffwddg .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1971,7 +1973,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#odsmzewkbj .gt_first_grand_summary_row {
+#csuaffwddg .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1981,7 +1983,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-top-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_last_grand_summary_row_top {
+#csuaffwddg .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1991,11 +1993,11 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-bottom-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_striped {
+#csuaffwddg .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#odsmzewkbj .gt_table_body {
+#csuaffwddg .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2004,7 +2006,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-bottom-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_footnotes {
+#csuaffwddg .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2018,7 +2020,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-right-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_footnote {
+#csuaffwddg .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2027,7 +2029,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#odsmzewkbj .gt_sourcenotes {
+#csuaffwddg .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2041,7 +2043,7 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   border-right-color: #D3D3D3;
 }
 
-#odsmzewkbj .gt_sourcenote {
+#csuaffwddg .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2049,72 +2051,72 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
   padding-right: 5px;
 }
 
-#odsmzewkbj .gt_left {
+#csuaffwddg .gt_left {
   text-align: left;
 }
 
-#odsmzewkbj .gt_center {
+#csuaffwddg .gt_center {
   text-align: center;
 }
 
-#odsmzewkbj .gt_right {
+#csuaffwddg .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#odsmzewkbj .gt_font_normal {
+#csuaffwddg .gt_font_normal {
   font-weight: normal;
 }
 
-#odsmzewkbj .gt_font_bold {
+#csuaffwddg .gt_font_bold {
   font-weight: bold;
 }
 
-#odsmzewkbj .gt_font_italic {
+#csuaffwddg .gt_font_italic {
   font-style: italic;
 }
 
-#odsmzewkbj .gt_super {
+#csuaffwddg .gt_super {
   font-size: 65%;
 }
 
-#odsmzewkbj .gt_footnote_marks {
+#csuaffwddg .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#odsmzewkbj .gt_asterisk {
+#csuaffwddg .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#odsmzewkbj .gt_indent_1 {
+#csuaffwddg .gt_indent_1 {
   text-indent: 5px;
 }
 
-#odsmzewkbj .gt_indent_2 {
+#csuaffwddg .gt_indent_2 {
   text-indent: 10px;
 }
 
-#odsmzewkbj .gt_indent_3 {
+#csuaffwddg .gt_indent_3 {
   text-indent: 15px;
 }
 
-#odsmzewkbj .gt_indent_4 {
+#csuaffwddg .gt_indent_4 {
   text-indent: 20px;
 }
 
-#odsmzewkbj .gt_indent_5 {
+#csuaffwddg .gt_indent_5 {
   text-indent: 25px;
 }
 
-#odsmzewkbj .katex-display {
+#csuaffwddg .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#odsmzewkbj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#csuaffwddg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2213,37 +2215,41 @@ Table&nbsp;4.3: Every unified measurement key on the record above, with its memb
 </figure>
 </div>
 </div>
+<div class="cell" data-original.code="[&quot;if (!is.null(mc)) {&quot;,&quot;  all_series  <- purrr::flatten(purrr::map(meas$measurements, &quot;series&quot;))&quot;,&quot;  n_series    <- length(all_series)&quot;,&quot;  n_no_p01    <- sum(purrr::map_lgl(all_series, \(s) is.null(s$nerc_p01) || !nzchar(s$nerc_p01 %||% &quot;&quot;)))&quot;,&quot;  n_no_bound  <- sum(purrr::map_lgl(all_series, \(s) !is.null(s$flags) &amp;&amp; &quot;no_bound&quot; %in% unlist(s$flags)))&quot;,&quot;  n_sentinel  <- sum(purrr::map_lgl(all_series, \(s) !is.null(s$flags) &amp;&amp; &quot;sentinel_suspected&quot; %in% unlist(s$flags)))&quot;,&quot;  cat(sprintf(paste(&quot;,&quot;    &quot;Two facts the record states rather than leaves implicit. **A series with no NERC concept&quot;,&quot;,&quot;    &quot;says so** — `no_p01` on its flags, never a blank cell that reads as \&quot;not looked at\&quot; — the&quot;,&quot;,&quot;    &quot;same exact-match discipline as every controlled-vocabulary id in&quot;,&quot;,&quot;    &quot;[Metadata registries](#metadata-registries-the-single-sources-of-truth): **%s of the %s&quot;,&quot;,&quot;    &quot;series** on %s carry no P01. And **a bound is declared or questioned, never inferred from&quot;,&quot;,&quot;    &quot;the data** (the ingest's own rule — [measurement&quot;,&quot;,&quot;    &quot;bounds](https://github.com/CalCOFI/workflows/blob/main/.claude/skills/measurement-bounds/SKILL.md)):&quot;,&quot;,&quot;    &quot;a series' `observed{}` range is computed *within* its registry bound, what falls outside is&quot;,&quot;,&quot;    &quot;counted separately in `out_of_bounds{n, min, max}` rather than silently widening the range a&quot;,&quot;,&quot;    &quot;reader sees, and **%s series declare no bound at all** (`no_bound`) rather than letting their&quot;,&quot;,&quot;    &quot;widest reading stand in for one; %s series carry `sentinel_suspected` — a declared bound&quot;,&quot;,&quot;    &quot;broken, or, absent one, an extreme past ±99 and 100× the series' own 5th/95th percentile.&quot;,&quot;,&quot;    &quot;That is how the catalog surfaced a sea-surface reading of thousands of degrees and a PAR&quot;,&quot;,&quot;    &quot;sensor's numeric fill value on %s — both certain bugs, fixed at the ingest, not questions.\n&quot;),&quot;,&quot;    fmt(n_no_p01), fmt(n_series), snap$version, fmt(n_no_bound), fmt(n_sentinel), snap$version))&quot;,&quot;} else {&quot;,&quot;  cat(&quot;Two facts the record states rather than leaves implicit, unavailable for this render along with the counts above: **a series with no NERC concept says so** (`no_p01`), never a blank cell that reads as \&quot;not looked at\&quot;; and **a bound is declared or questioned, never inferred from the data** — a series' `observed{}` range sits within its registry bound, what falls outside is counted in `out_of_bounds{n, min, max}`, and a series with none says `no_bound`.\n&quot;)&quot;,&quot;}&quot;]">
 <p>Two facts the record states rather than leaves implicit. <strong>A series with no NERC concept says so</strong> — <code>no_p01</code> on its flags, never a blank cell that reads as “not looked at” — the same exact-match discipline as every controlled-vocabulary id in <a href="#metadata-registries-the-single-sources-of-truth">Metadata registries</a>: <strong>58 of the 118 series</strong> on v2026.12.22 carry no P01. And <strong>a bound is declared or questioned, never inferred from the data</strong> (the ingest’s own rule — <a href="https://github.com/CalCOFI/workflows/blob/main/.claude/skills/measurement-bounds/SKILL.md">measurement bounds</a>): a series’ <code>observed{}</code> range is computed <em>within</em> its registry bound, what falls outside is counted separately in <code>out_of_bounds{n, min, max}</code> rather than silently widening the range a reader sees, and <strong>13 series declare no bound at all</strong> (<code>no_bound</code>) rather than letting their widest reading stand in for one; 1 series carry <code>sentinel_suspected</code> — a declared bound broken, or, absent one, an extreme past ±99 and 100× the series’ own 5th/95th percentile. That is how the catalog surfaced a sea-surface reading of thousands of degrees and a PAR sensor’s numeric fill value on v2026.12.22 — both certain bugs, fixed at the ingest, not questions.</p>
+</div>
 </section>
 <section id="sec-per-cast-grain" class="level3" data-number="4.2.8">
 <h3 data-number="4.2.8" class="anchored" data-anchor-id="sec-per-cast-grain"><span class="header-section-number">4.2.8</span> Some measurements are one value per cast, not per depth</h3>
 <p>Nearly every series above is a value <em>at a depth</em>: a row of <code>obs_env</code>. A <strong>product of a whole cast</strong> — its mixed-layer depth, the depth and value of its chlorophyll maximum, its integrated chlorophyll, the depths at which its oxygen falls to 2.4, 1.4 and 0.5 mL/L and its nitrate reaches 1 µmol/L, its pycnocline depth and the N² maximum there — has no depth, so it is not a depth observation and is not projected into <code>obs_env</code>. The release keeps it in <code>sample_measurement</code>, on the cast’s <code>sample</code> (the registry’s <code>grain</code> is <code>sample</code>), and the measurements catalog lists it with <code>grain: "sample"</code> so it has a page like any other key. These are computed, not measured: <code>calcofi_ctd-derived</code> derives them from the CTD profiles by the CTD team’s own definitions, and the definition of each lives in the registry’s <code>description</code> and <code>derivation</code> columns, which <a href="#tbl-measurements-percast" class="quarto-xref">Table&nbsp;<span>4.4</span></a> reads, rather than being restated here. A definition that changes gets a <strong>new key</strong> instead of reusing the old name, which states its threshold; the superseded key stays in the registry marked <code>RETIRED</code>, not canonical, and no row carries it. Each per-cast product also has a baseline in <code>climatology</code>, with <code>depth_bin</code> NULL, so its anomaly is read like any other (<a href="#shared-reference-tables">Shared reference tables</a>).</p>
+<div class="cell" data-original.code="[&quot;if (!is.null(meas)) {&quot;,&quot;  n_pc <- sum(purrr::map_lgl(meas$measurements, \(m) identical(m$grain, &quot;sample&quot;)))&quot;,&quot;  cat(sprintf(&quot;On %s the record lists **%s** measurement keys with `grain: \&quot;sample\&quot;`.\n&quot;,&quot;,&quot;              snap$version, format(n_pc, big.mark = &quot;,&quot;)))&quot;,&quot;}&quot;]">
 <p>On v2026.12.22 the record lists <strong>13</strong> measurement keys with <code>grain: "sample"</code>.</p>
-<div class="cell">
-<div id="tbl-measurements-percast" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+</div>
+<div class="cell" data-original.code="[&quot;mt_path <- here(&quot;data/registry/measurement_type.csv&quot;)&quot;,&quot;mt <- if (file.exists(mt_path)) readr::read_csv(mt_path, na = &quot;&quot;, show_col_types = FALSE) else NULL&quot;,&quot;pc <- if (is.null(mt)) NULL else&quot;,&quot;  mt |>&quot;,&quot;    dplyr::filter(grain %in% &quot;sample&quot;, is_canonical %in% TRUE,&quot;,&quot;                  grepl(&quot;calcofi_ctd-derived&quot;, `_source_datasets`, fixed = TRUE)) |>&quot;,&quot;    dplyr::transmute(measurement_type, units, description = gsub(&quot;&amp;&quot;, &quot;and&quot;, description, fixed = TRUE)) |>&quot;,&quot;    dplyr::arrange(measurement_type)&quot;,&quot;if (!is.null(pc) &amp;&amp; nrow(pc)) {&quot;,&quot;  pc |>&quot;,&quot;    gt() |>&quot;,&quot;    sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;    tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;),&quot;,&quot;              locations = cells_body(columns = c(measurement_type, units))) |>&quot;,&quot;    tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.86em&quot;)&quot;,&quot;} else {&quot;,&quot;  gt::gt(tibble::tibble(note = &quot;no per-cast derived product in this snapshot of the registry&quot;))&quot;,&quot;}&quot;]">
+<div id="tbl-measurements-percast" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;mt_path <- here(&quot;data/registry/measurement_type.csv&quot;)&quot;,&quot;mt <- if (file.exists(mt_path)) readr::read_csv(mt_path, na = &quot;&quot;, show_col_types = FALSE) else NULL&quot;,&quot;pc <- if (is.null(mt)) NULL else&quot;,&quot;  mt |>&quot;,&quot;    dplyr::filter(grain %in% &quot;sample&quot;, is_canonical %in% TRUE,&quot;,&quot;                  grepl(&quot;calcofi_ctd-derived&quot;, `_source_datasets`, fixed = TRUE)) |>&quot;,&quot;    dplyr::transmute(measurement_type, units, description = gsub(&quot;&amp;&quot;, &quot;and&quot;, description, fixed = TRUE)) |>&quot;,&quot;    dplyr::arrange(measurement_type)&quot;,&quot;if (!is.null(pc) &amp;&amp; nrow(pc)) {&quot;,&quot;  pc |>&quot;,&quot;    gt() |>&quot;,&quot;    sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;    tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;),&quot;,&quot;              locations = cells_body(columns = c(measurement_type, units))) |>&quot;,&quot;    tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.86em&quot;)&quot;,&quot;} else {&quot;,&quot;  gt::gt(tibble::tibble(note = &quot;no per-cast derived product in this snapshot of the registry&quot;))&quot;,&quot;}&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-measurements-percast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the registry on v2026.12.22 (canonical keys only), with the registry’s own description and units. How each is computed is in the registry’s <code>derivation</code> column.
 </figcaption>
 <div aria-describedby="tbl-measurements-percast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="shyjauibxc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#shyjauibxc table {
+<div id="jjmyttudji" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jjmyttudji table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#shyjauibxc thead, #shyjauibxc tbody, #shyjauibxc tfoot, #shyjauibxc tr, #shyjauibxc td, #shyjauibxc th {
+#jjmyttudji thead, #jjmyttudji tbody, #jjmyttudji tfoot, #jjmyttudji tr, #jjmyttudji td, #jjmyttudji th {
   border-style: none;
 }
 
-#shyjauibxc p {
+#jjmyttudji p {
   margin: 0;
   padding: 0;
 }
 
-#shyjauibxc .gt_table {
+#jjmyttudji .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2269,12 +2275,12 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-left-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_caption {
+#jjmyttudji .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#shyjauibxc .gt_title {
+#jjmyttudji .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2286,7 +2292,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-bottom-width: 0;
 }
 
-#shyjauibxc .gt_subtitle {
+#jjmyttudji .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2298,7 +2304,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-top-width: 0;
 }
 
-#shyjauibxc .gt_heading {
+#jjmyttudji .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2310,13 +2316,13 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-right-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_bottom_border {
+#jjmyttudji .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_col_headings {
+#jjmyttudji .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2331,7 +2337,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-right-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_col_heading {
+#jjmyttudji .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2351,7 +2357,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   overflow-x: hidden;
 }
 
-#shyjauibxc .gt_column_spanner_outer {
+#jjmyttudji .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2363,15 +2369,15 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 4px;
 }
 
-#shyjauibxc .gt_column_spanner_outer:first-child {
+#jjmyttudji .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#shyjauibxc .gt_column_spanner_outer:last-child {
+#jjmyttudji .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#shyjauibxc .gt_column_spanner {
+#jjmyttudji .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2383,11 +2389,11 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   width: 100%;
 }
 
-#shyjauibxc .gt_spanner_row {
+#jjmyttudji .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#shyjauibxc .gt_group_heading {
+#jjmyttudji .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2413,7 +2419,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   text-align: left;
 }
 
-#shyjauibxc .gt_empty_group_heading {
+#jjmyttudji .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2428,15 +2434,15 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   vertical-align: middle;
 }
 
-#shyjauibxc .gt_from_md > :first-child {
+#jjmyttudji .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#shyjauibxc .gt_from_md > :last-child {
+#jjmyttudji .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#shyjauibxc .gt_row {
+#jjmyttudji .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -2455,7 +2461,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   overflow-x: hidden;
 }
 
-#shyjauibxc .gt_stub {
+#jjmyttudji .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2468,7 +2474,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#shyjauibxc .gt_stub_row_group {
+#jjmyttudji .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2482,15 +2488,15 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   vertical-align: top;
 }
 
-#shyjauibxc .gt_row_group_first td {
+#jjmyttudji .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#shyjauibxc .gt_row_group_first th {
+#jjmyttudji .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#shyjauibxc .gt_summary_row {
+#jjmyttudji .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2500,16 +2506,16 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#shyjauibxc .gt_first_summary_row {
+#jjmyttudji .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_first_summary_row.thick {
+#jjmyttudji .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#shyjauibxc .gt_last_summary_row {
+#jjmyttudji .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2519,7 +2525,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-bottom-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_grand_summary_row {
+#jjmyttudji .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2529,7 +2535,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#shyjauibxc .gt_first_grand_summary_row {
+#jjmyttudji .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2539,7 +2545,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-top-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_last_grand_summary_row_top {
+#jjmyttudji .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2549,11 +2555,11 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-bottom-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_striped {
+#jjmyttudji .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#shyjauibxc .gt_table_body {
+#jjmyttudji .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2562,7 +2568,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-bottom-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_footnotes {
+#jjmyttudji .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2576,7 +2582,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-right-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_footnote {
+#jjmyttudji .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2585,7 +2591,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#shyjauibxc .gt_sourcenotes {
+#jjmyttudji .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2599,7 +2605,7 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   border-right-color: #D3D3D3;
 }
 
-#shyjauibxc .gt_sourcenote {
+#jjmyttudji .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2607,72 +2613,72 @@ Table&nbsp;4.4: The per-cast products of <code>calcofi_ctd-derived</code> in the
   padding-right: 5px;
 }
 
-#shyjauibxc .gt_left {
+#jjmyttudji .gt_left {
   text-align: left;
 }
 
-#shyjauibxc .gt_center {
+#jjmyttudji .gt_center {
   text-align: center;
 }
 
-#shyjauibxc .gt_right {
+#jjmyttudji .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#shyjauibxc .gt_font_normal {
+#jjmyttudji .gt_font_normal {
   font-weight: normal;
 }
 
-#shyjauibxc .gt_font_bold {
+#jjmyttudji .gt_font_bold {
   font-weight: bold;
 }
 
-#shyjauibxc .gt_font_italic {
+#jjmyttudji .gt_font_italic {
   font-style: italic;
 }
 
-#shyjauibxc .gt_super {
+#jjmyttudji .gt_super {
   font-size: 65%;
 }
 
-#shyjauibxc .gt_footnote_marks {
+#jjmyttudji .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#shyjauibxc .gt_asterisk {
+#jjmyttudji .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#shyjauibxc .gt_indent_1 {
+#jjmyttudji .gt_indent_1 {
   text-indent: 5px;
 }
 
-#shyjauibxc .gt_indent_2 {
+#jjmyttudji .gt_indent_2 {
   text-indent: 10px;
 }
 
-#shyjauibxc .gt_indent_3 {
+#jjmyttudji .gt_indent_3 {
   text-indent: 15px;
 }
 
-#shyjauibxc .gt_indent_4 {
+#jjmyttudji .gt_indent_4 {
   text-indent: 20px;
 }
 
-#shyjauibxc .gt_indent_5 {
+#jjmyttudji .gt_indent_5 {
   text-indent: 25px;
 }
 
-#shyjauibxc .katex-display {
+#jjmyttudji .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#shyjauibxc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jjmyttudji div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

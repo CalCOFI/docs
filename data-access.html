@@ -776,31 +776,31 @@ Table&nbsp;2.1: The two ways into CalCOFI data. Everything else on this page is 
 <li><strong><code>obs</code></strong> — the two under one name, <code>realm</code> = <code>bio</code> or <code>env</code> and <code>value</code> as <code>measurement_value</code>, as a <strong>view</strong> the catalog carries (<code>views.obs</code>). <code>cc_get_db()</code> in R and Python and the query site create it, so <code>FROM obs</code> keeps working; its own objects are deprecated and drop in the next release.</li>
 </ul>
 <p>Every observation points at its <strong>sampling event</strong> in <code>sample</code> (<code>sample_key</code>; <code>parent_sample_key</code> walks net → tow → site and bottle → cast) and carries its provenance and place — <code>dataset_key</code>, <code>cruise_key</code>, <code>grid_key</code>, position, time, <code>hex_id</code> — so a rollup needs no join. Event-level effort such as <code>std_haul_factor</code> is in <code>sample_measurement</code>; an event’s path along the sea surface (a survey segment, a line of sight), where a dataset has one, in <code>sample_track</code> (joined on <code>sample_key</code>; <code>sample</code> keeps its one point); sub-occurrence detail (length bins, stages) in <code>obs_attribute</code>; the references are <code>cruise</code>, <code>ship</code>, <code>grid</code>, <code>taxon</code>, <code>dataset</code>, <code>measurement_type</code>, <code>spatial</code>. <a href="./db.html">The database</a> describes each; <a href="./keys.html">Keys and integrity</a> says how they join.</p>
-<div class="cell">
-<div id="tbl-tables" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div class="cell" data-original.code="[&quot;tabs |>&quot;,&quot;  dplyr::arrange(tier, table) |>&quot;,&quot;  dplyr::mutate(twin = ifelse(twin, &quot;yes&quot;, &quot;&quot;)) |>&quot;,&quot;  dplyr::select(table, tier, rows, objects, `partitioned by` = partitioned_by, twin) |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = c(rows, objects)) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = c(table, `partitioned by`))) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;]">
+<div id="tbl-tables" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-original.code="[&quot;tabs |>&quot;,&quot;  dplyr::arrange(tier, table) |>&quot;,&quot;  dplyr::mutate(twin = ifelse(twin, &quot;yes&quot;, &quot;&quot;)) |>&quot;,&quot;  dplyr::select(table, tier, rows, objects, `partitioned by` = partitioned_by, twin) |>&quot;,&quot;  gt() |>&quot;,&quot;  fmt_integer(columns = c(rows, objects)) |>&quot;,&quot;  sub_missing(missing_text = &quot;&quot;) |>&quot;,&quot;  tab_style(style = cell_text(font = &quot;monospace&quot;, size = &quot;0.85em&quot;), locations = cells_body(columns = c(table, `partitioned by`))) |>&quot;,&quot;  tab_options(table.width = pct(100), data_row.padding = px(3), table.font.size = &quot;0.88em&quot;)&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partitioned table reads as an explicit list of objects (with <code>hive_partitioning = true</code> to recover the partition column); a twin is one whole-table object a browser reads instead of the list.
 </figcaption>
 <div aria-describedby="tbl-tables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="gpauadvlfh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gpauadvlfh table {
+<div id="scrhqavayt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#scrhqavayt table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gpauadvlfh thead, #gpauadvlfh tbody, #gpauadvlfh tfoot, #gpauadvlfh tr, #gpauadvlfh td, #gpauadvlfh th {
+#scrhqavayt thead, #scrhqavayt tbody, #scrhqavayt tfoot, #scrhqavayt tr, #scrhqavayt td, #scrhqavayt th {
   border-style: none;
 }
 
-#gpauadvlfh p {
+#scrhqavayt p {
   margin: 0;
   padding: 0;
 }
 
-#gpauadvlfh .gt_table {
+#scrhqavayt .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -826,12 +826,12 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-left-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_caption {
+#scrhqavayt .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gpauadvlfh .gt_title {
+#scrhqavayt .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -843,7 +843,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-bottom-width: 0;
 }
 
-#gpauadvlfh .gt_subtitle {
+#scrhqavayt .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -855,7 +855,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-top-width: 0;
 }
 
-#gpauadvlfh .gt_heading {
+#scrhqavayt .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -867,13 +867,13 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-right-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_bottom_border {
+#scrhqavayt .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_col_headings {
+#scrhqavayt .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -888,7 +888,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-right-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_col_heading {
+#scrhqavayt .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -908,7 +908,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   overflow-x: hidden;
 }
 
-#gpauadvlfh .gt_column_spanner_outer {
+#scrhqavayt .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -920,15 +920,15 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   padding-right: 4px;
 }
 
-#gpauadvlfh .gt_column_spanner_outer:first-child {
+#scrhqavayt .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gpauadvlfh .gt_column_spanner_outer:last-child {
+#scrhqavayt .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gpauadvlfh .gt_column_spanner {
+#scrhqavayt .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -940,11 +940,11 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   width: 100%;
 }
 
-#gpauadvlfh .gt_spanner_row {
+#scrhqavayt .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gpauadvlfh .gt_group_heading {
+#scrhqavayt .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -970,7 +970,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   text-align: left;
 }
 
-#gpauadvlfh .gt_empty_group_heading {
+#scrhqavayt .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -985,15 +985,15 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   vertical-align: middle;
 }
 
-#gpauadvlfh .gt_from_md > :first-child {
+#scrhqavayt .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gpauadvlfh .gt_from_md > :last-child {
+#scrhqavayt .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gpauadvlfh .gt_row {
+#scrhqavayt .gt_row {
   padding-top: 3px;
   padding-bottom: 3px;
   padding-left: 5px;
@@ -1012,7 +1012,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   overflow-x: hidden;
 }
 
-#gpauadvlfh .gt_stub {
+#scrhqavayt .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1025,7 +1025,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#gpauadvlfh .gt_stub_row_group {
+#scrhqavayt .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1039,15 +1039,15 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   vertical-align: top;
 }
 
-#gpauadvlfh .gt_row_group_first td {
+#scrhqavayt .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gpauadvlfh .gt_row_group_first th {
+#scrhqavayt .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gpauadvlfh .gt_summary_row {
+#scrhqavayt .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1057,16 +1057,16 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#gpauadvlfh .gt_first_summary_row {
+#scrhqavayt .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_first_summary_row.thick {
+#scrhqavayt .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gpauadvlfh .gt_last_summary_row {
+#scrhqavayt .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1076,7 +1076,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-bottom-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_grand_summary_row {
+#scrhqavayt .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1086,7 +1086,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#gpauadvlfh .gt_first_grand_summary_row {
+#scrhqavayt .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1096,7 +1096,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-top-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_last_grand_summary_row_top {
+#scrhqavayt .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1106,11 +1106,11 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-bottom-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_striped {
+#scrhqavayt .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gpauadvlfh .gt_table_body {
+#scrhqavayt .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1119,7 +1119,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-bottom-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_footnotes {
+#scrhqavayt .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1133,7 +1133,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-right-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_footnote {
+#scrhqavayt .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1142,7 +1142,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#gpauadvlfh .gt_sourcenotes {
+#scrhqavayt .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1156,7 +1156,7 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   border-right-color: #D3D3D3;
 }
 
-#gpauadvlfh .gt_sourcenote {
+#scrhqavayt .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1164,72 +1164,72 @@ Table&nbsp;2.2: The tables of v2026.12.22 as the catalog lays them out. A partit
   padding-right: 5px;
 }
 
-#gpauadvlfh .gt_left {
+#scrhqavayt .gt_left {
   text-align: left;
 }
 
-#gpauadvlfh .gt_center {
+#scrhqavayt .gt_center {
   text-align: center;
 }
 
-#gpauadvlfh .gt_right {
+#scrhqavayt .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gpauadvlfh .gt_font_normal {
+#scrhqavayt .gt_font_normal {
   font-weight: normal;
 }
 
-#gpauadvlfh .gt_font_bold {
+#scrhqavayt .gt_font_bold {
   font-weight: bold;
 }
 
-#gpauadvlfh .gt_font_italic {
+#scrhqavayt .gt_font_italic {
   font-style: italic;
 }
 
-#gpauadvlfh .gt_super {
+#scrhqavayt .gt_super {
   font-size: 65%;
 }
 
-#gpauadvlfh .gt_footnote_marks {
+#scrhqavayt .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gpauadvlfh .gt_asterisk {
+#scrhqavayt .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gpauadvlfh .gt_indent_1 {
+#scrhqavayt .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gpauadvlfh .gt_indent_2 {
+#scrhqavayt .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gpauadvlfh .gt_indent_3 {
+#scrhqavayt .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gpauadvlfh .gt_indent_4 {
+#scrhqavayt .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gpauadvlfh .gt_indent_5 {
+#scrhqavayt .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gpauadvlfh .katex-display {
+#scrhqavayt .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gpauadvlfh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#scrhqavayt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
