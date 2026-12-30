@@ -201,6 +201,13 @@ ocean over land. `calcofi4r::cc_interpolate()` and `calcofi4py.interpolate()` ar
 algorithm, pinned to the browser's own output by a shared fixture, so a surface made in R or
 Python matches the map cell for cell ([Access the data](data-access.qmd)).
 
+**The surface downloads as a GeoTIFF.** *Surface as GeoTIFF*, in the download bar, saves the numbers behind
+the map as a Cloud Optimized GeoTIFF that opens in QGIS, R (`terra`) or Python (`rasterio`); the zip carries
+the same file. Band `value` is the surface and, for kriging and splines, band `se` is its standard error. The file
+is in Web Mercator (EPSG:3857) and is not clipped at the coastline, which only the map does.
+[One contour map, three programs](https://calcofi.io/workflows/verify_contour-parity.html) compares this
+file, cell by cell, with what R and Python make from the same release.
+
 ![The Contours lens: temperature kriged over the station grid, with the input stations drawn, the level labels on the isolines, and the fit reported under the method — leave-one-out RMSE, the variogram and the time it took.](figs/explore/contours_temperature_grid_labels.png){#fig-explore-contours .column-body-outset}
 
 ### Cruises {#sec-explore-cruises}
